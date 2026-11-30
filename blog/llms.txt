@@ -139,6 +139,7 @@
 - [The Webex Platform Developer Year in Review: 2024](the-webex-platform-developer-year-in-review-2024.md)
 - [The WebRTC Story – An Introduction to WebRTC](the-webrtc-story-an-introduction-to-webrtc.md)
 - [There is a New Integration Scope in Town!](there-is-a-new-integration-scope-in-town-.md)
+- [How Webex Contact Center Tamed TLS Certificate Revocation Checks at Scale](tls-certificate-revocation-checks-at-scale.md)
 - [Understanding the Webex Calling CDR APIs](understanding-the-webex-calling-cdr-apis.md)
 - [Understanding Webex Meetings Application Platforms](understanding-webex-meetings-application-platforms.md)
 - [Unleashing the Power of the Android SDK with Dynamic Feature Modules](unleashing-the-power-of-the-android-sdk-with-dynamic-feature-modules.md)
