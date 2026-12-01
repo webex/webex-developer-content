@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/webex-calling-sdk-web-quickstart
 lane: production
-source_revision: cms-sha256:97aa805a756e297703ebb3bc850e50aa742ea68d34ebfe397f711e6fbaf3a866
+source_revision: cms-sha256:58101b07f4bd3284da322474995ec80e99b9fe6a26623b19ca6e6d5d9008f0e9
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Authorize with Webex Calling

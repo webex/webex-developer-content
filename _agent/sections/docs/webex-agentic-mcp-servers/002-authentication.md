@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/webex-agentic-mcp-servers
 lane: production
-source_revision: cms-sha256:97aa805a756e297703ebb3bc850e50aa742ea68d34ebfe397f711e6fbaf3a866
+source_revision: cms-sha256:58101b07f4bd3284da322474995ec80e99b9fe6a26623b19ca6e6d5d9008f0e9
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Authentication
@@ -33,6 +33,8 @@ Use a WCIT (Webex Client Identity Token) to authenticate with Webex MCP servers.
 2. Enter an appropriate name for your token
 3. Click **Generate New Token**
 4. Copy the generated token and store it securely (you'll need this for configuration)
+
+> **Note**: When generating a WCIT token, do not select an MCP server. The token will then remain valid for 14 days, and clients can authenticate with the required MCP server as needed.
 
 > **Important**: Keep your token secure and never commit it to version control.
 

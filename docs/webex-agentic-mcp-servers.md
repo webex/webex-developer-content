@@ -36,6 +36,8 @@ Use a WCIT (Webex Client Identity Token) to authenticate with Webex MCP servers.
 3. Click **Generate New Token**
 4. Copy the generated token and store it securely (you'll need this for configuration)
 
+> **Note**: When generating a WCIT token, do not select an MCP server. The token will then remain valid for 14 days, and clients can authenticate with the required MCP server as needed.
+
 > **Important**: Keep your token secure and never commit it to version control.
 
 ### 2. OAuth 2.0
