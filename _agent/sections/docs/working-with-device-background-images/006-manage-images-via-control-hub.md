@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/working-with-device-background-images
 lane: production
-source_revision: cms-sha256:58101b07f4bd3284da322474995ec80e99b9fe6a26623b19ca6e6d5d9008f0e9
+source_revision: cms-sha256:12084796d6509d58562767cb4b00eb02a1c011985a8d419c72062098ca7604c7
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Manage Images via Control Hub
