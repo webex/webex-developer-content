@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/blog/webex-leverages-agntcy-directory-and-identity-for-agentic-apps
 lane: production
-source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
+source_revision: cms-sha256:97aa805a756e297703ebb3bc850e50aa742ea68d34ebfe397f711e6fbaf3a866
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - 1 . Developer Portal Onboarding
