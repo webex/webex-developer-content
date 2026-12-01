@@ -4,7 +4,7 @@ type: Index
 
 # Webex Complete documentation index
 
-> Verified published documentation snapshot. Cite each document's canonical_url. Duplicate category copies represent the same document.
+> Verified published documentation snapshot. Cite each document's canonical_url.
 
 ## Documents
 

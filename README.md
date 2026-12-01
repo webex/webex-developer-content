@@ -10,21 +10,21 @@ The production Developer Portal remains authoritative for this lane. This snapsh
 
 ## Corpus files
 
-- `docs/` contains canonical page Markdown; category folders contain byte-identical copies at each supported category URL plus `.md`.
+- `docs/` contains canonical page Markdown. Category indexes link to the canonical Markdown.
 - `blog/` contains posts at their public path plus `.md`.
-- `manifest.jsonl` has one record per canonical document, its copies, checksum, publication verification state, and source revision. Ingest each canonical record once.
+- `manifest.jsonl` has one record per canonical document, its categories, checksum, publication verification state, and source revision. Ingest each canonical record once.
 - `corpus.json` identifies the lane, portal origin, source revision, and distribution scope, including when the corpus is empty.
 - `llms.txt` provides a compact, curated discovery index for AI clients.
 - `llms-sitemap.md` lists every exported canonical document. Each category also has an `llms.txt` index; `blog/llms.txt` lists posts.
 - `_agent/sections/` contains heading-based excerpts and per-article section indexes. `sections.jsonl` is their machine-readable inventory; filter it in code instead of loading it into model context.
 
-Excerpts retain the introduction, enclosing heading context, and reference definitions. Linked setup/context sections are heading-based discovery hints, not verified dependencies. Read them before using an excerpt; fetch the full article for cross-section procedures or uncertain prerequisites. Articles without at least two second-level headings use full-page retrieval. Full articles and category copies remain byte-identical to the normal export.
+Excerpts retain the introduction, enclosing heading context, and reference definitions. Linked setup/context sections are heading-based discovery hints, not verified dependencies. Read them before using an excerpt; fetch the full article for cross-section procedures or uncertain prerequisites. Articles without at least two second-level headings use full-page retrieval.
 
 This build exported 647 documents and excluded 14. It was generated from source revision `cms-sha256:7feecc28ea3a6875045cd66231ba4ae37f321ae4f20b5ea1db0be4ed9037069f`.
 
 ## Citation contract
 
-Use `markdown_url` to retrieve the Markdown. Cite `canonical_url` in user-facing responses. Relative `markdown_url` values resolve from the export root. All copies retain the same canonical citation. Interactive controls are replaced with instructions to open the live portal. Dynamically generated scope catalogs require that portal; explicit authored scope names are retained.
+Use `markdown_url` to retrieve the Markdown. Cite `canonical_url` in user-facing responses. Relative `markdown_url` values resolve from the export root. Interactive controls are replaced with instructions to open the live portal. Dynamically generated scope catalogs require that portal; explicit authored scope names are retained.
 
 ## Publication boundary
 
