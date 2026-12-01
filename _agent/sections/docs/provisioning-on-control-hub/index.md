@@ -8,5 +8,6 @@
 - [General](002-general.md)
 - [Authentication](003-authentication.md)
 - [Capabilities Configuration](004-capabilities-configuration.md)
-- [Deprecation Labels in Control Hub](005-deprecation-labels-in-control-hub.md)
-- [Refreshing MCP Server Tools in Control Hub](006-refreshing-mcp-server-tools-in-control-hub.md)
+- [Migrating Agentic App Authentication to Authorization Profiles](005-migrating-agentic-app-authentication-to-authorization-profil.md)
+- [Deprecation Labels in Control Hub](006-deprecation-labels-in-control-hub.md)
+- [Refreshing MCP Server Tools in Control Hub](007-refreshing-mcp-server-tools-in-control-hub.md)

@@ -2,10 +2,10 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/provisioning-on-control-hub
 lane: production
-source_revision: cms-sha256:7feecc28ea3a6875045cd66231ba4ae37f321ae4f20b5ea1db0be4ed9037069f
+source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
 publication_state: verified_published_snapshot
 heading_hierarchy:
-- Refreshing MCP Server Tools in Control Hub
+- Migrating Agentic App Authentication to Authorization Profiles
 context_status: requires_parent_review
 ---
 
@@ -35,6 +35,18 @@ Use the [Webex Control Hub](https://admin.webex.com/) to provision Agentic Apps 
 
 ## Selected section
 
-## Refreshing MCP Server Tools in Control Hub
+## Migrating Agentic App Authentication to Authorization Profiles
 
-The backend caches each MCP server's tool list for up to one hour. During this period, requests from Control Hub administrators or SDK clients return the cached list. After the cache expires, the next backend request retrieves the latest tools from the MCP server.
+Agentic Apps currently require authentication details, such as client IDs and other credentials, to be configured separately across MCP servers, A2A agents, and other integrations. This results in duplicated configuration and makes credential management more difficult.
+
+With this enhancement, existing MCP and A2A authentication configurations can be migrated to a central **Authorization Profile**. Authentication details are configured once and reused across supported Agentic Apps.
+
+### Migration flow
+
+1. Review the authentication configuration currently used by the Agentic App.
+2. Create an Authorization Profile or select an existing compatible profile.
+3. Add the required authentication details to the profile.
+4. Update the Agentic App to use **Authorization Profile** as its authentication type.
+5. Associate the profile with the relevant MCP server or A2A agent.
+6. Validate the connection and confirm that authentication succeeds.
+7. Remove the previous app-level authentication configuration after successful validation.

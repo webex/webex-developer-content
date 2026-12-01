@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/provisioning-on-control-hub
 lane: production
-source_revision: cms-sha256:7feecc28ea3a6875045cd66231ba4ae37f321ae4f20b5ea1db0be4ed9037069f
+source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - General
@@ -11,7 +11,7 @@ context_status: requires_parent_review
 
 > Documentation excerpt. Cite [the canonical article](https://developer.webex.com/docs/provisioning-on-control-hub). [Full Markdown](../../../../docs/provisioning-on-control-hub.md). Dependencies are not exhaustively verified; read the full article for cross-section procedures or missing context.
 
-Setup and context to read: [Authentication](003-authentication.md)
+Setup and context to read: [Authentication](003-authentication.md) [Migrating Agentic App Authentication to Authorization Profiles](005-migrating-agentic-app-authentication-to-authorization-profil.md)
 
 ## Article introduction
 
@@ -46,6 +46,8 @@ Select an app and open the **General** tab. Under **Access**, choose who can use
 Select **Save** to apply your changes. For group configuration, follow [Group-Level Access](https://developer.webex.com/docs/provisioning-on-control-hub#group-level-access).
 
 Authorize automatic server data updates - When enabled, updates to the server's name, description, URL (within the same domain), transport type, or other metadata do not require re-authorization before they take effect. However, the admin will see an indication that changes have occurred and can re-authorize at their discretion.
+
+<a id="group-level-access"></a>
 
 ### Group-Level Access
 

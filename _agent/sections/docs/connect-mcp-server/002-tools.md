@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/connect-mcp-server
 lane: production
-source_revision: cms-sha256:7feecc28ea3a6875045cd66231ba4ae37f321ae4f20b5ea1db0be4ed9037069f
+source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Tools
@@ -17,10 +17,12 @@ Setup and context to read: [Authentication](004-authentication.md) [Scopes](005-
 
 ## Tools
 
-3 tools covering sender discovery and outbound SMS and email messaging:
-
-| Tool | Description |
-|------|-------------|
-| `webex-sender-ids` | Returns sender IDs that the administrator has enabled for AI Agent Messaging. Results can be filtered by channel and use case so the agent selects an approved sender before sending. |
+| Tool | Description                                                                                                                                                                                                                                                                 |
+|------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `webex-sender-ids` | Returns messaging assets available for messaging. Results can be filtered by channel to select an appropriate sender before sending a message.                                                                                                                              |
 | `webex-sms-message` | Sends a non-templated SMS using an approved sender ID. The recipient must be in E.164 format, and the message body must not exceed 1,024 characters. Use `contentType` `text` for GSM 03.38 characters and `unicode` when the message contains characters outside GSM 03.38. |
-| `webex-email-message` | Sends a non-templated plain-text or HTML email using an approved sender ID. Supports attachments. The body must not exceed 500,000 characters, and the total message size must not exceed 25 MB. |
+| `webex-email-message` | Sends a non-templated plain-text or HTML email using an approved email sender. Supports attachments. Existing email content and message-size limits continue to apply.                                                                                                     |
+| `webex-whatsapp-message` | Sends a WhatsApp message using an approved WhatsApp messaging asset. Supports template-based messages using approved message templates.                                                                                                                                     |
+| `webex-message-templates` | Discovers message templates. For WhatsApp messaging, use it to find an approved template before sending a template-based message.                                                                                                                                           |
+| `webex-rcs-capabilities` | Retrieves the RCS capabilities available for a recipient to determine whether RCS messaging and supported RCS features are available before sending a message.                                                                                                              |
+| `webex-rcs-message` | Sends an RCS message using an approved RCS messaging asset.                                                                                                                                                                                                       |

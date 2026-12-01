@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/connect-mcp-server
 lane: production
-source_revision: cms-sha256:7feecc28ea3a6875045cd66231ba4ae37f321ae4f20b5ea1db0be4ed9037069f
+source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - What is Connect CPaaS MCP Server?
@@ -17,11 +17,13 @@ Setup and context to read: [Authentication](004-authentication.md) [Scopes](005-
 
 ## What is Connect CPaaS MCP Server?
 
-Webex Connect CPaaS MCP Server connects AI tools and workflows to Webex Connect messaging capabilities. It enables agents and apps to discover sender IDs approved for a channel and business use case, and send governed, non-templated SMS and email using Webex Connect Send Message API v2.
+Webex Connect CPaaS MCP Server connects AI tools and workflows to Webex Connect messaging capabilities. It enables agents and applications to discover messaging assets and send SMS, email, WhatsApp, and RCS messages through Webex Connect.
 
-This makes it easy to automate customer follow-ups, service-status updates, meeting summaries, reminders, supervisor alerts, and operational notifications while preserving tenant-level control over sender identities and permitted use cases.
+For WhatsApp, agents can also discover approved message templates and use them when sending template-based messages. For RCS, agents can check a recipient's RCS capabilities before sending a message.
 
-> **Prerequisites:** This MCP server must be enabled by your organization's admin in Webex Control Hub before it can be used. See [Provisioning on Control Hub](https://developer.webex.com/docs/provisioning-on-control-hub) for details. Messaging through MCP must also be enabled in Webex Connect Tenant Settings, and at least one SMS phone number or supported email asset must be enabled for AI Agent Messaging and assigned one or more approved use cases.
+This makes it easy to automate customer follow-ups, service-status updates, meeting summaries, reminders, supervisor alerts, and operational notifications, while allowing administrators to control which messaging assets are available to AI agents.
+
+> **Prerequisites:** Your organization's administrator must enable this MCP server in Webex Control Hub. See [Provisioning on Control Hub](https://developer.webex.com/docs/provisioning-on-control-hub) for details. Create and configure the assets for the messaging channels you want to use in **Digital Channels** in Control Hub or in Webex Connect. See [Onboard channel assets](https://developer.webex.com/docs/webex-connect#onboard-channel-assets) for setup options.
 
 
 

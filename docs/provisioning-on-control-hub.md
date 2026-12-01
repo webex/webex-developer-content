@@ -58,6 +58,8 @@ Select **Save** to apply your changes. For group configuration, follow [Group-Le
 
 Authorize automatic server data updates - When enabled, updates to the server's name, description, URL (within the same domain), transport type, or other metadata do not require re-authorization before they take effect. However, the admin will see an indication that changes have occurred and can re-authorize at their discretion.
 
+<a id="group-level-access"></a>
+
 ### Group-Level Access
 
 Use **Limited access** to choose which groups can discover an MCP server's enabled functions. For example, you can select a support team and a pilot group, or give individual functions different audiences. The MCP server's own authentication and authorization controls still apply when a function is invoked.
@@ -172,6 +174,22 @@ In the Tools section you can do the following:
 <br>
 
 Similar functionalities are available in the Resources and Prompts pages.
+
+## Migrating Agentic App Authentication to Authorization Profiles
+
+Agentic Apps currently require authentication details, such as client IDs and other credentials, to be configured separately across MCP servers, A2A agents, and other integrations. This results in duplicated configuration and makes credential management more difficult.
+
+With this enhancement, existing MCP and A2A authentication configurations can be migrated to a central **Authorization Profile**. Authentication details are configured once and reused across supported Agentic Apps.
+
+### Migration flow
+
+1. Review the authentication configuration currently used by the Agentic App.
+2. Create an Authorization Profile or select an existing compatible profile.
+3. Add the required authentication details to the profile.
+4. Update the Agentic App to use **Authorization Profile** as its authentication type.
+5. Associate the profile with the relevant MCP server or A2A agent.
+6. Validate the connection and confirm that authentication succeeds.
+7. Remove the previous app-level authentication configuration after successful validation.
 
 ## Deprecation Labels in Control Hub
 

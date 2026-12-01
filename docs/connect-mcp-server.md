@@ -14,11 +14,13 @@ categories:
 
 ## What is Connect CPaaS MCP Server?
 
-Webex Connect CPaaS MCP Server connects AI tools and workflows to Webex Connect messaging capabilities. It enables agents and apps to discover sender IDs approved for a channel and business use case, and send governed, non-templated SMS and email using Webex Connect Send Message API v2.
+Webex Connect CPaaS MCP Server connects AI tools and workflows to Webex Connect messaging capabilities. It enables agents and applications to discover messaging assets and send SMS, email, WhatsApp, and RCS messages through Webex Connect.
 
-This makes it easy to automate customer follow-ups, service-status updates, meeting summaries, reminders, supervisor alerts, and operational notifications while preserving tenant-level control over sender identities and permitted use cases.
+For WhatsApp, agents can also discover approved message templates and use them when sending template-based messages. For RCS, agents can check a recipient's RCS capabilities before sending a message.
 
-> **Prerequisites:** This MCP server must be enabled by your organization's admin in Webex Control Hub before it can be used. See [Provisioning on Control Hub](https://developer.webex.com/docs/provisioning-on-control-hub) for details. Messaging through MCP must also be enabled in Webex Connect Tenant Settings, and at least one SMS phone number or supported email asset must be enabled for AI Agent Messaging and assigned one or more approved use cases.
+This makes it easy to automate customer follow-ups, service-status updates, meeting summaries, reminders, supervisor alerts, and operational notifications, while allowing administrators to control which messaging assets are available to AI agents.
+
+> **Prerequisites:** Your organization's administrator must enable this MCP server in Webex Control Hub. See [Provisioning on Control Hub](https://developer.webex.com/docs/provisioning-on-control-hub) for details. Create and configure the assets for the messaging channels you want to use in **Digital Channels** in Control Hub or in Webex Connect. See [Onboard channel assets](https://developer.webex.com/docs/webex-connect#onboard-channel-assets) for setup options.
 
 
 
@@ -42,13 +44,15 @@ The following authored configuration is availability-dependent:
 
 ## Tools
 
-3 tools covering sender discovery and outbound SMS and email messaging:
-
-| Tool | Description |
-|------|-------------|
-| `webex-sender-ids` | Returns sender IDs that the administrator has enabled for AI Agent Messaging. Results can be filtered by channel and use case so the agent selects an approved sender before sending. |
+| Tool | Description                                                                                                                                                                                                                                                                 |
+|------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `webex-sender-ids` | Returns messaging assets available for messaging. Results can be filtered by channel to select an appropriate sender before sending a message.                                                                                                                              |
 | `webex-sms-message` | Sends a non-templated SMS using an approved sender ID. The recipient must be in E.164 format, and the message body must not exceed 1,024 characters. Use `contentType` `text` for GSM 03.38 characters and `unicode` when the message contains characters outside GSM 03.38. |
-| `webex-email-message` | Sends a non-templated plain-text or HTML email using an approved sender ID. Supports attachments. The body must not exceed 500,000 characters, and the total message size must not exceed 25 MB. |
+| `webex-email-message` | Sends a non-templated plain-text or HTML email using an approved email sender. Supports attachments. Existing email content and message-size limits continue to apply.                                                                                                     |
+| `webex-whatsapp-message` | Sends a WhatsApp message using an approved WhatsApp messaging asset. Supports template-based messages using approved message templates.                                                                                                                                     |
+| `webex-message-templates` | Discovers message templates. For WhatsApp messaging, use it to find an approved template before sending a template-based message.                                                                                                                                           |
+| `webex-rcs-capabilities` | Retrieves the RCS capabilities available for a recipient to determine whether RCS messaging and supported RCS features are available before sending a message.                                                                                                              |
+| `webex-rcs-message` | Sends an RCS message using an approved RCS messaging asset.                                                                                                                                                                                                       |
 
 ## Connect to your MCP Client
 
