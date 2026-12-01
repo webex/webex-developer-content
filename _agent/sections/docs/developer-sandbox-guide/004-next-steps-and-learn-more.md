@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/developer-sandbox-guide
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Next Steps and Learn More
@@ -52,10 +52,10 @@ This section contains details about how to use your Developer Sandbox.
 
 **Create and Manage Embedded Apps** &mdash; Any user in your sandbox organization can [create an embedded app](https://developer.webex.com/my-apps/new/embedded-app) via the Developer Portal. Users must [sign in](https://developer.webex.com/login) using their sandbox org credentials, not with their main Webex account.
 
-To make embedded apps available to other users in your sandbox organization, the app must be [submitted for approval](https://developer.webex.com/docs/embedded-apps-guide#request_approval) by the user who created the app, and [approved](https://help.webex.com/en-us/article/y1eqyd/Embedded-apps-in-Webex#Cisco_Task_in_List_GUI.dita_embeddedapp1) by an organization admin. See the following links for more information.
+To make embedded apps available to other users in your sandbox organization, the app must be [submitted for approval](https://developer.webex.com/docs/embedded-apps-guide#request-approval) by the user who created the app, and [approved](https://help.webex.com/en-us/article/y1eqyd/Embedded-apps-in-Webex#Cisco_Task_in_List_GUI.dita_embeddedapp1) by an organization admin. See the following links for more information.
 
 * [Creating an Embedded App in the Developer Portal](https://developer.webex.com/docs/embedded-apps-guide#creating-an-embedded-app-in-the-developer-portal)
-* [Submitting an Embedded App for Approval](https://developer.webex.com/docs/embedded-apps-guide#request_approval)
+* [Submitting an Embedded App for Approval](https://developer.webex.com/docs/embedded-apps-guide#request-approval)
 * See [Managing Embedded Apps](https://help.webex.com/en-us/article/y1eqyd/Embedded-apps-in-Webex) to learn how to approve embedded apps.
 
 Other resources:

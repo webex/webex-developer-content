@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/bots
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Bot Frameworks & Tools
@@ -20,6 +20,8 @@ Give Webex users access to outside services right from their Webex spaces. Bots 
 ## Selected section
 
 ## Bot Frameworks & Tools
+
+<a id="bot-frameworks--tools"></a>
 
 There are several bot frameworks that can greatly simplify the bot development process by abstracting away the low-level communications with the Webex REST API, such as creating and sending API requests and configuring webhooks. Instead, you can focus on the building the interaction and business logic of your bot.
 

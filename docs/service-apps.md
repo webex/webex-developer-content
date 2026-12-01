@@ -112,7 +112,7 @@ Repeat that request with `"event": "deauthorized"` if you also want revocation n
 
 Create the webhooks before requesting authorization. When a Full Admin authorizes the Service App in Control Hub (**Management** > **Apps** > **Service Apps**), Webex sends an HTTP POST to your registered `targetUrl`. For an App Hub app, the customer's Full Admin authorizes the app; the developer registers and operates the webhook receiver. Registering the webhook does not authorize the Service App.
 
-After verifying an `authorized` event, confirm that `resource` is `serviceApp` and `data.id` matches the Service App you expect. Use `data.authorizerOrgId` as `targetOrgId` when retrieving the customer's token pair. The top-level `orgId` identifies the organization that owns the webhook, which can differ from the authorizing customer's organization. Do not substitute that value or decode it to choose the customer. See the [authorization webhook payload](https://developer.webex.com/blog/webhooks-for-service-app-authorizations#webhook-payloads) and [Token retrieval via API](#token-retrieval-via-api). The event does not contain an access or refresh token.
+After verifying an `authorized` event, confirm that `resource` is `serviceApp` and `data.id` matches the Service App you expect. Use `data.authorizerOrgId` as `targetOrgId` when retrieving the customer's token pair. The top-level `orgId` identifies the organization that owns the webhook, which can differ from the authorizing customer's organization. Do not substitute that value or decode it to choose the customer. See the [authorization webhook payload](https://developer.webex.com/blog/webhooks-for-service-app-authorizations) and [Token retrieval via API](#token-retrieval-via-api). The event does not contain an access or refresh token.
 
 A `deauthorized` event uses the same payload shape. After verifying it, mark that customer's authorization as revoked and stop using its stored tokens. The event does not create or refresh a token.
 
@@ -153,6 +153,8 @@ If you see an error like the following, your secret wasn’t copied correctly to
 If token retrieval reports a scope-related error, review the scopes requested by the Service App and keep only those required by your API operations. Check the returned error details before retrying; a token request can also fail because of credentials, permissions, or missing authorization.
 
 ![Image described in surrounding text.](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt405d2b6caeff454f/6441892abeb11b4c338c3623/Screenshot_2023-04-20_at_11.32.11.png)
+
+<a id="token-retrieval-via-api"></a>
 
 ### Token retrieval via API
 

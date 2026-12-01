@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Workspace Integrations | Overview
-display_title: Overview
+display_title: Workspace Integrations
 canonical_url: https://developer.webex.com/docs/workspace-integrations
 content_type: documentation
 product_group:

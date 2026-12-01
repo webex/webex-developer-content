@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/authentication
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Getting an Access Token
@@ -48,6 +48,8 @@ curl --request POST 'https://webexapis.com/v1/access_token' \
 ```
 
 The response contains an access token, a refresh token, and their expiration values. Store the tokens securely and use the expiration values returned by the service rather than assuming a fixed lifetime.
+
+<a id="using-the-refresh-token"></a>
 
 ### Using the Refresh Token
 

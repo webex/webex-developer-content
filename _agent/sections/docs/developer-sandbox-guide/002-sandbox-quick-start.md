@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/developer-sandbox-guide
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Sandbox Quick Start
@@ -40,10 +40,7 @@ If you are [signed in](https://developer.webex.com/login) to the Developer Porta
 
  1. Click **Request a Sandbox** at the top of this page.
 
-    If you want your sandbox to be configured with the all the features of the new **Webex Suite Meeting 
-    Platform**, please contact [support](https://developer.webex.com/support) requesting that configuration. This is particularly important if you want to test 
-    and execute the [space meeting migration flows](https://developer.webex.com/docs/space-meetings-migration). 
-    The standard sandboxes are configured with the legacy meetings platform. Please also refer to [this document](https://developer.webex.com/docs/app-programming-interface-behavior-changes) for differences.
+    If you need to test on the **Webex Suite Meeting Platform**, contact [Developer Support](https://developer.webex.com/support) to confirm the sandbox configuration. Review the [API behavior changes](https://developer.webex.com/docs/app-programming-interface-behavior-changes) before testing meetings in spaces.
 
  3. Click **Accept** in the dialog box that appears. Enter your email address, if prompted, then click **Submit**.
 

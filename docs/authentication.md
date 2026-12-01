@@ -116,6 +116,8 @@ curl --request POST 'https://webexapis.com/v1/access_token' \
 
 The response contains an access token, a refresh token, and their expiration values. Store the tokens securely and use the expiration values returned by the service rather than assuming a fixed lifetime.
 
+<a id="using-the-refresh-token"></a>
+
 ### Using the Refresh Token
 
 Before continued access is needed, exchange the refresh token for a new access token by sending another form-encoded POST request to `https://webexapis.com/v1/access_token`.

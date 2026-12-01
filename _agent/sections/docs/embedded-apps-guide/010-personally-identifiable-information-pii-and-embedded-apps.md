@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/embedded-apps-guide
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Personally Identifiable Information (PII) and Embedded Apps
@@ -93,7 +93,7 @@ The following data fields may contain personally identifiable information (PII) 
   * Space ID (`space.id`)
   * Space Title (`meeting.title`)
 
-In addition, the [JSON Web Token (JWT)](../../../../docs/(/docs/embedded-apps-guide#about-the-json-web-token)) included in the response to `getUser()` contains the following additional PII:
+In addition, the [JSON Web Token (JWT)](https://developer.webex.com/docs/embedded-apps-guide#about-the-json-web-token) included in the response to `getUser()` contains the following additional PII:
 
 * Conference ID (`com.cisco.context.uuid.conferenceid`)
 
@@ -101,7 +101,7 @@ In addition, the [JSON Web Token (JWT)](../../../../docs/(/docs/embedded-apps-gu
 
 ### Determining if Personal Data is Available
 
-An embedded app can determine if it has access to the given user's personal data by checking the value of [app.isPrivateDataAvailable](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application+isPrivateDataAvailable). If this property is `true` then data returned by API calls such as `app.context.getUser()` will contain real values; if `false`, data returned by the SDK will contain either empty strings or "derived" values. Derived values are opaque to third-parties but are guaranteed to be consistent for a given user from a given Webex organization. See [About Derived PII Values](https://developer.webex.com/docs/embedded-apps#about-derived-pii-values) for more information.
+An embedded app can determine if it has access to the given user's personal data by checking the value of [app.isPrivateDataAvailable](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application+isPrivateDataAvailable). If this property is `true` then data returned by API calls such as `app.context.getUser()` will contain real values; if `false`, data returned by the SDK will contain either empty strings or "derived" values. Derived values are opaque to third-parties but are guaranteed to be consistent for a given user from a given Webex organization. See [About Derived PII Values](https://developer.webex.com/docs/embedded-apps-guide#about-dervied-pii-values) for more information.
 
 If an app is being shared among users from multiple Webex organizations, `app.isPrivateDataAvailable` will be `true` for those users from organizations that have approved access to personal data for that app, and `false` for users from organizations that have not. In this case, embedded app APIs will return actual data for some users and derived data for others.
 

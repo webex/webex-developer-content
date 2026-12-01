@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/embedded-apps-guide
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Developer Quick Start
@@ -98,7 +98,7 @@ Next you'll start a meeting and open the initiator app. You will have 2 options:
 
 
 
-2. Click the **Apps** tray and then click your application in the tray to open it. Because the app hasn't been approved for use in your organization a privacy dialog appears first appears, as shown below. The app user can decide if they want to share their private information with the app or not. See [About Access to Private Data in Embedded Apps](https://developer.webex.com/docs/embedded-apps-guide#about-access-to-private-data-in-embeddded-apps) for more information.
+2. Click the **Apps** tray and then click your application in the tray to open it. Because the app hasn't been approved for use in your organization a privacy dialog appears, as shown below. The app user can decide if they want to share their private information with the app or not. See [About Access to Private Data in Embedded Apps](https://developer.webex.com/docs/embedded-apps-guide#personally-identifiable-information-pii-and-embedded-apps) for more information.
 
     ![Access to private data dialog before opening app](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt3cd8bceeba599606/61776d0eac68a827432693b4/warning_pii.png)
 

@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Embedded Apps Developer Guide
-display_title: Developer Guide
+display_title: Embedded Apps Developer Guide
 canonical_url: https://developer.webex.com/docs/embedded-apps-guide
 content_type: documentation
 product_group:
@@ -151,7 +151,7 @@ You'll start by creating the HTML start page for your embedded app. The URL for 
     * It first creates a new [Webex.Application](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application) instance. This is the main app object you'll use to set sharing URLs, register event listeners, get information about the app's context and environment, and more.
     * The [app.onReady()](https://developer.webex.com/docs/embedded-apps-guide#onready) promise handler displays an "App ready" message in the app console if the promise is fulfilled, or an [error code](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application.ErrorCodes) if the promise fails. Apps should **always** wait for the `onReady()` promise to be fulfilled successfully before using the framework. The framework behavior's is undefined if used before the `onReady()` is fulfilled, or if the promise fails.
 
-4. Save index.js in the same folder as index.html and publish them to your web host. Note the URL as you'll use it next to [create your app on the Developer Portal](https://developer.webex.com/docs/embedded-apps-guide#create-your-embedded-app-on-the-developer-portal). Next, you'll create the HTML page whose URL the initiator app shares.
+4. Save index.js in the same folder as index.html and publish them to your web host. Note the URL as you'll use it next to [create your app on the Developer Portal](#creating-an-embedded-app-in-the-developer-portal). Next, you'll create the HTML page whose URL the initiator app shares.
 
 ### Create the Shared Embedded App Page
 
@@ -269,7 +269,7 @@ Next you'll start a meeting and open the initiator app. You will have 2 options:
 
 
 
-2. Click the **Apps** tray and then click your application in the tray to open it. Because the app hasn't been approved for use in your organization a privacy dialog appears first appears, as shown below. The app user can decide if they want to share their private information with the app or not. See [About Access to Private Data in Embedded Apps](https://developer.webex.com/docs/embedded-apps-guide#about-access-to-private-data-in-embeddded-apps) for more information.
+2. Click the **Apps** tray and then click your application in the tray to open it. Because the app hasn't been approved for use in your organization a privacy dialog appears, as shown below. The app user can decide if they want to share their private information with the app or not. See [About Access to Private Data in Embedded Apps](#personally-identifiable-information-pii-and-embedded-apps) for more information.
 
     ![Access to private data dialog before opening app](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt3cd8bceeba599606/61776d0eac68a827432693b4/warning_pii.png)
 
@@ -445,7 +445,7 @@ The following data fields may contain personally identifiable information (PII) 
   * Space ID (`space.id`)
   * Space Title (`meeting.title`)
 
-In addition, the [JSON Web Token (JWT)]((/docs/embedded-apps-guide#about-the-json-web-token)) included in the response to `getUser()` contains the following additional PII:
+In addition, the [JSON Web Token (JWT)](#about-the-json-web-token) included in the response to `getUser()` contains the following additional PII:
 
 * Conference ID (`com.cisco.context.uuid.conferenceid`)
 
@@ -453,7 +453,7 @@ In addition, the [JSON Web Token (JWT)]((/docs/embedded-apps-guide#about-the-jso
 
 ### Determining if Personal Data is Available
 
-An embedded app can determine if it has access to the given user's personal data by checking the value of [app.isPrivateDataAvailable](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application+isPrivateDataAvailable). If this property is `true` then data returned by API calls such as `app.context.getUser()` will contain real values; if `false`, data returned by the SDK will contain either empty strings or "derived" values. Derived values are opaque to third-parties but are guaranteed to be consistent for a given user from a given Webex organization. See [About Derived PII Values](https://developer.webex.com/docs/embedded-apps#about-derived-pii-values) for more information.
+An embedded app can determine if it has access to the given user's personal data by checking the value of [app.isPrivateDataAvailable](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application+isPrivateDataAvailable). If this property is `true` then data returned by API calls such as `app.context.getUser()` will contain real values; if `false`, data returned by the SDK will contain either empty strings or "derived" values. Derived values are opaque to third-parties but are guaranteed to be consistent for a given user from a given Webex organization. See [About Derived PII Values](#about-dervied-pii-values) for more information.
 
 If an app is being shared among users from multiple Webex organizations, `app.isPrivateDataAvailable` will be `true` for those users from organizations that have approved access to personal data for that app, and `false` for users from organizations that have not. In this case, embedded app APIs will return actual data for some users and derived data for others.
 
@@ -1045,7 +1045,7 @@ Admins use [Control Hub](https://admin.webex.com) to approve in-development apps
 **To approve a private app for use within an Webex organization**:
 
 1. Sign in to [Control Hub](https://admin.webex.com) as a full administrator, and click the [Embedded Apps](https://admin.webex.com/apps/embeddedApps) tab.
-2. Click the **Private** tab to view a list of currently approved private apps and in-development apps for which approval [has been requested](https://developer.webex.com/docs/embedded-apps-guide#request_approval) by the app developer.
+2. Click the **Private** tab to view a list of currently approved private apps and in-development apps for which approval [has been requested](#request-approval) by the app developer.
 
     ![Control Hub](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltb821d233ab638c09/62d9c07a57ac0577de0b9022/control-hub-apps.png)
 

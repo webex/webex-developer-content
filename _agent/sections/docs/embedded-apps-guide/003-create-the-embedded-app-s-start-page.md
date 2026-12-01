@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/embedded-apps-guide
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Developer Quick Start
@@ -141,4 +141,4 @@ You'll start by creating the HTML start page for your embedded app. The URL for 
     * It first creates a new [Webex.Application](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application) instance. This is the main app object you'll use to set sharing URLs, register event listeners, get information about the app's context and environment, and more.
     * The [app.onReady()](https://developer.webex.com/docs/embedded-apps-guide#onready) promise handler displays an "App ready" message in the app console if the promise is fulfilled, or an [error code](https://developer.webex.com/docs/embedded-apps-api-reference#Webex.Application.ErrorCodes) if the promise fails. Apps should **always** wait for the `onReady()` promise to be fulfilled successfully before using the framework. The framework behavior's is undefined if used before the `onReady()` is fulfilled, or if the promise fails.
 
-4. Save index.js in the same folder as index.html and publish them to your web host. Note the URL as you'll use it next to [create your app on the Developer Portal](https://developer.webex.com/docs/embedded-apps-guide#create-your-embedded-app-on-the-developer-portal). Next, you'll create the HTML page whose URL the initiator app shares.
+4. Save index.js in the same folder as index.html and publish them to your web host. Note the URL as you'll use it next to [create your app on the Developer Portal](https://developer.webex.com/docs/embedded-apps-guide#creating-an-embedded-app-in-the-developer-portal). Next, you'll create the HTML page whose URL the initiator app shares.

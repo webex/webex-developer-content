@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/embedded-apps-guide
 lane: production
-source_revision: cms-sha256:55fe0aaca7bd0e0e15e4af623d470b5ffbc22688ceaf302019919e7d485c1609
+source_revision: cms-sha256:ee923e0d8ea874af64af86d1c0a8e8f916dce92ca04ae7efb1c0e76250b18591
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Managing Private Embedded Apps
@@ -80,7 +80,7 @@ Admins use [Control Hub](https://admin.webex.com) to approve in-development apps
 **To approve a private app for use within an Webex organization**:
 
 1. Sign in to [Control Hub](https://admin.webex.com) as a full administrator, and click the [Embedded Apps](https://admin.webex.com/apps/embeddedApps) tab.
-2. Click the **Private** tab to view a list of currently approved private apps and in-development apps for which approval [has been requested](https://developer.webex.com/docs/embedded-apps-guide#request_approval) by the app developer.
+2. Click the **Private** tab to view a list of currently approved private apps and in-development apps for which approval [has been requested](https://developer.webex.com/docs/embedded-apps-guide#request-approval) by the app developer.
 
     ![Control Hub](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltb821d233ab638c09/62d9c07a57ac0577de0b9022/control-hub-apps.png)
 

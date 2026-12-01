@@ -29,7 +29,7 @@ Version format: MAJOR.MINOR.PATCH
 
 ### XML API Deprecation
 
-- [XML API Deprecation Announcement](https://developer.webex.com/docs/webex-xml-api-deprecation-announcement)
+The Webex Meetings XML APIs reached end of life on March 31, 2024. For new development, use the [Meetings REST API](https://developer.webex.com/docs/api/v1/meetings).
 
 ### SOAP API Deprecation
 
