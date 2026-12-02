@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-multistream-legacy-support
 lane: production
-source_revision: cms-sha256:12084796d6509d58562767cb4b00eb02a1c011985a8d419c72062098ca7604c7
+source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Multistream in SDK 2.8 Using Aux Streams
