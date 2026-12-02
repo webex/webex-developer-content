@@ -6,6 +6,8 @@ canonical_url: https://developer.webex.com/docs/authorization-profiles
 content_type: documentation
 product_group:
 - webex-suite
+categories:
+- mcp
 ---
 
 > Official Webex documentation: [View this page on Webex for Developers](https://developer.webex.com/docs/authorization-profiles)

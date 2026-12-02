@@ -7,6 +7,8 @@ content_type: documentation
 product_group:
 - webex-suite
 - webex-contact-center
+categories:
+- mcp
 ---
 
 > Official Webex documentation: [View this page on Webex for Developers](https://developer.webex.com/docs/bring-your-own-llm-provisioning-in-control-hub)
