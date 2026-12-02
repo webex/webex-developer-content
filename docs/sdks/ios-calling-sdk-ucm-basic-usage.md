@@ -60,12 +60,12 @@ To connect and verify the UCM phone services:
         }
     }
 
-    extension HomeViewController: WebexUCLoginDelegate {
+    extension YourViewController: WebexUCLoginDelegate {
         func onUCLoggedIn() {
             // CUCM login attempt was successful.
         }
 
-        func onUCLoginFailed() {
+        func onUCLoginFailed(failureReason: UCLoginFailureReason) {
             // CUCM login attempt failed.
         }
         
@@ -92,7 +92,7 @@ To connect and verify the UCM phone services:
         func showUCNonSSOLoginView() {
             // If your UCM server requires a non-SSO (username/password) flow, this delegate method will be invoked.
             // You should collect the username and password from the user and call the method below: 
-            webex.setCUCMCredential(username: "user@example.com", password: "SuperSecret")
+            webex.setCallServiceCredential(username: "user@example.com", password: "SuperSecret")
         }
     }
     ```
@@ -146,13 +146,13 @@ To use UCM phone services once you've verified your connection:
 
     // Put an active call on hold
     call.holdCall(putOnHold: true) { error in 
-        if(error != nil) {
+        if(error == nil) {
             // hold success
         }
     }
     
     // Start a new call that can be transferred later to the previous call
-    call.startAssociatedCall( dialNumber: "+1800123123", associationType: .transfer, isAudioCall: true) {[weak self] result in
+    call.startAssociatedCall( dialNumber: "+1800123123", associationType: .Transfer, isAudioCall: true) {[weak self] result in
         switch result {
         case .success(let newCall):
             // Successfully started an associated call that can be transferred
@@ -173,13 +173,13 @@ To use UCM phone services once you've verified your connection:
 
     // Put an active call on hold:
     call.holdCall(putOnHold: true) { error in 
-        if(error != nil) {
+        if(error == nil) {
             // hold success
         }
     }
     
     // Start a new call that can be merged later with the existing call.
-    call.startAssociatedCall(dialNumber: "+1800123123", associationType: .merge, isAudioCall: true) {[weak self] result in
+    call.startAssociatedCall(dialNumber: "+1800123123", associationType: .Merge, isAudioCall: true) {[weak self] result in
         switch result {
         case .success(let newCall):
             // Merge the calls.

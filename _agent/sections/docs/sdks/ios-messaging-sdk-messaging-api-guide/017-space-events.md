@@ -2,10 +2,10 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
-- List Memberships with Read Status
+- Space Events
 context_status: requires_parent_review
 ---
 
@@ -21,17 +21,21 @@ The SDK lets you easily implement real-time messaging capabilities including pos
 
 ## Selected section
 
-## List Memberships with Read Status
+## Space Events
 
-To get the read statuses of all memberships in a space:
+To handle space change events:
 
 ```swift
-webex.memberships.listWithReadStatus(spaceId: spaceId, completionHandler: { response in
-      switch response.result {
-      case .success(let readStatuses):
-          // Process read statuses.
-      case .failure(let error):
-          // Handle error.
+webex.spaces.onEvent = { spaceEvent in
+      switch spaceEvent {
+      case .create(let space):
+          // A new space was created.
+      case .update(let space):
+          // A space was updated.
+      case .spaceCallStarted(let spaceId):
+          // A call started in the space.
+      case .spaceCallEnded(let spaceId):
+          // A call ended in the space.
       }
-})
+}
 ```

@@ -31,16 +31,16 @@ The presence related methods can be accessed through the `PersonClient` object.
 Following are the key methods, and statuses provided for presence monitoring:
 
 - **PresenceHandle**
-  - `getHandle(): Long`: Returns the unique handle identifier associated with each `contactID`.
-  - `getContactId(): String`: Returns the contact ID.
-  - `isValid(): Boolean`: Indicates if the handle is valid, returning `false` for invalid or bot contact IDs.
+  - `handle: NSNumber`: Returns the unique handle identifier associated with each `contactId`.
+  - `contactId: String`: Returns the contact ID.
+  - `isValid: Bool`: Indicates if the handle is valid, returning `false` for invalid or bot contact IDs.
 
 - **Presence**
-  - `getContactId(): String`: Returns the contact ID associated with this presence status.
-  - `getStatus(): PresenceStatus`: Returns the current presence status.
-  - `getCustomStatus(): String`: Returns a custom status message if set by the user.
-  - `getLastActiveTime(): Long`: Returns the last active UTC time in milliseconds.
-  - `getExpiresTime(): Long`: Returns the status expiration UTC time in milliseconds for states like DND, OutOfOffice, etc.
+  - `contactId: String`: Returns the contact ID associated with this presence status.
+  - `status: PresenceStatus`: Returns the current presence status.
+  - `customStatus: String`: Returns a custom status message if set by the user.
+  - `lastActiveTime: Date`: Returns the last active time.
+  - `expiresTime: Date`: Returns the status expiration time for states like DND, OutOfOffice, etc.
 
 - **Presence States**
 
@@ -66,7 +66,7 @@ let contactIds = ["ContactId1", "ContactId2"]
 let presenceHandles = webex.people.startWatchingPresences(contactIds: contactIds, completionHandler: { presence in
     // Handle presence updates
     print("Updated presence for \(presence.contactId): \(presence.status)")
-}
+})
 ```
 
 ## Stop Watching Presence
@@ -81,22 +81,22 @@ webex.people.stopWatchingPresences(presenceHandles: presenceHandles)
 
 Upon receiving a presence update, use the `Presence` struct to manage and display the returned information.
 
-Be sure to check `expiresTime` for statuses like DND, OutOfOffice, etc., and use `lastActiveTime()` to display how long a user has been inactive:
+Be sure to check `expiresTime` for statuses like DND, OutOfOffice, etc., and use `lastActiveTime` to display how long a user has been inactive:
 
 ```swift
 let presenceHandles = webex.people.startWatchingPresences(contactIds: contactIds, completionHandler: { presence in
     // Handle presence updates
     print("Contact: \(presence.contactId)")
-    print("Status: \(presence.status}")
-    print("Custom Message: \(customStatus)")
+    print("Status: \(presence.status)")
+    print("Custom Message: \(presence.customStatus)")
     
     if presence.status == PresenceStatus.Inactive {
-        print("Last active: (\presence.lastActiveTime)ms ago")
+        print("Last active: \(presence.lastActiveTime)")
     }
 
     if [PresenceStatus.OutOfOffice, PresenceStatus.Dnd, PresenceStatus.Quiet].contains(presence.status)
     {
-        print("Status expires in: \(presence.expiresTime)ms")                     
+        print("Status expires at: \(presence.expiresTime)")                     
     }
-}
+})
 ```

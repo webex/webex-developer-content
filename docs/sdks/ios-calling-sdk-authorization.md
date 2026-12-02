@@ -67,7 +67,7 @@ webex.initialize {  isLoggedIn in
     }
 } 
 
-authenticator?.authorize(oauthCode: code, completionHandler: { res in
+authenticator.authorize(oauthCode: code, completionHandler: { res in
     if res == .success {
     // success
     } else {
@@ -111,7 +111,7 @@ Authorize the `Webex` instance using an access token.
 
 > **Info**
 >
-> For guest users created using the new Service Apps based [Guest Management](https://developer.webex.com/create/docs/sa-guest-management), the generated guest's token should be used with Access Token-based authentication flow.
+> For guest users created using the new Service Apps based [Guest Management](https://developer.webex.com/docs/sa-guest-management), the generated guest's token should be used with Access Token-based authentication flow.
 
 
 
@@ -136,6 +136,10 @@ public protocol WebexAuthDelegate: AnyObject {
     /// Notifies when the user is logged out and re-login is required.
     /// Available since v3.11.2.
     func onReLoginRequired()
+
+    /// Notifies when initialization fails during the login process.
+    /// Available since v3.16.0.
+    func onLoginFailed()
 }
 ```
 
@@ -145,6 +149,10 @@ Usage:
 extension AppDelegate: WebexAuthDelegate {
     func onReLoginRequired() {
         print("onReLoginRequired called")
+    }
+
+    func onLoginFailed() {
+        print("onLoginFailed called")
     }
 }
 

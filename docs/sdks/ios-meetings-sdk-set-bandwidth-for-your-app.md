@@ -19,15 +19,15 @@ To optimize your iOS app's performance you can set bandwidth constraints using t
 To specify the maximum bandwidth used by video, audio and screen sharing, configure the following instance variables:
 
 ```swift
-phone.audioMaxBandwidth = 64000 // 64kbps
-phone.videoMaxBandwidth = 2000000 // 2Mbps for 1280x720 resolution
+phone.audioMaxRxBandwidth = 64000 // 64kbps
+phone.videoMaxRxBandwidth = 2000000 // 2Mbps for 1280x720 resolution
 ```
 
 
 
 > **Info**
 >
-> The bandwidth unit of measure is kilobytes per second (kbps).
+> The bandwidth unit of measure is bits per second (bps).
 
 
 

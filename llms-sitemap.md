@@ -310,6 +310,7 @@ type: Index
 - [Audit Events API Response Error Codes Reference | Consolidated Guide](docs/audit-events-api-response-error-codes-reference.md)
 - [Authentication](docs/authentication.md) · [Sections](_agent/sections/docs/authentication/index.md)
 - [Authentication (Contact Center)](docs/authentication-cc.md) · [Sections](_agent/sections/docs/authentication-cc/index.md)
+- [Authorization Profiles | Overview](docs/authorization-profiles.md) · [Sections](_agent/sections/docs/authorization-profiles/index.md)
 - [Webex REST API Basics](docs/basics.md) · [Sections](_agent/sections/docs/basics/index.md)
 - [Become a BYOVA Provider on Webex App Hub](docs/become-a-byova-provider.md) · [Sections](_agent/sections/docs/become-a-byova-provider/index.md)
 - [Security Guides | Best Practices for Building MCP and A2A Servers](docs/best-practices-for-building-mcp-and-a2a-servers.md) · [Sections](_agent/sections/docs/best-practices-for-building-mcp-and-a2a-servers/index.md)

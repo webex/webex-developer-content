@@ -23,7 +23,7 @@ Build iOS apps with the **Webex iOS SDK**. Find supported features, requirements
 
 ## Versions
 
-* Current version: 3.17.0
+* Current version: 3.17.1
 * Previous major version: [2.8.0](https://developer.webex.com/docs/sdks/ios-v2)
 
 ## Features
@@ -62,8 +62,8 @@ Build iOS apps with the **Webex iOS SDK**. Find supported features, requirements
 * Support for assisted transfer when the SDK client already has 2 active calls
 * Support for calling events via mercury
 * Support for moving a meeting from one client to another for the same user
-* Support for USB Camera in iPADs for video calls
-* "Webex-Message" - A lightweight SDK for message-only features
+* Support for USB Camera in iPads for video calls
+* "WebexSDK/Message" - A lightweight SDK for message-only features
 * Swift Package Manager distribution, in addition to CocoaPods New
 
 ## Resources

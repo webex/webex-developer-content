@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-integrate-the-sdk
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Using CocoaPods
@@ -64,7 +64,7 @@ Assuming you already have an Xcode project, for example, *MyWebexApp*, for your 
    end
     ```
 
-    - **Meeting SDK : WebexSDK**
+    - **Meeting SDK : WebexSDK/Meeting**
 
     ```bash
    target 'WebexDemoApp' do
@@ -73,7 +73,7 @@ Assuming you already have an Xcode project, for example, *MyWebexApp*, for your 
    end
     ```
 
-   - **WebexCalling SDK :WebexSDK/Wxc**
+   - **WebexCalling SDK : WebexSDK/Wxc**
 
     ```bash
    target 'WebexDemoApp' do
@@ -90,7 +90,7 @@ Assuming you already have an Xcode project, for example, *MyWebexApp*, for your 
 
 5. In your app's `Info.plist`, add an entry named `GroupIdentifier` with the value set to your app's `GroupIdentifier`. This is necessary to obtain a path for storing the local data warehouse.
 
-6. Modify the `Signing & Capabilities` section in your xcode project as follows:
+6. Modify the `Signing & Capabilities` section in your Xcode project as follows:
 
    ![Signing and capabilities](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt35cd30ea3a66e443/signing_and_capabilities.png)
 

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-quickstart
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Post a Message with an Attachment
@@ -13,7 +13,7 @@ context_status: requires_parent_review
 
 ## Article introduction
 
-This article provides examples of common methods used in the meetings flow for the iOS Messaging SDK. For detailed method parameters, refer to the [SDK API Reference](https://developer.webex.com/docs/sdks/ios-sdk-overview#sdk-api-reference).
+This article provides examples of common methods used in the messaging flow for the iOS Messaging SDK. For detailed method parameters, refer to the [SDK API Reference](https://developer.webex.com/docs/sdks/ios-sdk-overview#sdk-api-reference).
 
 ---
 
@@ -29,15 +29,15 @@ To post a message to a space with an attachment:
 let text = Message.Text.html(html: html)
 let thumbnail = LocalFile.Thumbnail(path: thumbnailFilePath, mime: fileType, width: Int(image.size.width), height: Int(image.size.height))
 
-let localFile = LocalFile(path: filePath, name: fileName, mime: fileType, thumbnail: thumbnail, progressHandler: { progress in
+guard let localFile = LocalFile(path: filePath, name: fileName, mime: fileType, thumbnail: thumbnail, progressHandler: { progress in
                   // Implement progress bar
-            })
-webex.messages.post(text, toSpace: spaceId, withFiles: localFiles, completionHandler: { response in
-    switch response.result {
+            }) else { return }
+webex.messages.post(text, toSpace: spaceId, withFiles: [localFile], completionHandler: { result in
+    switch result {
     case .success(let message):
         // ...
     case .failure(let error):
         // ...
     }
-} 
+})
 ```

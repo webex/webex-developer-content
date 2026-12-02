@@ -59,7 +59,7 @@ webex.phone.dial("coworker@example.com", option: MediaOption.audioVideoScreenSha
             switch changed {
                 ...
             case .remoteSendingScreenShare(let sending):
-                call.screenShareRenderView = sending ? view : nil
+                call.screenShareRenderView = sending ? screenShareView : nil
             }
         }
     case .failure(let error):
@@ -81,7 +81,7 @@ webex.phone.dial("coworker@example.com", option: MediaOption.audioVideoScreenSha
 Change the layout for the active speaker and other attendees' composed video:
 
 ```swift
-let option: MediaOption = MediaOption.audioVideo(local: ..., remote: ...)
+var option: MediaOption = MediaOption.audioVideo(local: ..., remote: ...)
 option.compositedVideoLayout = .grid
 
 webex.phone.dial(spaceId, option: option) { ret in

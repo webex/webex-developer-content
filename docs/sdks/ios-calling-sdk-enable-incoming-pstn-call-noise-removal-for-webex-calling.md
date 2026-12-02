@@ -70,5 +70,5 @@ call.onReceivingNoiseInfoChanged = { info in
 Access `ReceivingNoiseInfo`:
 
 ```swift
-val infoObject = call.receivingNoiseInfo
+let infoObject = call.receivingNoiseInfo
 ```

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-screen-sharing
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Implement a Broadcast Upload Extension
@@ -17,7 +17,7 @@ The Webex iOS Meetings SDK allows you to share the entire screen of your iOS mob
 
 ---
 
-This article guides your through implementing screen sharing in your own iOS application.
+This article guides you through implementing screen sharing in your own iOS application.
 
 ## Selected section
 
@@ -47,14 +47,14 @@ To implement a broadcast upload extension:
 
 
 
-    ```swift
+    ```ruby
     target 'SDKExampleBroadcastExtension' do
         platform :ios, '15.0'
         pod 'WebexBroadcastExtensionKit'
     end
     ```
 
-If you use Swift Package Manager with WebexSDK 3.17.0 or later, which requires an iOS 15 or later deployment target, add the `WebexBroadcastExtensionKit` product to the broadcast extension target instead of editing a `Podfile`, and add `import WebexBroadcastExtensionKit` to `SampleHandler.swift`. Attach it to the extension target only, never to the app target.
+    If you use Swift Package Manager with WebexSDK 3.17.0 or later, which requires an iOS 15 or later deployment target, add the `WebexBroadcastExtensionKit` product to the broadcast extension target instead of editing a `Podfile`, and add `import WebexBroadcastExtensionKit` to `SampleHandler.swift`. Attach it to the extension target only, never to the app target.
 
 4. In Xcode, locate `SampleHandler.swift` in your broadcast extension folder. Use the SDK broadcast extension method to enable screen sharing. Add your app and extension to the same App Group and pass the App Group Identifier to the SDK:
 

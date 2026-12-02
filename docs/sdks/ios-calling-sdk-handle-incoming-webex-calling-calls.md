@@ -146,7 +146,7 @@ Here's how an app processes the incoming call notification:
     }
     ```
 
-    The application receives an incoming `Call` object through the `Phone.IncomingCallListener` observer, which is set using `webex.phone.onIncoming`.
+    The application receives an incoming `Call` object through the `onIncoming` callback, which is set using `webex.phone.onIncoming`.
 
 3. **Answering or rejecting a call:** The app can answer the call using the `answer` API or reject it using the `reject` API:
 
@@ -207,7 +207,7 @@ Key events include:
 
 ![Incoming call sequence diagram](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt44ffa353c9708dec/ios_sequence_diagram.png)
 
-## Hande Multiple Incoming Calls
+## Handle Multiple Incoming Calls
 
 Here's a typical scenario for managing two incoming calls:
 
@@ -220,5 +220,5 @@ Here's a typical scenario for managing two incoming calls:
     * The new call is answered.
 6. The user can switch between calls by toggling hold/resume states.
 7. Calls can be ended using their respective `call` object.
-8. `CallObserver` notifications should be handled to update the UI accordingly.
+8. `Call` event callbacks should be handled to update the UI accordingly.
 9. If the user rejects the new call, the active call remains uninterrupted.

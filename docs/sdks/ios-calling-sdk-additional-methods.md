@@ -79,10 +79,10 @@ call.externalTrackingId
 
 ## Retrieve Video Enabled Status
 
-The `isVideoEnabled()` method determines whether video calling is enabled for a user in the Control Hub, affecting the availability of local and remote video features for calls. It is applicable to Locus, CUCM, WebexCalling, and WebexForBroadworks calls only. This setting does not influence video availability for meetings. Available since v3.9.0:
+The `isVideoEnabled` property determines whether video calling is enabled for a user in the Control Hub, affecting the availability of local and remote video features for calls. It is applicable to Locus, CUCM, WebexCalling, and WebexForBroadworks calls only. This setting does not influence video availability for meetings. Available since v3.9.0:
 
 ```swift
-let isVideoEnabled = Call.isVideoEnabled
+let isVideoEnabled = call.isVideoEnabled
 // True if video is enabled, false otherwise.
 ```
 
@@ -96,24 +96,24 @@ The Bandwidth Extension Support feature allows developers to enhance receiver-si
 
 ```swift
 // Enable legacy receiver noise removal
-Webex.phone.useLegacyReceiverNoiseRemoval(useLegacy: true)
+webex.phone.useLegacyReceiverNoiseRemoval(useLegacy: true)
 
 // Disable legacy receiver noise removal to use new speech enhancement
-Webex.phone.useLegacyReceiverNoiseRemoval(useLegacy: false)
+webex.phone.useLegacyReceiverNoiseRemoval(useLegacy: false)
 ```
 
 #### Check if Speech Enhancement Is Enabled by Default
 
 ```swift
 // Check if speech enhancement is enabled by default
-let isEnabled = Webex.phone.isReceiverSpeechEnhancementEnabled
+let isEnabled = webex.phone.isReceiverSpeechEnhancementEnabled
 ```
 
 #### Enable/Disable Speech Enhancement by Default
 
 ```swift
 // Enable speech enhancement by default for all calls
-Webex.phone.enableReceiverSpeechEnhancement(shouldEnable: true) { result in
+webex.phone.enableReceiverSpeechEnhancement(shouldEnable: true) { result in
     switch result {
     case .success:
         print("Speech enhancement enabled by default")
@@ -123,7 +123,7 @@ Webex.phone.enableReceiverSpeechEnhancement(shouldEnable: true) { result in
 }
 
 // Disable speech enhancement by default for all calls
-Webex.phone.enableReceiverSpeechEnhancement(shouldEnable: false) { result in
+webex.phone.enableReceiverSpeechEnhancement(shouldEnable: false) { result in
     switch result {
     case .success:
         print("Speech enhancement disabled by default")
@@ -139,14 +139,14 @@ Webex.phone.enableReceiverSpeechEnhancement(shouldEnable: false) { result in
 
 ```swift
 // Check if speech enhancement is enabled for the current call
-let isEnabled = Webex.call.isReceiverSpeechEnhancementEnabled
+let isEnabled = call.isReceiverSpeechEnhancementEnabled
 ```
 
 #### Enable/Disable Speech Enhancement for the Current Call
 
 ```swift
 // Enable speech enhancement for the current call
-Webex.call.enableReceiverSpeechEnhancement(shouldEnable: true) { result in
+call.enableReceiverSpeechEnhancement(shouldEnable: true) { result in
     switch result {
     case .success:
         print("Speech enhancement enabled for the call")
@@ -156,7 +156,7 @@ Webex.call.enableReceiverSpeechEnhancement(shouldEnable: true) { result in
 }
 
 // Disable speech enhancement for the current call
-Webex.call.enableReceiverSpeechEnhancement(shouldEnable: false) { result in
+call.enableReceiverSpeechEnhancement(shouldEnable: false) { result in
     switch result {
     case .success:
         print("Speech enhancement disabled for the call")

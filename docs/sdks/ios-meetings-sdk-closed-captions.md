@@ -77,7 +77,7 @@ call.onClosedCaptionsInfoChanged = { info in
 Use the `getClosedCaptionsInfo` method to retrieve the closed captions info object, which contains information such as the current spoken and translation languages. Captions need to be enabled to use this method:
 
 ```swift
-let ccInfo = call.getClosedCaptionsInfo 
+let ccInfo = call.getClosedCaptionsInfo() 
 ```
 
 ### 6. Set the Spoken Language
@@ -85,7 +85,7 @@ let ccInfo = call.getClosedCaptionsInfo
 In instances that require a change in the spoken language, use the `setCurrentSpokenLanguage()` method. However, it's crucial to note that only the host can change the spoken language to ensure controlled communication flow:
 
 ```swift
-let ccInfo = call.setCurrentSpokenLanguage(language: LanguageItem, completionHandler: {
+call.setCurrentSpokenLanguage(language: LanguageItem, completionHandler: {
     error in
     print(error)
 }) 
@@ -96,7 +96,7 @@ let ccInfo = call.setCurrentSpokenLanguage(language: LanguageItem, completionHan
 Use the `setCurrentTranslationLanguage` method to change the language of closed captions. This method specifies the language in which the text is displayed to the application:
 
 ```swift
-let ccInfo = call.setCurrentTranslationLanguage(language: LanguageItem, completionHandler: {
+call.setCurrentTranslationLanguage(language: LanguageItem, completionHandler: {
     error in
     print(error)
 }) 
@@ -122,7 +122,7 @@ call.onClosedCaptionArrived = { caption in
 
 ## CaptionItem Details
 
-The `CaptionItem` object holds the caption text, speaker ID, display name, and an `isFinal` flag. The `onCaptionArrived()` method triggers initially with each spoken word (`isFinal=false`). When the speaker pauses or stops, it refines the text for accuracy and context, triggering again with `isFinal=true`. The `isFinal=true` flag indicates that the sentence is complete.
+The `CaptionItem` object holds the caption text, speaker ID, display name, and an `isFinal` flag. The `onClosedCaptionArrived` callback triggers initially with each spoken word (`isFinal=false`). When the speaker pauses or stops, it refines the text for accuracy and context, triggering again with `isFinal=true`. The `isFinal=true` flag indicates that the sentence is complete.
 
 For example the following spoken phrase, "Hello developer, how are you?" can trigger the following callbacks:
 

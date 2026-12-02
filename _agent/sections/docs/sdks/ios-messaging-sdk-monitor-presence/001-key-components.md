@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-monitor-presence
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Key Components
@@ -32,16 +32,16 @@ The presence related methods can be accessed through the `PersonClient` object.
 Following are the key methods, and statuses provided for presence monitoring:
 
 - **PresenceHandle**
-  - `getHandle(): Long`: Returns the unique handle identifier associated with each `contactID`.
-  - `getContactId(): String`: Returns the contact ID.
-  - `isValid(): Boolean`: Indicates if the handle is valid, returning `false` for invalid or bot contact IDs.
+  - `handle: NSNumber`: Returns the unique handle identifier associated with each `contactId`.
+  - `contactId: String`: Returns the contact ID.
+  - `isValid: Bool`: Indicates if the handle is valid, returning `false` for invalid or bot contact IDs.
 
 - **Presence**
-  - `getContactId(): String`: Returns the contact ID associated with this presence status.
-  - `getStatus(): PresenceStatus`: Returns the current presence status.
-  - `getCustomStatus(): String`: Returns a custom status message if set by the user.
-  - `getLastActiveTime(): Long`: Returns the last active UTC time in milliseconds.
-  - `getExpiresTime(): Long`: Returns the status expiration UTC time in milliseconds for states like DND, OutOfOffice, etc.
+  - `contactId: String`: Returns the contact ID associated with this presence status.
+  - `status: PresenceStatus`: Returns the current presence status.
+  - `customStatus: String`: Returns a custom status message if set by the user.
+  - `lastActiveTime: Date`: Returns the last active time.
+  - `expiresTime: Date`: Returns the status expiration time for states like DND, OutOfOffice, etc.
 
 - **Presence States**
 

@@ -24,7 +24,7 @@ To add a participant to a call:
 
     ```swift
     oldCall?.holdCall(putOnHold: true) { error in 
-        if(error != nil) {
+        if(error == nil) {
             // hold success
         }
     }
@@ -51,7 +51,7 @@ To add a participant to a call:
             // Call association failed.
         }
     })
-    ````
+    ```
 
 3. Merge the old call with the new one:
 
@@ -75,7 +75,7 @@ In an assisted transfer, the initiator (User A) connects with a third party (Use
 
     ```swift
     oldCall?.holdCall(putOnHold: true) { error in 
-        if(error != nil) {
+        if(error == nil) {
             // hold success
         }
     }

@@ -109,9 +109,9 @@ Flyweel MCP integrates your AI assistant with live Google Ads and Meta Ads data,
 
 The DocuSign Navigator MCP Server integrates your AI assistant with your legal agreements, allowing you to query your DocuSign Navigator repository using natural language.
 
-- **Server URL:** `https://docusign-navigator.thisdot.co/mcp`
+- **Server URL:** `https://mcp.docusign.com/mcp`
 - **Auth Type:** OAuth 2.0 Authorization Code
-- **More details:** [DocuSign Navigator MCP repository](https://github.com/thisdot/docusign-navigator-mcp)
+- **More details:** [Docusign MCP Server documentation](https://developers.docusign.com/platform/mcp-server/)
 
 ## AgentPMT
 

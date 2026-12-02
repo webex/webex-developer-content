@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-closed-captions
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Using Closed Captions
@@ -78,7 +78,7 @@ call.onClosedCaptionsInfoChanged = { info in
 Use the `getClosedCaptionsInfo` method to retrieve the closed captions info object, which contains information such as the current spoken and translation languages. Captions need to be enabled to use this method:
 
 ```swift
-let ccInfo = call.getClosedCaptionsInfo 
+let ccInfo = call.getClosedCaptionsInfo() 
 ```
 
 ### 6. Set the Spoken Language
@@ -86,7 +86,7 @@ let ccInfo = call.getClosedCaptionsInfo
 In instances that require a change in the spoken language, use the `setCurrentSpokenLanguage()` method. However, it's crucial to note that only the host can change the spoken language to ensure controlled communication flow:
 
 ```swift
-let ccInfo = call.setCurrentSpokenLanguage(language: LanguageItem, completionHandler: {
+call.setCurrentSpokenLanguage(language: LanguageItem, completionHandler: {
     error in
     print(error)
 }) 
@@ -97,7 +97,7 @@ let ccInfo = call.setCurrentSpokenLanguage(language: LanguageItem, completionHan
 Use the `setCurrentTranslationLanguage` method to change the language of closed captions. This method specifies the language in which the text is displayed to the application:
 
 ```swift
-let ccInfo = call.setCurrentTranslationLanguage(language: LanguageItem, completionHandler: {
+call.setCurrentTranslationLanguage(language: LanguageItem, completionHandler: {
     error in
     print(error)
 }) 

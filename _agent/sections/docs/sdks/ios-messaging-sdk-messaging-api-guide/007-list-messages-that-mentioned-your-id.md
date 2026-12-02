@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - List Messages That Mentioned Your ID
@@ -23,18 +23,21 @@ The SDK lets you easily implement real-time messaging capabilities including pos
 
 ## List Messages That Mentioned Your ID
 
-To list messages in which your ID is mentioned within a group room:
+To list messages in which your ID is mentioned within a group room, get your person ID and pass it in the `mentionedPeople` array:
 
 ```swift
-let mentioned = Mention.person("me")
-webex.messages.list(roomId: "{room id}", max: 50, mentionedPeople: mentioned) { response in
-    switch response.result {
-    case .success(let messages):
-        // ...
-        break
-    case .failure(let err):
-        // ...
-        break
+webex.people.getMe { result in
+    guard case .success(let me) = result, let myId = me.id else { return }
+    let mentioned = [Mention.person(MentionPos(id: myId, start: 0, end: 0))]
+    webex.messages.list(spaceId: "{space id}", max: 50, mentionedPeople: mentioned) { result in
+        switch result {
+        case .success(let messages):
+            // ...
+            break
+        case .failure(let err):
+            // ...
+            break
+        }
     }
 }
 ```

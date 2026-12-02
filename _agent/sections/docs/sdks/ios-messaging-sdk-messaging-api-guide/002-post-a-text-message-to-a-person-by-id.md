@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Post a Text Message to a Person by ID
@@ -26,12 +26,12 @@ The SDK lets you easily implement real-time messaging capabilities including pos
 To post a text message to a particular participant using their `personId`:
 
 ```swift
-webex.messages.post(personId: "{personId}", text: "text..."){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toPerson: "{personId}", withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -45,12 +45,12 @@ To post a text message to a person using their email address:
 ```swift
 guard let emailAddress = EmailAddress.fromString("{person email address}") else{ return }
 
-webex.messages.post(personEmail: emailAddress, text: "text..."){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toPersonEmail: emailAddress, withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -59,15 +59,15 @@ webex.messages.post(personEmail: emailAddress, text: "text..."){ response in
 
 ### Post a Text Message to a Room
 
-To post a text message to a room using its `roomId`:
+To post a text message to a room using its `spaceId`:
 
 ```swift
-webex.messages.post(roomId: "{roomId}", text: "text..."){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toSpace: "{spaceId}", withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -79,17 +79,17 @@ webex.messages.post(roomId: "{roomId}", text: "text..."){ response in
 To post a message that includes mention(s) of individual person(s):
 
 ```swift
-//create person mention items with personId
-let mentionItem1 = Mention.person("{personId1}")
-let mentionItem2 = Mention.person("{personId2}")
+//create person mention items with personId and the mention's start and end positions in the message text
+let mentionItem1 = Mention.person(MentionPos(id: "{personId1}", start: start1, end: end1))
+let mentionItem2 = Mention.person(MentionPos(id: "{personId2}", start: start2, end: end2))
 let mentionArray = [mentionItem1, mentionItem2]
 
-webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toSpace: "{spaceId}", mentions: mentionArray, withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -101,16 +101,16 @@ webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray)
 To post a message that includes a group mention:
 
 ```swift
-//create a group mention item.
-let mentionItem = Mention.all
+//create a group mention item with the mention's start and end positions in the message text.
+let mentionItem = Mention.all(MentionPos(id: "", start: start, end: end))
 let mentionArray = [mentionItem]
 
-webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toSpace: "{spaceId}", mentions: mentionArray, withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }

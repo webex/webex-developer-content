@@ -51,6 +51,7 @@ webex.phone.onIncoming = { call in
     else {
         // success
     }
+    }
 }
 ```
 
@@ -69,7 +70,7 @@ if(webex.phone.getCallingType() == Phone.CallingType.WebexCalling){
 The user's license dictates their access to messaging, meeting, and calling features. The `webex.people.getProductCapability()` method enables you to verify the user's product capabilities:
 
 ```swift
-let capability: ProductCapability = webex.people.getProductCapability()
+let capability: PersonClient.ProductCapability = webex.people.getProductCapability()
 let hasCalling = capability.isCallingSupported
 let hasMeeting = capability.isMeetingSupported
 let hasMessaging = capability.isMessagingSupported

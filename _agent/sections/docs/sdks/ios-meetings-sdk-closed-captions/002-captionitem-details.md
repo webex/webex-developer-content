@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-closed-captions
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - CaptionItem Details
@@ -29,7 +29,7 @@ Each participant in the meeting can independently enable closed captions in the 
 
 ## CaptionItem Details
 
-The `CaptionItem` object holds the caption text, speaker ID, display name, and an `isFinal` flag. The `onCaptionArrived()` method triggers initially with each spoken word (`isFinal=false`). When the speaker pauses or stops, it refines the text for accuracy and context, triggering again with `isFinal=true`. The `isFinal=true` flag indicates that the sentence is complete.
+The `CaptionItem` object holds the caption text, speaker ID, display name, and an `isFinal` flag. The `onClosedCaptionArrived` callback triggers initially with each spoken word (`isFinal=false`). When the speaker pauses or stops, it refines the text for accuracy and context, triggering again with `isFinal=true`. The `isFinal=true` flag indicates that the sentence is complete.
 
 For example the following spoken phrase, "Hello developer, how are you?" can trigger the following callbacks:
 

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-multistream
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Pin Participant Streams
@@ -56,7 +56,7 @@ Multistream pinning allows you to pin a participant's stream while viewing the a
 To pin or update a pinned participant stream:
 
 ```swift
-    fun setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
+    func setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
 ```
 
 Define the video quality options:
@@ -76,7 +76,7 @@ Define the video quality options:
 To unpin a participant's stream:
 
 ```swift
-fun removeMediaStreamCategoryC(participantId: String)
+func removeMediaStreamCategoryC(participantId: String)
 ```
 
 ### 3. Check for Pinning Support
@@ -84,7 +84,7 @@ fun removeMediaStreamCategoryC(participantId: String)
 To determine if stream pinning is supported:
 
 ```swift
-var isMediaStreamsPinningSupported : Boolean
+var isMediaStreamsPinningSupported: Bool
 ```
 
 ### 4. Listen for Media Stream Changes

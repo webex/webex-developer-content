@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-basic-webex-calling-usage
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Hold or Resume a Call
@@ -23,7 +23,7 @@ Hold a call:
 
 ```swift
 call.holdCall(putOnHold: true) { error in 
-    if(error != nil) {
+    if(error == nil) {
         // hold success
     }
 }
@@ -33,7 +33,7 @@ Resume a call:
 
 ```swift
 call.holdCall(putOnHold: false) { error in 
-    if(error != nil) {
+    if(error == nil) {
         // Resume success
     }
 }
@@ -42,5 +42,5 @@ call.holdCall(putOnHold: false) { error in
 Check if a call is on hold:
 
 ```swift
-let isOnHold = call?.isOnHold()
+let isOnHold = call?.isOnHold
 ```

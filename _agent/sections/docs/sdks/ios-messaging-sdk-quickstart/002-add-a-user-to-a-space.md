@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-quickstart
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Add a User to a Space
@@ -13,7 +13,7 @@ context_status: requires_parent_review
 
 ## Article introduction
 
-This article provides examples of common methods used in the meetings flow for the iOS Messaging SDK. For detailed method parameters, refer to the [SDK API Reference](https://developer.webex.com/docs/sdks/ios-sdk-overview#sdk-api-reference).
+This article provides examples of common methods used in the messaging flow for the iOS Messaging SDK. For detailed method parameters, refer to the [SDK API Reference](https://developer.webex.com/docs/sdks/ios-sdk-overview#sdk-api-reference).
 
 ---
 
@@ -35,7 +35,6 @@ webex.memberships.create(spaceId: spaceId, personEmail: email) { result in
             // Handle failure
             print("Error creating membership: \(error)")
         }
-    }
 }
 ```
 
@@ -44,13 +43,12 @@ webex.memberships.create(spaceId: spaceId, personEmail: email) { result in
 To post a message in the space:
 
 ```swift
-webex.messages.post(roomId: "spaceId", text: Message.Text.plain(plain: "hello world")){ response in
+webex.messages.post(Message.Text.plain(plain: "hello world"), toSpace: spaceId, withFiles: nil){ result in
     switch result {
         case .success(let message):
             // ...
         case .failure(let error):
             // ...
         }
-    }
 }
 ```

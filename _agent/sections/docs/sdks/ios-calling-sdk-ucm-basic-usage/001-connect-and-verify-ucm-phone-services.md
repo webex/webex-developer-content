@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-ucm-basic-usage
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Connect and Verify UCM Phone Services
@@ -63,12 +63,12 @@ To connect and verify the UCM phone services:
         }
     }
 
-    extension HomeViewController: WebexUCLoginDelegate {
+    extension YourViewController: WebexUCLoginDelegate {
         func onUCLoggedIn() {
             // CUCM login attempt was successful.
         }
 
-        func onUCLoginFailed() {
+        func onUCLoginFailed(failureReason: UCLoginFailureReason) {
             // CUCM login attempt failed.
         }
         
@@ -95,7 +95,7 @@ To connect and verify the UCM phone services:
         func showUCNonSSOLoginView() {
             // If your UCM server requires a non-SSO (username/password) flow, this delegate method will be invoked.
             // You should collect the username and password from the user and call the method below: 
-            webex.setCUCMCredential(username: "user@example.com", password: "SuperSecret")
+            webex.setCallServiceCredential(username: "user@example.com", password: "SuperSecret")
         }
     }
     ```

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-webex-calling-conferences-and-transfers
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Add a Participant to a Call
@@ -27,7 +27,7 @@ To add a participant to a call:
 
     ```swift
     oldCall?.holdCall(putOnHold: true) { error in 
-        if(error != nil) {
+        if(error == nil) {
             // hold success
         }
     }
@@ -54,7 +54,7 @@ To add a participant to a call:
             // Call association failed.
         }
     })
-    ````
+    ```
 
 3. Merge the old call with the new one:
 

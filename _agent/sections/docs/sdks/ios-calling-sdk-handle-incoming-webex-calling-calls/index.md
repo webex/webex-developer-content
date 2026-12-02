@@ -8,4 +8,4 @@
 - [Processing the Incoming Call Payload](002-processing-the-incoming-call-payload.md)
 - [Call Observer Events](003-call-observer-events.md)
 - [Incoming Call Sequence Diagram](004-incoming-call-sequence-diagram.md)
-- [Hande Multiple Incoming Calls](005-hande-multiple-incoming-calls.md)
+- [Handle Multiple Incoming Calls](005-handle-multiple-incoming-calls.md)

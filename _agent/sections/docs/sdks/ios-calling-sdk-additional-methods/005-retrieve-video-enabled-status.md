@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-additional-methods
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Retrieve Video Enabled Status
@@ -27,9 +27,9 @@ This article describes additional methods available in the Webex Calling iOS SDK
 
 ## Retrieve Video Enabled Status
 
-The `isVideoEnabled()` method determines whether video calling is enabled for a user in the Control Hub, affecting the availability of local and remote video features for calls. It is applicable to Locus, CUCM, WebexCalling, and WebexForBroadworks calls only. This setting does not influence video availability for meetings. Available since v3.9.0:
+The `isVideoEnabled` property determines whether video calling is enabled for a user in the Control Hub, affecting the availability of local and remote video features for calls. It is applicable to Locus, CUCM, WebexCalling, and WebexForBroadworks calls only. This setting does not influence video availability for meetings. Available since v3.9.0:
 
 ```swift
-let isVideoEnabled = Call.isVideoEnabled
+let isVideoEnabled = call.isVideoEnabled
 // True if video is enabled, false otherwise.
 ```

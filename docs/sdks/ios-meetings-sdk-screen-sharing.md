@@ -16,7 +16,7 @@ The Webex iOS Meetings SDK allows you to share the entire screen of your iOS mob
 
 ---
 
-This article guides your through implementing screen sharing in your own iOS application.
+This article guides you through implementing screen sharing in your own iOS application.
 
 ## Set the App Group
 
@@ -68,14 +68,14 @@ To implement a broadcast upload extension:
 
 
 
-    ```swift
+    ```ruby
     target 'SDKExampleBroadcastExtension' do
         platform :ios, '15.0'
         pod 'WebexBroadcastExtensionKit'
     end
     ```
 
-If you use Swift Package Manager with WebexSDK 3.17.0 or later, which requires an iOS 15 or later deployment target, add the `WebexBroadcastExtensionKit` product to the broadcast extension target instead of editing a `Podfile`, and add `import WebexBroadcastExtensionKit` to `SampleHandler.swift`. Attach it to the extension target only, never to the app target.
+    If you use Swift Package Manager with WebexSDK 3.17.0 or later, which requires an iOS 15 or later deployment target, add the `WebexBroadcastExtensionKit` product to the broadcast extension target instead of editing a `Podfile`, and add `import WebexBroadcastExtensionKit` to `SampleHandler.swift`. Attach it to the extension target only, never to the app target.
 
 4. In Xcode, locate `SampleHandler.swift` in your broadcast extension folder. Use the SDK broadcast extension method to enable screen sharing. Add your app and extension to the same App Group and pass the App Group Identifier to the SDK:
 
@@ -281,13 +281,13 @@ To configure `ShareConfig`:
 
 ```swift
     // This doesn't set any special optimization. Maximum is 3 fps. This is the default setting if no parameters are passed to the shareConfig param.
-    let shareConfig = ShareConfig(ShareOptimizeType.Default, false)
+    let shareConfig = ShareConfig(shareType: ShareOptimizeType.Default, enableAudio: false)
 
     // This helps in optimizing screenshare while sharing video and motion without audio. Maximum is 30 fps.
-    let shareConfig = ShareConfig(ShareOptimizeType.OptimizeVideo, false)
+    let shareConfig = ShareConfig(shareType: ShareOptimizeType.OptimizeVideo, enableAudio: false)
 
     // This helps in optimizing screenshare while sharing text and images. Maximum is 3 fps. Resolution of text and images gets better.
-    let shareConfig = ShareConfig(ShareOptimizeType.OptimizeText, false)
+    let shareConfig = ShareConfig(shareType: ShareOptimizeType.OptimizeText, enableAudio: false)
 ```
 
 ### Configure OptimizeVideo in BroadcastExtension

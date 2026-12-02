@@ -185,18 +185,19 @@ Handle the `AuxStreamClosedEvent` to hide the stream view upon successful closur
                     switch result {
                     case .success(let auxStream):
                     // Perform actions with auxStream.
+                        break
                     case .failure(let error):
-
+                        break
                     @unknown default:
                         break
                     }
 
                 case .auxStreamPersonChangedEvent(let auxStream, let old, let new):
-                
+                    break
                 case .auxStreamSendingVideoEvent(let auxStream):
-                
+                    break
                 case .auxStreamSizeChangedEvent(let auxStream):
-                
+                    break
                 case .auxStreamClosedEvent(let view, let error):
                     if error == nil {
                      // Perform actions when the stream closes successfully.

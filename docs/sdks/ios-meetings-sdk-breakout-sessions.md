@@ -40,11 +40,11 @@ Represents the settings/information for all the Breakout Sessions configured by 
 
 The start time of the breakout sessions.
 
-### 2. duration: Double
+### 2. duration: Double?
 
 The duration of the breakout sessions in seconds.
 
-### 3. delay: Double
+### 3. delay: Double?
 
 The delay time in seconds before the breakout sessions are ended after the closing process starts.
 
@@ -52,7 +52,7 @@ The delay time in seconds before the breakout sessions are ended after the closi
 
 Indicates whether participants can return to the main session after the breakout sessions are closed.
 
-### 5. canJoinLater: Bool
+### 5. allowJoinLater: Bool
 
 Determines if participants can join the session later.
 
@@ -81,13 +81,13 @@ This section describes attendee support methods.
 Join a breakout session.
 
 ```swift
-webex.phone.joinBreakoutSession(breakoutSession: BreakoutSession)
+call.joinBreakoutSession(breakoutSession: breakoutSession)
 ```
 
 Return to the main session.
 
 ```swift
-webex.phone.returnToMainSession()
+call.returnToMainSession()
 ```
 
 ## Breakout Session Events
@@ -97,7 +97,7 @@ webex.phone.returnToMainSession()
 Triggered when breakout sessions are enabled for a meeting:
 
 ```swift
-webex.phone.call.onSessionEnabled
+call.onSessionEnabled = { }
 ```
 
 ### 2. Session Started
@@ -105,7 +105,7 @@ webex.phone.call.onSessionEnabled
 Occurs when a breakout session starts, returning a breakout object with session info:
 
 ```swift
-webex.phone.call.onSessionStarted(breakout: Breakout)
+call.onSessionStarted = { breakout in }
 ```
 
 ### 3. Session Joined
@@ -113,7 +113,7 @@ webex.phone.call.onSessionStarted(breakout: Breakout)
 Occurs when an attendee joins a breakout session, either manually or when assigned and started by the host:
 
 ```swift
-webex.phone.call.onSessionJoined(breakoutSession: BreakoutSession)
+call.onSessionJoined = { breakoutSession in }
 ```
 
 ### 4. Breakout Sessions List Updated
@@ -121,7 +121,7 @@ webex.phone.call.onSessionJoined(breakoutSession: BreakoutSession)
 Triggered when the list of joinable breakout sessions for an attendee is updated:
 
 ```swift
-webex.phone.call.onJoinableSessionUpdated(breakoutSessions: List<BreakoutSession>)
+call.onJoinableSessionListUpdated = { (breakoutSessions: [Call.BreakoutSession]) in }
 ```
 
 ### 5. Breakout updated
@@ -129,7 +129,7 @@ webex.phone.call.onJoinableSessionUpdated(breakoutSessions: List<BreakoutSession
 Triggered when breakout settings are updated:
 
 ```swift
-webex.phone.call.onBreakoutUpdated(breakout: Breakout)
+call.onBreakoutUpdated = { breakout in }
 ```
 
 ### 6. Joined Session Updated
@@ -137,7 +137,7 @@ webex.phone.call.onBreakoutUpdated(breakout: Breakout)
 Triggered when the breakout session an attendee has joined is updated:
 
 ```swift
-webex.phone.call.onJoinedSessionUpdated(breakoutSession: BreakoutSession)
+call.onJoinedSessionUpdated = { breakoutSession in }
 ```
 
 ### 7. Broadcast Message Received
@@ -145,7 +145,7 @@ webex.phone.call.onJoinedSessionUpdated(breakoutSession: BreakoutSession)
 Occurs when a broadcast message from the host is received by the participant in a session:
 
 ```swift
-webex.phone.call.onBroadcastMessageReceivedFromHost(message: String)
+call.onBroadcastMessageReceivedFromHost = { message in }
 ```
 
 ### 8. Host Asking To Return To Main Session
@@ -153,15 +153,15 @@ webex.phone.call.onBroadcastMessageReceivedFromHost(message: String)
 Triggered when the host requests participants to return to the main meeting:
 
 ```swift
-webex.phone.call.onHostAskingReturnToMainSession
+call.onHostAskingReturnToMainSession = { }
 ```
 
 ### 9. Session Closing
 
-Occurs when the breakout session is about to close, either immediately or after a delay configured by the host or co-host. The delay can be retrieved using the `Breakout.getDelay()` method:
+Occurs when the breakout session is about to close, either immediately or after a delay configured by the host or co-host. The delay can be retrieved using the `Breakout.delay` property:
 
 ```swift
-webex.phone.call.onSessionClosing
+call.onSessionClosing = { }
 ```
 
 ### 10. Returned to Main Session
@@ -169,7 +169,7 @@ webex.phone.call.onSessionClosing
 Triggered when a participant returns to the main session:
 
 ```swift
-webex.phone.call.onReturnedToMainSession
+call.onReturnedToMainSession = { }
 ```
 
 ### 11. Error Occurred
@@ -177,5 +177,5 @@ webex.phone.call.onReturnedToMainSession
 Triggered when an error occurs while joining a session or returning to the main session:
 
 ```swift
-webex.phone.call.onBreakoutErrorHappened(BreakoutError)
+call.onBreakoutErrorHappened = { error in }
 ```

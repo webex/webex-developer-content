@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/federated-through-external-registry-mcp-servers
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - DocuSign Navigator
@@ -23,6 +23,6 @@ Federated through External Registry servers are developed by third parties and i
 
 The DocuSign Navigator MCP Server integrates your AI assistant with your legal agreements, allowing you to query your DocuSign Navigator repository using natural language.
 
-- **Server URL:** `https://docusign-navigator.thisdot.co/mcp`
+- **Server URL:** `https://mcp.docusign.com/mcp`
 - **Auth Type:** OAuth 2.0 Authorization Code
-- **More details:** [DocuSign Navigator MCP repository](https://github.com/thisdot/docusign-navigator-mcp)
+- **More details:** [Docusign MCP Server documentation](https://developers.docusign.com/platform/mcp-server/)

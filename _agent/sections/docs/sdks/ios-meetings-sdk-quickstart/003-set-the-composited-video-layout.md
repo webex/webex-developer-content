@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-quickstart
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Set the Composited Video Layout
@@ -26,7 +26,7 @@ The `Webex` instance is the core access point for the SDK, providing access to a
 Change the layout for the active speaker and other attendees' composed video:
 
 ```swift
-let option: MediaOption = MediaOption.audioVideo(local: ..., remote: ...)
+var option: MediaOption = MediaOption.audioVideo(local: ..., remote: ...)
 option.compositedVideoLayout = .grid
 
 webex.phone.dial(spaceId, option: option) { ret in

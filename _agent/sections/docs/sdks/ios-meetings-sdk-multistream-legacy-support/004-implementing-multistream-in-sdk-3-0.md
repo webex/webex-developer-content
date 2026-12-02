@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-multistream-legacy-support
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Implementing Multistream in SDK 3.0
@@ -74,18 +74,19 @@ Handle the `AuxStreamClosedEvent` to hide the stream view upon successful closur
                     switch result {
                     case .success(let auxStream):
                     // Perform actions with auxStream.
+                        break
                     case .failure(let error):
-
+                        break
                     @unknown default:
                         break
                     }
 
                 case .auxStreamPersonChangedEvent(let auxStream, let old, let new):
-                
+                    break
                 case .auxStreamSendingVideoEvent(let auxStream):
-                
+                    break
                 case .auxStreamSizeChangedEvent(let auxStream):
-                
+                    break
                 case .auxStreamClosedEvent(let view, let error):
                     if error == nil {
                      // Perform actions when the stream closes successfully.

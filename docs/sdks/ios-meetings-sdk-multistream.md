@@ -87,7 +87,7 @@ Category-A contains a single active speaker stream. Add or update this stream wi
 
 ```swift
 // Duplicate if true; the same active speaker will also be included in Category-B streams.
-fun setMediaStreamCategoryA(duplicate: Boolean, quality: MediaStreamQuality)
+func setMediaStreamCategoryA(duplicate: Bool, quality: MediaStreamQuality)
 ```
 
 Define the video quality:
@@ -110,7 +110,7 @@ Set parameters for all Category-B streams:
 - If the number of existing B streams is more than `numStreams`, the extra B streams will be removed.
 
 ```swift
-fun setMediaStreamsCategoryB(numStreams: Int, quality: MediaStreamQuality)
+func setMediaStreamsCategoryB(numStreams: Int, quality: MediaStreamQuality)
 ```
 
 ### 5. Remove Media Stream from Category-A
@@ -118,7 +118,7 @@ fun setMediaStreamsCategoryB(numStreams: Int, quality: MediaStreamQuality)
 Remove the active speaker stream from Category-A:
 
 ```swift
-fun removeMediaStreamCategoryA()
+func removeMediaStreamCategoryA()
 ```
 
 After removal, if Category-B exists, all streams have equal priority, and no changes occur based on speaking activity.
@@ -128,7 +128,7 @@ After removal, if Category-B exists, all streams have equal priority, and no cha
 To clear all Category-B streams:
 
 ```swift
-fun removeMediaStreamsCategoryB()
+func removeMediaStreamsCategoryB()
 ```
 
 After clearing the Category-B streams, if Category-A remains, only the active speaker's stream is visible.
@@ -156,7 +156,7 @@ Multistream pinning allows you to pin a participant's stream while viewing the a
 To pin or update a pinned participant stream:
 
 ```swift
-    fun setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
+    func setMediaStreamCategoryC(participantId: String, quality: MediaStreamQuality)
 ```
 
 Define the video quality options:
@@ -176,7 +176,7 @@ Define the video quality options:
 To unpin a participant's stream:
 
 ```swift
-fun removeMediaStreamCategoryC(participantId: String)
+func removeMediaStreamCategoryC(participantId: String)
 ```
 
 ### 3. Check for Pinning Support
@@ -184,7 +184,7 @@ fun removeMediaStreamCategoryC(participantId: String)
 To determine if stream pinning is supported:
 
 ```swift
-var isMediaStreamsPinningSupported : Boolean
+var isMediaStreamsPinningSupported: Bool
 ```
 
 ### 4. Listen for Media Stream Changes

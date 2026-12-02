@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-multistream
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Implement Multistream
@@ -86,7 +86,7 @@ Category-A contains a single active speaker stream. Add or update this stream wi
 
 ```swift
 // Duplicate if true; the same active speaker will also be included in Category-B streams.
-fun setMediaStreamCategoryA(duplicate: Boolean, quality: MediaStreamQuality)
+func setMediaStreamCategoryA(duplicate: Bool, quality: MediaStreamQuality)
 ```
 
 Define the video quality:
@@ -109,7 +109,7 @@ Set parameters for all Category-B streams:
 - If the number of existing B streams is more than `numStreams`, the extra B streams will be removed.
 
 ```swift
-fun setMediaStreamsCategoryB(numStreams: Int, quality: MediaStreamQuality)
+func setMediaStreamsCategoryB(numStreams: Int, quality: MediaStreamQuality)
 ```
 
 ### 5. Remove Media Stream from Category-A
@@ -117,7 +117,7 @@ fun setMediaStreamsCategoryB(numStreams: Int, quality: MediaStreamQuality)
 Remove the active speaker stream from Category-A:
 
 ```swift
-fun removeMediaStreamCategoryA()
+func removeMediaStreamCategoryA()
 ```
 
 After removal, if Category-B exists, all streams have equal priority, and no changes occur based on speaking activity.
@@ -127,7 +127,7 @@ After removal, if Category-B exists, all streams have equal priority, and no cha
 To clear all Category-B streams:
 
 ```swift
-fun removeMediaStreamsCategoryB()
+func removeMediaStreamsCategoryB()
 ```
 
 After clearing the Category-B streams, if Category-A remains, only the active speaker's stream is visible.

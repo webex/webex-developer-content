@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-virtual-background
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Virtual Background Notes
@@ -28,4 +28,4 @@ When using custom virtual backgrounds, consider the following guidelines:
 - Supported image formats for custom backgrounds are JPG and PNG.
 - The SDK resizes images larger than 1280x720 to avoid excessive CPU usage.
 - Application storage will increase based on the custom images used.
-- High CPU usage by the Virtual Background feature may trigger `CallObserver.onCpuHitThreshold()`. If that happens, consider disabling the feature.
+- High CPU usage by the Virtual Background feature may trigger `Call.onCpuHitThreshold`. If that happens, consider disabling the feature.

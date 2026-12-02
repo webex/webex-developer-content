@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-breakout-sessions
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Breakout
@@ -41,11 +41,11 @@ Represents the settings/information for all the Breakout Sessions configured by 
 
 The start time of the breakout sessions.
 
-### 2. duration: Double
+### 2. duration: Double?
 
 The duration of the breakout sessions in seconds.
 
-### 3. delay: Double
+### 3. delay: Double?
 
 The delay time in seconds before the breakout sessions are ended after the closing process starts.
 
@@ -53,6 +53,6 @@ The delay time in seconds before the breakout sessions are ended after the closi
 
 Indicates whether participants can return to the main session after the breakout sessions are closed.
 
-### 5. canJoinLater: Bool
+### 5. allowJoinLater: Bool
 
 Determines if participants can join the session later.

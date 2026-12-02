@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-virtual-background
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - How to Use Virtual Background
@@ -30,7 +30,7 @@ The following sections describe how to use the virtual background functionality 
 To check if the device supports virtual backgrounds:
 
 ```swift
-isVirtualBackgroundSupported: Bool
+var isVirtualBackgroundSupported: Bool
 ```
 
 ### Fetch Available Virtual Backgrounds
@@ -38,7 +38,7 @@ isVirtualBackgroundSupported: Bool
 To retrieve available virtual backgrounds:
 
 ```swift
-fetchVirtualBackgrounds(completionHandler: @escaping (_ result: Result<[VirtualBackground]>) -> Void)
+func fetchVirtualBackgrounds(completionHandler: @escaping (_ result: Result<[VirtualBackground]>) -> Void)
 ```
 
 ### Upload a Custom Virtual Background

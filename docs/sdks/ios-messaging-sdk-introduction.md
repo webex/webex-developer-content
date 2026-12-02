@@ -32,5 +32,5 @@ To get started, explore the following resources:
 2. [Integrate iOS SDK](https://developer.webex.com/docs/sdks/ios-messaging-sdk-integrate-the-sdk)
 3. [Authorization](https://developer.webex.com/docs/sdks/ios-messaging-sdk-authorization)
 4. [Quickstart Guide](https://developer.webex.com/docs/sdks/ios-messaging-sdk-quickstart)
-5. [Messaging API Guide](https://developer.webex.com/docs/sdks/ios-messaging-sdk-features-and-methods)
+5. [Messaging API Guide](https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide)
 6. [Presence Status](https://developer.webex.com/docs/sdks/ios-messaging-sdk-monitor-presence)

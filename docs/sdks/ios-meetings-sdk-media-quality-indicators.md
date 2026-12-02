@@ -16,7 +16,7 @@ Understand media quality during a call or meeting by registering a callback for 
 
 ---
 
-Media Quality Indicator methods provides insights into the network conditions and device status during an active call. It includes notifications for issues like poor uplink, poor downlink, network loss, and confirmation of a good connection.
+Media Quality Indicator methods provide insights into the network conditions and device status during an active call. It includes notifications for issues like poor uplink, poor downlink, network loss, and confirmation of a good connection.
 
 
 
@@ -35,16 +35,22 @@ call.onMediaQualityInfoChanged = { indicator in
     switch indicator {
     case .Good:
                // Quality is good.
+               break
     case .PoorUplink:
                // Poor uplink local network condition, e.g., packet loss or jitter between the media server and device while sending media.
+               break
     case .PoorDownlink:
                // Poor downlink local network condition, e.g., packet loss or jitter between the media server and device while receiving media.
+               break
     case .NetworkLost:
                 // Network lost.
+                break
     case .DeviceLimitation:
                 // The device has poor capability, e.g., insufficient CPU cores or memory size.
+                break
     case .HighCpuUsage:
                // The device has high CPU usage.
+               break
   }
 }
 ```
@@ -59,4 +65,4 @@ To unregister from meeting quality updates:
 call.onMediaQualityInfoChanged = nil
 ```
 
-![Unregistered from meeting quality upates](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltbcfb44304395bc61/mqi2.gif)
+![Unregistered from meeting quality updates](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltbcfb44304395bc61/mqi2.gif)

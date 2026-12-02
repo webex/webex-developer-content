@@ -48,7 +48,7 @@ Assuming you already have an Xcode project, for example, `MyWebexApp`, here are 
     pod setup
     ```
 
-3. Create a new file, `Podfile`, with following content in your `MyWebexApp` project directory:
+3. The Mobile iOS SDK comes in multiple flavors. If your use case requires only messaging flows, consider using the size-optimized `WebexSDK/Message` SDK. If you need features beyond messaging, use the full SDK, `WebexSDK`. Create a new file, `Podfile`, with the following content in your `MyWebexApp` project directory:
 
     ```bash
     source 'https://github.com/CocoaPods/Specs.git'
@@ -60,6 +60,15 @@ Assuming you already have an Xcode project, for example, `MyWebexApp`, here are 
     target 'WebexDemoApp' do
       platform :ios, '15.0'
       pod 'WebexSDK'
+    end
+    ```
+
+    - Messaging SDK : WebexSDK/Message
+
+    ```bash
+    target 'WebexDemoApp' do
+      platform :ios, '15.0'
+      pod 'WebexSDK/Message'
     end
     ```
 
@@ -81,7 +90,7 @@ A sample app that implements this SDK with source code can be found at [https://
 
 > **Info**
 >
-> The sample app is for illustration purposes only and it not meant for production environments.
+> The sample app is for illustration purposes only and is not meant for production environments.
 
 
 

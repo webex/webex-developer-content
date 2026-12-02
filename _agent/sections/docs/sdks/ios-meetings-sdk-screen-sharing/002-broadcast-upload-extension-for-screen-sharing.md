@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-screen-sharing
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Broadcast Upload Extension for Screen Sharing
@@ -17,7 +17,7 @@ The Webex iOS Meetings SDK allows you to share the entire screen of your iOS mob
 
 ---
 
-This article guides your through implementing screen sharing in your own iOS application.
+This article guides you through implementing screen sharing in your own iOS application.
 
 ## Selected section
 

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-authorization
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Access Token Authentication
@@ -31,14 +31,14 @@ Authorize the `Webex` instance using an access token.
 
 > **Info**
 >
-> For guest users created using the new Service Apps based [Guest Management](https://developer.webex.com/create/docs/sa-guest-management), the generated guest's token should be used with Access Token-based authentication flow.
+> For guest users created using the new Service Apps based [Guest Management](https://developer.webex.com/docs/sa-guest-management), the generated guest's token should be used with Access Token-based authentication flow.
 
 
 
 ```swift
-let authenticator = TokenAuthenticator\(isFedRAMPEnvironment: isFedRAMP\)
-webex = Webex\(authenticator: authenticator\)
-    authenticator.authorizedWith\(accessToken: token, expiryInSeconds: nil, completionHandler: { res in
+let authenticator = TokenAuthenticator(isFedRAMPEnvironment: isFedRAMP)
+webex = Webex(authenticator: authenticator)
+    authenticator.authorizedWith(accessToken: token, expiryInSeconds: nil, completionHandler: { res in
     if res == .success {
     // Success.
     } else {

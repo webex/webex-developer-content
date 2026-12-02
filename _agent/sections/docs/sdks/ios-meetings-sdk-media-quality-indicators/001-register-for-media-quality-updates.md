@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-media-quality-indicators
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Register for Media Quality Updates
@@ -17,7 +17,7 @@ Understand media quality during a call or meeting by registering a callback for 
 
 ---
 
-Media Quality Indicator methods provides insights into the network conditions and device status during an active call. It includes notifications for issues like poor uplink, poor downlink, network loss, and confirmation of a good connection.
+Media Quality Indicator methods provide insights into the network conditions and device status during an active call. It includes notifications for issues like poor uplink, poor downlink, network loss, and confirmation of a good connection.
 
 
 
@@ -36,16 +36,22 @@ call.onMediaQualityInfoChanged = { indicator in
     switch indicator {
     case .Good:
                // Quality is good.
+               break
     case .PoorUplink:
                // Poor uplink local network condition, e.g., packet loss or jitter between the media server and device while sending media.
+               break
     case .PoorDownlink:
                // Poor downlink local network condition, e.g., packet loss or jitter between the media server and device while receiving media.
+               break
     case .NetworkLost:
                 // Network lost.
+                break
     case .DeviceLimitation:
                 // The device has poor capability, e.g., insufficient CPU cores or memory size.
+                break
     case .HighCpuUsage:
                // The device has high CPU usage.
+               break
   }
 }
 ```

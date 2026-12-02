@@ -25,7 +25,7 @@ When using custom virtual backgrounds, consider the following guidelines:
 - Supported image formats for custom backgrounds are JPG and PNG.
 - The SDK resizes images larger than 1280x720 to avoid excessive CPU usage.
 - Application storage will increase based on the custom images used.
-- High CPU usage by the Virtual Background feature may trigger `CallObserver.onCpuHitThreshold()`. If that happens, consider disabling the feature.
+- High CPU usage by the Virtual Background feature may trigger `Call.onCpuHitThreshold`. If that happens, consider disabling the feature.
 
 ## Virtual Background Types
 
@@ -62,7 +62,7 @@ The following sections describe how to use the virtual background functionality 
 To check if the device supports virtual backgrounds:
 
 ```swift
-isVirtualBackgroundSupported: Bool
+var isVirtualBackgroundSupported: Bool
 ```
 
 ### Fetch Available Virtual Backgrounds
@@ -70,7 +70,7 @@ isVirtualBackgroundSupported: Bool
 To retrieve available virtual backgrounds:
 
 ```swift
-fetchVirtualBackgrounds(completionHandler: @escaping (_ result: Result<[VirtualBackground]>) -> Void)
+func fetchVirtualBackgrounds(completionHandler: @escaping (_ result: Result<[VirtualBackground]>) -> Void)
 ```
 
 ### Upload a Custom Virtual Background

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Post Local Files
@@ -26,16 +26,16 @@ The SDK lets you easily implement real-time messaging capabilities including pos
 To post a message with attached files using local paths:
 
 ```swift
-let fileItem1 = LocalFile.init(path: "{local file path}")
-let fileItem2 = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}")
+guard let fileItem1 = LocalFile.init(path: "{local file path}"),
+      let fileItem2 = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}") else {return}
 let fileArray = [fileItem1, fileItem2]
 
-webex.messages.post(roomId: "{room id}", text: "{text...}", files: fileArray){ response in
-    switch response.result {
+webex.messages.post(Message.Text.plain(plain: "{text...}"), toSpace: "{space id}", withFiles: fileArray){ result in
+    switch result {
         case .success(let message):
             // ...
             break
-        case let .failure(let error):
+        case .failure(let error):
             // ...
             break
     }
@@ -48,14 +48,16 @@ To post a message with a file and monitor the uploading progress:
 
 ```swift
 guard let fileItem  = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}", 
-    progressHandler: { (progress) in // progress as double }) else {return}
+    progressHandler: { (progress) in
+        // progress as double
+    }) else {return}
 
-webex.messages.post(roomId: "{room id}", text: "{text...}", files: [fileItem]){ response in
-    switch response.result {
+webex.messages.post(Message.Text.plain(plain: "{text...}"), toSpace: "{space id}", withFiles: [fileItem]){ result in
+    switch result {
         case .success(let message):
             // ...
             break
-        case let .failure(let error):
+        case .failure(let error):
             // ...
             break
     }
@@ -69,14 +71,16 @@ To post a message with a file that includes a thumbnail:
 ```swift
 let fileThumb = LocalFile.Thumbnail.init(path: "{file path}", mime: "{mime type}", width: 320, height: 400)
 guard let fileItem  = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}", 
-    thumbnail: fileThumb, progressHandler: { (progress) in // progress as double }) else {return}
+    thumbnail: fileThumb, progressHandler: { (progress) in
+        // progress as double
+    }) else {return}
 
-webex.messages.post(roomId: "{room id}", text: "{text...}", files: [fileItem]){ response in
-    switch response.result {
+webex.messages.post(Message.Text.plain(plain: "{text...}"), toSpace: "{space id}", withFiles: [fileItem]){ result in
+    switch result {
         case .success(let message):
             // ...
             break
-        case let .failure(let err):
+        case .failure(let err):
             // ...
             break
     }

@@ -26,12 +26,12 @@ class YourViewController: UIViewController {
     }
 }
 
-extension HomeViewController: WebexUCLoginDelegate {
+extension YourViewController: WebexUCLoginDelegate {
     func onUCLoggedIn() {
         // Login is successful.
     }
     
-    func onUCLoginFailed() {
+    func onUCLoginFailed(failureReason: UCLoginFailureReason) {
         // Login attempt failed.
     }
     
@@ -41,12 +41,16 @@ extension HomeViewController: WebexUCLoginDelegate {
         }
     }
     
-    func showUCSSOLoginView(to url: String) {
+    func loadUCSSOView(to url: String) {
         webex.getUCSSOLoginView(parentViewController: self, ssoUrl: url) { success in
             if let success = success, success {
                 // You're logged in.
             }
         }
+    }
+    
+    func onUCSSOLoginFailed(failureReason: UCSSOFailureReason) {
+        // SSO login failed.
     }
     
     func showUCNonSSOLoginView() {
@@ -114,7 +118,7 @@ Hold a call:
 
 ```swift
 call.holdCall(putOnHold: true) { error in 
-    if(error != nil) {
+    if(error == nil) {
         // hold success
     }
 }
@@ -124,7 +128,7 @@ Resume a call:
 
 ```swift
 call.holdCall(putOnHold: false) { error in 
-    if(error != nil) {
+    if(error == nil) {
         // Resume success
     }
 }
@@ -133,7 +137,7 @@ call.holdCall(putOnHold: false) { error in
 Check if a call is on hold:
 
 ```swift
-let isOnHold = call?.isOnHold()
+let isOnHold = call?.isOnHold
 ```
 
 ## End a call
@@ -157,7 +161,7 @@ The SDK provides call history functionality to retrieve, manage, and monitor cal
     
 1. Get call history records
     ```swift
-    // Returns a collection of CallHistoryRecord objects containing
+    // Returns a collection of CallHistoryRecord objects.
     let callHistoryItems = webex.phone.getCallHistory()
     ```
 

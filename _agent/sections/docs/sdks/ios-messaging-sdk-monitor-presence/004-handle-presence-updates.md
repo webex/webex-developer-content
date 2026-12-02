@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-monitor-presence
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Handle Presence Updates
@@ -31,22 +31,22 @@ The presence related methods can be accessed through the `PersonClient` object.
 
 Upon receiving a presence update, use the `Presence` struct to manage and display the returned information.
 
-Be sure to check `expiresTime` for statuses like DND, OutOfOffice, etc., and use `lastActiveTime()` to display how long a user has been inactive:
+Be sure to check `expiresTime` for statuses like DND, OutOfOffice, etc., and use `lastActiveTime` to display how long a user has been inactive:
 
 ```swift
 let presenceHandles = webex.people.startWatchingPresences(contactIds: contactIds, completionHandler: { presence in
     // Handle presence updates
     print("Contact: \(presence.contactId)")
-    print("Status: \(presence.status}")
-    print("Custom Message: \(customStatus)")
+    print("Status: \(presence.status)")
+    print("Custom Message: \(presence.customStatus)")
     
     if presence.status == PresenceStatus.Inactive {
-        print("Last active: (\presence.lastActiveTime)ms ago")
+        print("Last active: \(presence.lastActiveTime)")
     }
 
     if [PresenceStatus.OutOfOffice, PresenceStatus.Dnd, PresenceStatus.Quiet].contains(presence.status)
     {
-        print("Status expires in: \(presence.expiresTime)ms")                     
+        print("Status expires at: \(presence.expiresTime)")                     
     }
-}
+})
 ```

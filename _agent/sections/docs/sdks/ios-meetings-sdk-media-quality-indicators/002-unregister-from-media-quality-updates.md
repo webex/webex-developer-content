@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-meetings-sdk-media-quality-indicators
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Unregister from Media Quality Updates
@@ -17,7 +17,7 @@ Understand media quality during a call or meeting by registering a callback for 
 
 ---
 
-Media Quality Indicator methods provides insights into the network conditions and device status during an active call. It includes notifications for issues like poor uplink, poor downlink, network loss, and confirmation of a good connection.
+Media Quality Indicator methods provide insights into the network conditions and device status during an active call. It includes notifications for issues like poor uplink, poor downlink, network loss, and confirmation of a good connection.
 
 
 
@@ -35,4 +35,4 @@ To unregister from meeting quality updates:
 call.onMediaQualityInfoChanged = nil
 ```
 
-![Unregistered from meeting quality upates](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltbcfb44304395bc61/mqi2.gif)
+![Unregistered from meeting quality updates](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/bltbcfb44304395bc61/mqi2.gif)

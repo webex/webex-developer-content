@@ -2,10 +2,10 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-handle-incoming-webex-calling-calls
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
-- Hande Multiple Incoming Calls
+- Handle Multiple Incoming Calls
 context_status: requires_parent_review
 ---
 
@@ -25,7 +25,7 @@ The following diagram illustrates how incoming call notifications are delivered.
 
 ## Selected section
 
-## Hande Multiple Incoming Calls
+## Handle Multiple Incoming Calls
 
 Here's a typical scenario for managing two incoming calls:
 
@@ -38,5 +38,5 @@ Here's a typical scenario for managing two incoming calls:
     * The new call is answered.
 6. The user can switch between calls by toggling hold/resume states.
 7. Calls can be ended using their respective `call` object.
-8. `CallObserver` notifications should be handled to update the UI accordingly.
+8. `Call` event callbacks should be handled to update the UI accordingly.
 9. If the user rejects the new call, the active call remains uninterrupted.

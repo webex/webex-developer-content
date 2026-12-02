@@ -2,10 +2,10 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
-- Membership Events
+- List Spaces with Active Calls
 context_status: requires_parent_review
 ---
 
@@ -21,21 +21,17 @@ The SDK lets you easily implement real-time messaging capabilities including pos
 
 ## Selected section
 
-## Membership Events
+## List Spaces with Active Calls
 
-To handle membership change events:
+To get a list of spaces that have an ongoing call:
 
 ```swift
-webex.memberships.onEvent = { membershipEvent in
-      switch membershipEvent {
-      case .created(let membership):
-          // A new membership was created.
-      case .deleted(let membership):
-          // A membership was deleted.
-      case .update(let membership):
-          // A membership was updated.
-      case .messageSeen(let membership, let lastSeenId):
-          // A message was seen by a member.
-      }
-}
+webex.spaces.listWithActiveCalls(completionHandler: { result in
+    switch result {
+    case .success(let spaceIds):
+        // Process space IDs with active calls.
+    case .failure(_ ):
+        // Handle error.
+    }
+})
 ```

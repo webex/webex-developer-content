@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-authorization
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Authentication Event Delegate
@@ -32,6 +32,10 @@ public protocol WebexAuthDelegate: AnyObject {
     /// Notifies when the user is logged out and re-login is required.
     /// Available since v3.11.2.
     func onReLoginRequired()
+
+    /// Notifies when initialization fails during the login process.
+    /// Available since v3.16.0.
+    func onLoginFailed()
 }
 ```
 
@@ -41,6 +45,10 @@ Usage:
 extension AppDelegate: WebexAuthDelegate {
     func onReLoginRequired() {
         print("onReLoginRequired called")
+    }
+
+    func onLoginFailed() {
+        print("onLoginFailed called")
     }
 }
 

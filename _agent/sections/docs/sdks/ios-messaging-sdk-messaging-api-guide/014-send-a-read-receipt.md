@@ -2,10 +2,10 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-messaging-api-guide
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
-- Get Space Read Status
+- Send a Read Receipt
 context_status: requires_parent_review
 ---
 
@@ -21,23 +21,17 @@ The SDK lets you easily implement real-time messaging capabilities including pos
 
 ## Selected section
 
-## Get Space Read Status
+## Send a Read Receipt
 
-To get the read status of a space for the logged-in user:
+To send a read receipt for a message:
 
 ```swift
-webex.spaces.getWithReadStatus(spaceId: spaceId, completionHandler: { response in
-      switch response.result {
-      case .success(let spaceInfo):
-          if let lastActivityDate = spaceInfo.lastActivityDate,
-              let lastSeenDate = spaceInfo.lastSeenActivityDate,
-              lastActivityDate > lastSeenDate {
-              // Space has unread messages.
-          } else {
-              // Space is fully read.
-          }
-      case .failure(let error):
-          // Handle error.
-      }
+webex.messages.markAsRead(spaceId: spaceId, messageId: messageId, completionHandler: { result in
+     switch result {
+     case .success(_):
+         // Read receipt sent successfully.
+     case .failure(let error):
+         // Failed to send read receipt.
+     }
 })
 ```

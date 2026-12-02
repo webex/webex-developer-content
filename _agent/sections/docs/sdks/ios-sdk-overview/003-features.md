@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-sdk-overview
 lane: production
-source_revision: cms-sha256:3b6adc69f8037984bd0bf33bf7b56cd615aed2589f1ae9ca92441a232b62015c
+source_revision: cms-sha256:3478756f884abbd71ce3ff5d659049da04a45c0a4eae92d4146b45f11e6173a1
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Features
@@ -55,6 +55,6 @@ Build iOS apps with the **Webex iOS SDK**. Find supported features, requirements
 * Support for assisted transfer when the SDK client already has 2 active calls
 * Support for calling events via mercury
 * Support for moving a meeting from one client to another for the same user
-* Support for USB Camera in iPADs for video calls
-* "Webex-Message" - A lightweight SDK for message-only features
+* Support for USB Camera in iPads for video calls
+* "WebexSDK/Message" - A lightweight SDK for message-only features
 * Swift Package Manager distribution, in addition to CocoaPods New

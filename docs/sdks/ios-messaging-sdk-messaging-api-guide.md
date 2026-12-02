@@ -42,12 +42,12 @@ webex.spaces.onSyncingSpacesStatusChanged = { isSpacesSyncInProgress in
 To post a text message to a particular participant using their `personId`:
 
 ```swift
-webex.messages.post(personId: "{personId}", text: "text..."){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toPerson: "{personId}", withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -61,12 +61,12 @@ To post a text message to a person using their email address:
 ```swift
 guard let emailAddress = EmailAddress.fromString("{person email address}") else{ return }
 
-webex.messages.post(personEmail: emailAddress, text: "text..."){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toPersonEmail: emailAddress, withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -75,15 +75,15 @@ webex.messages.post(personEmail: emailAddress, text: "text..."){ response in
 
 ### Post a Text Message to a Room
 
-To post a text message to a room using its `roomId`:
+To post a text message to a room using its `spaceId`:
 
 ```swift
-webex.messages.post(roomId: "{roomId}", text: "text..."){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toSpace: "{spaceId}", withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -95,17 +95,17 @@ webex.messages.post(roomId: "{roomId}", text: "text..."){ response in
 To post a message that includes mention(s) of individual person(s):
 
 ```swift
-//create person mention items with personId
-let mentionItem1 = Mention.person("{personId1}")
-let mentionItem2 = Mention.person("{personId2}")
+//create person mention items with personId and the mention's start and end positions in the message text
+let mentionItem1 = Mention.person(MentionPos(id: "{personId1}", start: start1, end: end1))
+let mentionItem2 = Mention.person(MentionPos(id: "{personId2}", start: start2, end: end2))
 let mentionArray = [mentionItem1, mentionItem2]
 
-webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toSpace: "{spaceId}", mentions: mentionArray, withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -117,16 +117,16 @@ webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray)
 To post a message that includes a group mention:
 
 ```swift
-//create a group mention item.
-let mentionItem = Mention.all
+//create a group mention item with the mention's start and end positions in the message text.
+let mentionItem = Mention.all(MentionPos(id: "", start: start, end: end))
 let mentionArray = [mentionItem]
 
-webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray){ response in
-     switch response.result {
+webex.messages.post(Message.Text.plain(plain: "text..."), toSpace: "{spaceId}", mentions: mentionArray, withFiles: nil){ result in
+     switch result {
          case .success(let message):
              // ...
              break
-         case let .failure(let error):
+         case .failure(let error):
              // ...
              break
      }
@@ -138,16 +138,16 @@ webex.messages.post(roomId: "{roomId}", text: "text...", mentions: mentionArray)
 To post a message with attached files using local paths:
 
 ```swift
-let fileItem1 = LocalFile.init(path: "{local file path}")
-let fileItem2 = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}")
+guard let fileItem1 = LocalFile.init(path: "{local file path}"),
+      let fileItem2 = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}") else {return}
 let fileArray = [fileItem1, fileItem2]
 
-webex.messages.post(roomId: "{room id}", text: "{text...}", files: fileArray){ response in
-    switch response.result {
+webex.messages.post(Message.Text.plain(plain: "{text...}"), toSpace: "{space id}", withFiles: fileArray){ result in
+    switch result {
         case .success(let message):
             // ...
             break
-        case let .failure(let error):
+        case .failure(let error):
             // ...
             break
     }
@@ -160,14 +160,16 @@ To post a message with a file and monitor the uploading progress:
 
 ```swift
 guard let fileItem  = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}", 
-    progressHandler: { (progress) in // progress as double }) else {return}
+    progressHandler: { (progress) in
+        // progress as double
+    }) else {return}
 
-webex.messages.post(roomId: "{room id}", text: "{text...}", files: [fileItem]){ response in
-    switch response.result {
+webex.messages.post(Message.Text.plain(plain: "{text...}"), toSpace: "{space id}", withFiles: [fileItem]){ result in
+    switch result {
         case .success(let message):
             // ...
             break
-        case let .failure(let error):
+        case .failure(let error):
             // ...
             break
     }
@@ -181,14 +183,16 @@ To post a message with a file that includes a thumbnail:
 ```swift
 let fileThumb = LocalFile.Thumbnail.init(path: "{file path}", mime: "{mime type}", width: 320, height: 400)
 guard let fileItem  = LocalFile.init(path: "{local file path}", name: "{file name}", mime: "{file mime type}", 
-    thumbnail: fileThumb, progressHandler: { (progress) in // progress as double }) else {return}
+    thumbnail: fileThumb, progressHandler: { (progress) in
+        // progress as double
+    }) else {return}
 
-webex.messages.post(roomId: "{room id}", text: "{text...}", files: [fileItem]){ response in
-    switch response.result {
+webex.messages.post(Message.Text.plain(plain: "{text...}"), toSpace: "{space id}", withFiles: [fileItem]){ result in
+    switch result {
         case .success(let message):
             // ...
             break
-        case let .failure(let err):
+        case .failure(let err):
             // ...
             break
     }
@@ -200,8 +204,8 @@ webex.messages.post(roomId: "{room id}", text: "{text...}", files: [fileItem]){ 
 To delete a message using its `messageId`:
 
 ```swift
-webex.messages.delete(messageId: "{message id}", completionHandler: { (response) in
-    switch response.result{
+webex.messages.delete(messageId: "{message id}", completionHandler: { (result) in
+    switch result{
         case .success(_):
             // delete operation successful.
             break
@@ -217,10 +221,10 @@ webex.messages.delete(messageId: "{message id}", completionHandler: { (response)
 To list messages before a particular date point within a room, with `max` specifying the maximum number of messages to return:
 
 ```swift
-let before = Before.date("{one date point}")
+let before = Before.date(date)
 
-webex.messages.list(roomId: "{room id}", before: before, max: 50) { response in
-    switch response.result {
+webex.messages.list(spaceId: "{space id}", max: 50, before: before) { result in
+    switch result {
     case .success(let messages):
         // ...
         break
@@ -238,8 +242,8 @@ To list messages before a particular message within a room:
 ```swift 
 let beforeMessage = Before.message("{message id}")
 
-webex.messages.list(roomId: "{room id}", before: beforeMessage, max: 50) { response in
-    switch response.result {
+webex.messages.list(spaceId: "{space id}", max: 50, before: beforeMessage) { result in
+    switch result {
     case .success(let messages):
        // ...
        break
@@ -252,18 +256,21 @@ webex.messages.list(roomId: "{room id}", before: beforeMessage, max: 50) { respo
 
 ## List Messages That Mentioned Your ID
 
-To list messages in which your ID is mentioned within a group room:
+To list messages in which your ID is mentioned within a group room, get your person ID and pass it in the `mentionedPeople` array:
 
 ```swift
-let mentioned = Mention.person("me")
-webex.messages.list(roomId: "{room id}", max: 50, mentionedPeople: mentioned) { response in
-    switch response.result {
-    case .success(let messages):
-        // ...
-        break
-    case .failure(let err):
-        // ...
-        break
+webex.people.getMe { result in
+    guard case .success(let me) = result, let myId = me.id else { return }
+    let mentioned = [Mention.person(MentionPos(id: myId, start: 0, end: 0))]
+    webex.messages.list(spaceId: "{space id}", max: 50, mentionedPeople: mentioned) { result in
+        switch result {
+        case .success(let messages):
+            // ...
+            break
+        case .failure(let err):
+            // ...
+            break
+        }
     }
 }
 ```
@@ -280,6 +287,8 @@ webex.messages.onEvent = { messageEvent in
         break
     case .messageDeleted(let messageId):
         // deleted messageId...
+        break
+    default:
         break
     }
 }
@@ -306,6 +315,8 @@ webex.messages.onEvent = { messageEvent in
     case .messageDeleted(let messageId):
         // ...
         break
+    default:
+        break
     }
 }
 ```
@@ -331,6 +342,8 @@ webex.messages.onEvent = { messageEvent in
         break
     case .messageDeleted(let messageId):
         // ...
+        break
+    default:
         break
     }
 }
@@ -359,6 +372,8 @@ webex.messages.onEvent = { messageEvent in
     case .messageDeleted(let messageId):
         // ...
         break
+    default:
+        break
     }
 }
 ```
@@ -383,6 +398,8 @@ webex.messages.onEvent = { messageEvent in
         break
     case .messageDeleted(let messageId):
         // ...
+        break
+    default:
         break
     }
 }
@@ -410,32 +427,7 @@ webex.messages.onEvent = { messageEvent in
     case .messageDeleted(let messageId):
         // ...
         break
-    }
-}
-```
-
-## Download Thumbnails with a Progress Handler
-
-To download thumbnails with a progress handler to monitor the download progress:
-
-```swift
-webex.messages.onEvent = { messageEvent in
-    switch messageEvent{
-    case .messageReceived(let message):
-        if let files = message.files {
-            for file in files {
-               webex.messages.downloadThumbnail(for: file, progressHandler: { progress in
-                      // progress in double
-               }) { result in
-                    if let localUrl = result.data{
-                      // file downloaded successfully in localUrl ...
-                  }
-               }
-            }
-        }
-        break
-    case .messageDeleted(let messageId):
-        // ...
+    default:
         break
     }
 }
@@ -517,8 +509,8 @@ To get the read status of a space for the logged-in user:
 webex.spaces.getWithReadStatus(spaceId: spaceId, completionHandler: { response in
       switch response.result {
       case .success(let spaceInfo):
-          if let lastActivityDate = spaceInfo.lastActivityDate,
-              let lastSeenDate = spaceInfo.lastSeenActivityDate,
+          if let lastActivityDate = spaceInfo?.lastActivityDate,
+              let lastSeenDate = spaceInfo?.lastSeenActivityDate,
               lastActivityDate > lastSeenDate {
               // Space has unread messages.
           } else {

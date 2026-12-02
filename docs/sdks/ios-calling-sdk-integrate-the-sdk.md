@@ -61,7 +61,7 @@ Assuming you already have an Xcode project, for example, *MyWebexApp*, for your 
    end
     ```
 
-    - **Meeting SDK : WebexSDK**
+    - **Meeting SDK : WebexSDK/Meeting**
 
     ```bash
    target 'WebexDemoApp' do
@@ -70,7 +70,7 @@ Assuming you already have an Xcode project, for example, *MyWebexApp*, for your 
    end
     ```
 
-   - **WebexCalling SDK :WebexSDK/Wxc**
+   - **WebexCalling SDK : WebexSDK/Wxc**
 
     ```bash
    target 'WebexDemoApp' do
@@ -87,7 +87,7 @@ Assuming you already have an Xcode project, for example, *MyWebexApp*, for your 
 
 5. In your app's `Info.plist`, add an entry named `GroupIdentifier` with the value set to your app's `GroupIdentifier`. This is necessary to obtain a path for storing the local data warehouse.
 
-6. Modify the `Signing & Capabilities` section in your xcode project as follows:
+6. Modify the `Signing & Capabilities` section in your Xcode project as follows:
 
    ![Signing and capabilities](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt35cd30ea3a66e443/signing_and_capabilities.png)
 
