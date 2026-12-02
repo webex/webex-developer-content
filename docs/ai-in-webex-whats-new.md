@@ -19,10 +19,12 @@ Stay up to date with the latest AI in Webex documentation for agentic apps, MCP 
 
 - Webex Contact Center Operation MCP Server is now publicly available.
 - Webex Suite MCP Server is now publicly available.
+- Cisco Workspaces MCP is now available in Copilot Chat data sources.
 
 ## October 2026
 
 - Webex Contact Center MCP Server is now publicly available.
+- Cisco Workspaces MCP plugin is now available in [Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/cowork-available-plugins).
 
 ## September 2026
 
@@ -38,10 +40,11 @@ Stay up to date with the latest AI in Webex documentation for agentic apps, MCP 
 ## July 2026
 
 - Webex Meetings MCP server has been published on Claude.
+- Cisco Workspaces MCP connector is now available in [Copilot Studio](https://learn.microsoft.com/en-us/connectors/ciscoworkspaces/#cisco-workspaces).
 
 ## June 2026
 
-- Webex Meetings and Cisco Workspaces MCP servers have been published on Quick.
+- Webex Meetings MCP server has been published on Quick.
 - Cisco Workspaces MCP server is now publicly available.
 
 ## May 2026

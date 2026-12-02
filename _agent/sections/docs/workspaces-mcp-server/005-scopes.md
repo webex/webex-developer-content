@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/workspaces-mcp-server
 lane: production
-source_revision: cms-sha256:b2eedc2d85220de24861398135ff09590f909dba3ad7a9e959dd056b653caf96
+source_revision: cms-sha256:800b86674f84453ce4becfc99d4119aec936ed75c53c1748baaa88de777543ed
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Scopes
@@ -25,10 +25,10 @@ Setup and context to read: [Authentication](004-authentication.md)
 | `spark-admin:devices_read` | `device_aggregated_event_history`, `device_configuration_diff`, `device_configuration_list`, `device_configuration_schema`, `device_configuration_template_diff`, `device_configuration_template_list`, `device_error_code_detail_search`, `device_event_history`, `device_search`, `product_lifecycle` |
 | `spark-admin:workspace_metrics_read` | `workspace_aggregated_capacity_utilization`, `workspace_aggregated_popularity_metrics`, `workspace_aggregated_usage_metrics`, `workspace_metrics` |
 | `spark-admin:workspaces_read` | `workspace_search` |
-| `spark-admin:workspace_locations_read` | `location_search` |
+| `spark-admin:locations_read` | `location_search` |
 
 **Full scope string:**
 
 ```sh
-spark:mcp spark-admin:devices_read spark-admin:workspace_metrics_read spark-admin:workspaces_read spark-admin:workspace_locations_read
+spark:mcp spark-admin:devices_read spark-admin:workspace_metrics_read spark-admin:workspaces_read spark-admin:locations_read
 ```

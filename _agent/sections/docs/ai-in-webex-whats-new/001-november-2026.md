@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/ai-in-webex-whats-new
 lane: production
-source_revision: cms-sha256:b2eedc2d85220de24861398135ff09590f909dba3ad7a9e959dd056b653caf96
+source_revision: cms-sha256:800b86674f84453ce4becfc99d4119aec936ed75c53c1748baaa88de777543ed
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - November 2026
@@ -21,3 +21,4 @@ Stay up to date with the latest AI in Webex documentation for agentic apps, MCP 
 
 - Webex Contact Center Operation MCP Server is now publicly available.
 - Webex Suite MCP Server is now publicly available.
+- Cisco Workspaces MCP is now available in Copilot Chat data sources.

@@ -88,10 +88,10 @@ Select your AI client to get connection instructions:
 | `spark-admin:devices_read` | `device_aggregated_event_history`, `device_configuration_diff`, `device_configuration_list`, `device_configuration_schema`, `device_configuration_template_diff`, `device_configuration_template_list`, `device_error_code_detail_search`, `device_event_history`, `device_search`, `product_lifecycle` |
 | `spark-admin:workspace_metrics_read` | `workspace_aggregated_capacity_utilization`, `workspace_aggregated_popularity_metrics`, `workspace_aggregated_usage_metrics`, `workspace_metrics` |
 | `spark-admin:workspaces_read` | `workspace_search` |
-| `spark-admin:workspace_locations_read` | `location_search` |
+| `spark-admin:locations_read` | `location_search` |
 
 **Full scope string:**
 
 ```sh
-spark:mcp spark-admin:devices_read spark-admin:workspace_metrics_read spark-admin:workspaces_read spark-admin:workspace_locations_read
+spark:mcp spark-admin:devices_read spark-admin:workspace_metrics_read spark-admin:workspaces_read spark-admin:locations_read
 ```
