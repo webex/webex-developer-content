@@ -7,11 +7,11 @@
       "path": ".",
       "manifest": "manifest.jsonl",
       "canonical_base_url": "https://developer.webex.com/",
-      "source_revision": "cms-sha256:800b86674f84453ce4becfc99d4119aec936ed75c53c1748baaa88de777543ed",
+      "source_revision": "cms-sha256:eb880c53dddf872b6679ce08642aa5a563fd86666e4cc37bb608df888e187866",
       "retrieval_base_url": "https://raw.githubusercontent.com/webex/webex-developer-content/main/",
       "publication_state": "verified_published_snapshot",
       "publication_receipt": "publication.json",
-      "source_workflow_url": "https://github.com/WebexDeveloperEcosystem/developer-portal-docs/actions/runs/46942778208"
+      "source_workflow_url": "https://github.com/WebexDeveloperEcosystem/developer-portal-docs/actions/runs/47214671583"
     },
     {
       "id": "webex-openapi-specs",

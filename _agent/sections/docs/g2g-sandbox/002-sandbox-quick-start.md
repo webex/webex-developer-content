@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/g2g-sandbox
 lane: production
-source_revision: cms-sha256:800b86674f84453ce4becfc99d4119aec936ed75c53c1748baaa88de777543ed
+source_revision: cms-sha256:eb880c53dddf872b6679ce08642aa5a563fd86666e4cc37bb608df888e187866
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Sandbox Quick Start
