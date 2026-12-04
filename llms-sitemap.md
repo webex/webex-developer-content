@@ -232,6 +232,7 @@ type: Index
 - [Webhooks for Service App Authorizations](blog/webhooks-for-service-app-authorizations.md)
 - [What the Base? Decoding Webex API IDs](blog/what-the-base-decoding-webex-api-ids.md)
 - [What to Expect for Webex Developers at Cisco Live 2024](blog/what-to-expect-for-webex-developers-at-cisco-live-2024.md)
+- [What’s New in the Webex App Hub](blog/whats-new-in-the-webex-app-hub.md) · [Sections](_agent/sections/blog/whats-new-in-the-webex-app-hub/index.md)
 - [Why Every Webex Developer Needs This Troubleshooting Guide (And Yes, Even You)](blog/why-every-webex-developer-needs-this-troubleshooting-guide.md)
 - [Word of The Hour Bot on Webex](blog/word-of-the-hour-bot-on-webex.md)
 - [Yarn Workspaces – Mono Repo and the Calling SDK](blog/yarn-workspaces-mono-repo-and-the-calling-sdk.md)
