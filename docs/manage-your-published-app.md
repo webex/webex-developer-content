@@ -61,7 +61,7 @@ Provide customers with a support path for your application and distinguish appli
 
 Test recovery for expired credentials, declined authorization, interrupted setup, and unavailable dependencies. Use the [Authentication](https://developer.webex.com/docs/authentication) and [Service Apps](https://developer.webex.com/docs/service-apps) guides for the relevant credential flow, and [Webhooks](https://developer.webex.com/docs/webhooks) for event-driven workflows.
 
-For BYOVA, follow [Maintain the DataSource Connection](https://developer.webex.com/docs/become-a-byova-provider#maintain-the-datasource-connection) and [Handle Deauthorization and Offboarding](https://developer.webex.com/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Keep each customer's authorization and provisioning state separate.
+For BYOVA, follow [Maintain the DataSource Connection](https://developer.webex.com/app-hub/docs/become-a-byova-provider#maintain-the-datasource-connection) and [Handle Deauthorization and Offboarding](https://developer.webex.com/app-hub/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Keep each customer's authorization and provisioning state separate.
 
 Monitor the [API Changelog](https://developer.webex.com/docs/api/changelog) and [API and SDK Support Policy](https://developer.webex.com/docs/webex-api-and-sdk-support-policy) for changes that affect your dependencies. Test relevant updates before customers reach a migration deadline.
 
@@ -85,7 +85,7 @@ Plan the customer transition before stopping the service:
 
 Listing removal, Webex authorization, and your own service's customer state are separate concerns. Confirm each explicitly rather than assuming that removing a listing revokes credentials or deletes customer data.
 
-For Service Apps, use [Deauthorizing a Service App](https://developer.webex.com/docs/service-apps#deauthorizing-a-service-app). For BYOVA, use the provider guide's [offboarding procedure](https://developer.webex.com/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Follow the applicable product guide for other app types.
+For Service Apps, use [Deauthorizing a Service App](https://developer.webex.com/docs/service-apps#deauthorizing-a-service-app). For BYOVA, use the provider guide's [offboarding procedure](https://developer.webex.com/app-hub/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Follow the applicable product guide for other app types.
 
 ## Verify the result
 

@@ -39,14 +39,22 @@ Keep developer-owned client secrets and customer access tokens in your service's
 | App or solution | Customer handoff | Detailed guidance |
 | --- | --- | --- |
 | OAuth integration | The user signs in and consents to the requested scopes, subject to organization policies. | [Integrations](https://developer.webex.com/docs/integrations) and [Authentication](https://developer.webex.com/docs/authentication) |
-| Service App | A customer Full Admin reviews and authorizes the app. The developer then obtains credentials for that authorizing organization. Follow the documented App Hub submission path before requesting authorization in a non-affiliated organization. | [Service Apps](https://developer.webex.com/docs/service-apps) |
-| BYOVA solution | The customer authorizes the provider's Service App and configures Contact Center. The provider handles its customer-specific onboarding and datasource connection. | [BYOVA provider guide](https://developer.webex.com/docs/become-a-byova-provider) |
+| Service App | A customer Full Admin reviews and authorizes the app. The developer then obtains credentials for that authorizing organization. Follow the documented App Hub submission path before requesting authorization in a non-affiliated organization. | [Service Apps](https://developer.webex.com/app-hub/docs/service-apps) |
+| Contact Center Service App | A customer Full Admin authorizes the app. The developer obtains credentials for that organization and checks that the app supports each Contact Center API it needs, including its role and scope requirements. | [Contact Center Service Apps](https://developer.webex.com/docs/contact-center-service-apps) |
+| BYOVA solution | The customer authorizes the provider's Service App and configures Contact Center. The provider handles its customer-specific onboarding and datasource connection. | [BYOVA provider guide](https://developer.webex.com/app-hub/docs/become-a-byova-provider) |
 | Embedded app | Explain the supported meetings, spaces, or sidebar context and applicable organization controls. If the app also uses an OAuth integration, explain that separate consent step. | [Embedded Apps developer guide](https://developer.webex.com/docs/embedded-apps-guide) |
 | Bot | Explain how to find or add the bot and start its supported interaction. If your solution also uses an integration, document its separate authorization step. | [Bots](https://developer.webex.com/docs/bots) |
 | Workspace integration | A customer administrator activates the integration in Control Hub and reviews its device access. | [Workspace Integrations](https://developer.webex.com/docs/workspace-integrations) |
 | Agentic app | Provide the server information and usage instructions the customer administrator needs for review and enablement. Check availability and prerequisites for the chosen protocol. | [Admin Approval Guide for Agentic Apps](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps) |
 
 BYOVA is a solution journey built on a Service App and Contact Center configuration, rather than a separate app registration type. Service App authorization alone does not configure call routing.
+
+### Hand off Service App authorization
+
+1. **Developer:** If onboarding uses webhooks, [register the authorization notifications](https://developer.webex.com/app-hub/docs/service-apps#service-app-creation-developer-flow) before asking the customer to authorize the app.
+2. **Customer Full Admin:** Review the app and its requested access in Control Hub, then save the authorization.
+3. **Developer:** For webhook-driven setup, validate the event as described in the Service Apps guide and pass its `data.authorizerOrgId` unchanged as `targetOrgId` when [retrieving the customer's token pair](https://developer.webex.com/app-hub/docs/service-apps#token-retrieval-via-api). Keep the credentials scoped to that organization.
+4. **Developer and customer:** Complete the product configuration and test one operation the app needs in the authorized organization. For BYOVA, the provider provisions the datasource, and the customer configures and publishes the Contact Center flow before testing an end-to-end call.
 
 ## Write the customer setup instructions
 
@@ -66,7 +74,7 @@ Test with the intended customer roles and organization arrangement. Success insi
 
 Confirm that the customer can authorize the intended app, complete product configuration, and perform the main workflow. Where the app serves multiple organizations, verify that each connection uses the correct customer's authorization and data.
 
-Also test denied authorization, insufficient permissions, expired credentials, and interrupted setup. Show a useful next step and preserve enough non-sensitive context for support. For BYOVA, follow the provider guide's end-to-end call verification, rather than treating authorization as proof that calls will reach the virtual agent.
+Also test denied authorization, insufficient permissions, expired credentials, and interrupted setup. Show a useful next step and preserve enough non-sensitive context for support. For BYOVA, follow the [provider guide’s end-to-end call verification](https://developer.webex.com/app-hub/docs/become-a-byova-provider#verify-the-integration), rather than treating authorization as proof that calls will reach the virtual agent.
 
 ## Plan changes and offboarding
 

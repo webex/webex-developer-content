@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Server-Level Review
@@ -25,6 +25,8 @@ This is a review guide for organization administrators evaluating and approving 
 
 ## Server-Level Review
 
+<a id="identity--provenance"></a>
+
 ### Identity & Provenance
 
 Verify the app's publisher is legitimate and the server is production-ready.
@@ -37,6 +39,8 @@ Verify the app's publisher is legitimate and the server is production-ready.
 | App description | Clear, specific, matches actual functionality | Vague descriptions, marketing-only language, mentions "demo" or "alpha" |
 | Logo & branding | Professional; no Cisco/Webex branding (unless Cisco app) | Low quality, appropriated branding |
 | Badge type | Check the badge assigned on AppHub (see badge types below) | No badge, or Federated badge without additional due diligence |
+
+<a id="badge-types-public-apps-on-apphub"></a>
 
 #### Badge Types (Public Apps on AppHub)
 
@@ -58,6 +62,8 @@ Public agentic apps are assigned a badge on AppHub indicating the level of Cisco
 
  
 
+<a id="server-accessibility"></a>
+
 ### Server Accessibility
 
 | Check | What to Verify |
@@ -66,6 +72,8 @@ Public agentic apps are assigned a badge on AppHub indicating the level of Cisco
 | TLS certificate | Valid, not expired, issued by trusted CA |
 | Response time | Server responds within acceptable latency |
 | Availability | Server has documented uptime SLAs or reliability history |
+
+<a id="authentication-configuration"></a>
 
 ### Authentication Configuration
 
@@ -117,6 +125,8 @@ Ensure the authentication type is appropriate for the server's purpose and your 
 - For OAuth: Is the authorization server well-known and trusted? Are the prefilled values correct?
 - For `orgScopedToken`: Is the stored credential KMS-encrypted and rotated regularly? Who in your org has visibility into the value?
 - For `userScopedToken`: Is the header `key` appropriate for the upstream service, or is the default `Authorization` header sufficient?
+
+<a id="privacy--compliance"></a>
 
 ### Privacy & Compliance
 

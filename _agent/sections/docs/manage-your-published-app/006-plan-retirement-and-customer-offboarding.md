@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/manage-your-published-app
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Plan retirement and customer offboarding
@@ -31,4 +31,4 @@ Plan the customer transition before stopping the service:
 
 Listing removal, Webex authorization, and your own service's customer state are separate concerns. Confirm each explicitly rather than assuming that removing a listing revokes credentials or deletes customer data.
 
-For Service Apps, use [Deauthorizing a Service App](https://developer.webex.com/docs/service-apps#deauthorizing-a-service-app). For BYOVA, use the provider guide's [offboarding procedure](https://developer.webex.com/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Follow the applicable product guide for other app types.
+For Service Apps, use [Deauthorizing a Service App](https://developer.webex.com/docs/service-apps#deauthorizing-a-service-app). For BYOVA, use the provider guide's [offboarding procedure](https://developer.webex.com/app-hub/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Follow the applicable product guide for other app types.

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Signature & Change Policy
@@ -24,6 +24,8 @@ This is a review guide for organization administrators evaluating and approving 
 ## Selected section
 
 ## Signature & Change Policy
+
+<a id="signature--change-policy"></a>
 
 ### Understanding Tool Signatures
 

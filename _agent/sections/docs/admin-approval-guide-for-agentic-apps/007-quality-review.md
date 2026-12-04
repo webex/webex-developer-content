@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Quality Review
@@ -25,6 +25,8 @@ This is a review guide for organization administrators evaluating and approving 
 
 ## Quality Review
 
+<a id="functional-accuracy"></a>
+
 ### Functional Accuracy
 
 | Check | What to Verify |
@@ -35,6 +37,8 @@ This is a review guide for organization administrators evaluating and approving 
 | Error states documented | Known failure modes are described |
 | Edge cases handled | Tool behaves gracefully with boundary inputs |
 
+<a id="error-handling"></a>
+
 ### Error Handling
 
 | Check | What to Verify |
@@ -43,6 +47,8 @@ This is a review guide for organization administrators evaluating and approving 
 | No information leakage | Error messages don't expose internal details, stack traces, or secrets |
 | Graceful degradation | Tool doesn't crash or hang on invalid input |
 | Retry guidance | Errors indicate whether retry is safe (`retryable` flag) |
+
+<a id="reliability--performance"></a>
 
 ### Reliability & Performance
 
@@ -54,6 +60,8 @@ This is a review guide for organization administrators evaluating and approving 
 | Rate limiting | Server enforces fair-use limits |
 | Idempotency | State-changing operations handle retries safely |
 
+<a id="documentation--support"></a>
+
 ### Documentation & Support
 
 | Check | What to Verify |
@@ -64,3 +72,5 @@ This is a review guide for organization administrators evaluating and approving 
 | SLA/uptime | Service level expectations documented |
 
 ---
+
+<a id="signature-change-policy"></a>

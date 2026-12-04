@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Table of Contents
@@ -26,18 +26,18 @@ This is a review guide for organization administrators evaluating and approving 
 ## Table of Contents
 
 - [Overview](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#overview)
-- [Server-Level Review](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#server-level-review)
+- [Server-Level Review](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#serverlevel-review)
   - [Identity & Provenance](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#identity--provenance)
   - [Server Accessibility](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#server-accessibility)
   - [Authentication Configuration](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#authentication-configuration)
   - [Privacy & Compliance](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#privacy--compliance)
   - [Badge Types (Public Apps on AppHub)](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#badge-types-public-apps-on-apphub)
-- [Tool-Level Review](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#tool-level-review)
+- [Tool-Level Review](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#toollevel-review)
   - [Tool Naming & Descriptions](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#tool-naming--descriptions)
   - [Input & Output Schemas](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#input--output-schemas)
   - [Side Effects & Risk Assessment](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#side-effects--risk-assessment)
   - [Consent & Elicitation Requirements](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#consent--elicitation-requirements)
-- [Enablement Scope & Assignment](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#enablement-scope--assignment)
+- [Enablement Scope & Assignment](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#enablement-scope-assignment)
   - [Org vs. Group Enablement](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#org-vs-group-enablement)
   - [Shared vs. Per-Function Assignment](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#shared-vs-per-function-assignment)
 - [Security Review](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#security-review)
@@ -51,8 +51,8 @@ This is a review guide for organization administrators evaluating and approving 
   - [Error Handling](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#error-handling)
   - [Reliability & Performance](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#reliability--performance)
   - [Documentation & Support](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#documentation--support)
-- [Signature & Change Policy](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#signature--change-policy)
+- [Signature & Change Policy](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#signature-change-policy)
 - [Approval Checklist](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#approval-checklist)
-- [Post-Approval Monitoring](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#post-approval-monitoring)
+- [Post-Approval Monitoring](https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps#postapproval-monitoring)
 
 ---

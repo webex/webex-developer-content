@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Security Review
@@ -25,6 +25,8 @@ This is a review guide for organization administrators evaluating and approving 
 
 ## Security Review
 
+<a id="input-validation-posture"></a>
+
 ### Input Validation Posture
 
 Verify the developer has implemented proper input handling:
@@ -38,6 +40,8 @@ Verify the developer has implemented proper input handling:
 | Enum constraints | Fixed value sets where applicable |
 | No dynamic execution | No indication of `eval()`, template interpolation, or shell execution from input |
 
+<a id="authorization--least-privilege"></a>
+
 ### Authorization & Least Privilege
 
 | Check | What to Verify | Concern |
@@ -47,6 +51,8 @@ Verify the developer has implemented proper input handling:
 | Your risk assessment matches behavior | Description and inputs are consistent with the impact you assessed | A tool that looks "low risk" but takes an unbounded `query` field that could exfiltrate data |
 | Confused deputy prevention | User and server privileges are separated | Server might act with elevated access on behalf of regular users |
 | Token handling | Short-lived, scoped tokens preferred | Long-lived tokens, broad audience claims |
+
+<a id="data-handling--privacy"></a>
 
 ### Data Handling & Privacy
 
@@ -60,6 +66,8 @@ Verify the developer has implemented proper input handling:
 | Cross-session isolation | No data leakage between users or sessions |
 | Context limitations | Context size and lifetime are bounded |
 
+<a id="network--supply-chain"></a>
+
 ### Network & Supply Chain
 
 | Check | What to Verify |
@@ -71,6 +79,8 @@ Verify the developer has implemented proper input handling:
 | Dependency posture | Dependencies are pinned and scanned |
 | SBOM available | Software bill of materials provided on request |
 | Build integrity | Signed builds or container images where applicable |
+
+<a id="injection--manipulation-defenses"></a>
 
 ### Injection & Manipulation Defenses
 

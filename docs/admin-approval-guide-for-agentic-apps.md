@@ -23,18 +23,18 @@ This is a review guide for organization administrators evaluating and approving 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Server-Level Review](#server-level-review)
+- [Server-Level Review](#serverlevel-review)
   - [Identity & Provenance](#identity--provenance)
   - [Server Accessibility](#server-accessibility)
   - [Authentication Configuration](#authentication-configuration)
   - [Privacy & Compliance](#privacy--compliance)
   - [Badge Types (Public Apps on AppHub)](#badge-types-public-apps-on-apphub)
-- [Tool-Level Review](#tool-level-review)
+- [Tool-Level Review](#toollevel-review)
   - [Tool Naming & Descriptions](#tool-naming--descriptions)
   - [Input & Output Schemas](#input--output-schemas)
   - [Side Effects & Risk Assessment](#side-effects--risk-assessment)
   - [Consent & Elicitation Requirements](#consent--elicitation-requirements)
-- [Enablement Scope & Assignment](#enablement-scope--assignment)
+- [Enablement Scope & Assignment](#enablement-scope-assignment)
   - [Org vs. Group Enablement](#org-vs-group-enablement)
   - [Shared vs. Per-Function Assignment](#shared-vs-per-function-assignment)
 - [Security Review](#security-review)
@@ -48,9 +48,9 @@ This is a review guide for organization administrators evaluating and approving 
   - [Error Handling](#error-handling)
   - [Reliability & Performance](#reliability--performance)
   - [Documentation & Support](#documentation--support)
-- [Signature & Change Policy](#signature--change-policy)
+- [Signature & Change Policy](#signature-change-policy)
 - [Approval Checklist](#approval-checklist)
-- [Post-Approval Monitoring](#post-approval-monitoring)
+- [Post-Approval Monitoring](#postapproval-monitoring)
 
 ---
 
@@ -82,6 +82,8 @@ As an organization administrator, you are responsible for ensuring that any agen
 
 ## Server-Level Review
 
+<a id="identity--provenance"></a>
+
 ### Identity & Provenance
 
 Verify the app's publisher is legitimate and the server is production-ready.
@@ -94,6 +96,8 @@ Verify the app's publisher is legitimate and the server is production-ready.
 | App description | Clear, specific, matches actual functionality | Vague descriptions, marketing-only language, mentions "demo" or "alpha" |
 | Logo & branding | Professional; no Cisco/Webex branding (unless Cisco app) | Low quality, appropriated branding |
 | Badge type | Check the badge assigned on AppHub (see badge types below) | No badge, or Federated badge without additional due diligence |
+
+<a id="badge-types-public-apps-on-apphub"></a>
 
 #### Badge Types (Public Apps on AppHub)
 
@@ -115,6 +119,8 @@ Public agentic apps are assigned a badge on AppHub indicating the level of Cisco
 
  
 
+<a id="server-accessibility"></a>
+
 ### Server Accessibility
 
 | Check | What to Verify |
@@ -123,6 +129,8 @@ Public agentic apps are assigned a badge on AppHub indicating the level of Cisco
 | TLS certificate | Valid, not expired, issued by trusted CA |
 | Response time | Server responds within acceptable latency |
 | Availability | Server has documented uptime SLAs or reliability history |
+
+<a id="authentication-configuration"></a>
 
 ### Authentication Configuration
 
@@ -175,6 +183,8 @@ Ensure the authentication type is appropriate for the server's purpose and your 
 - For `orgScopedToken`: Is the stored credential KMS-encrypted and rotated regularly? Who in your org has visibility into the value?
 - For `userScopedToken`: Is the header `key` appropriate for the upstream service, or is the default `Authorization` header sufficient?
 
+<a id="privacy--compliance"></a>
+
 ### Privacy & Compliance
 
 Vendor-provided URLs are captured and displayed as part of server metadata. Review the following:
@@ -191,6 +201,8 @@ Vendor-provided URLs are captured and displayed as part of server metadata. Revi
 ## Tool-Level Review
 
 Review **each tool individually** before enabling it. Tools are the primary attack surface for agentic apps.
+
+<a id="tool-naming--descriptions"></a>
 
 ### Tool Naming & Descriptions
 
@@ -210,6 +222,8 @@ Review **each tool individually** before enabling it. Tools are the primary atta
 
 
 
+<a id="input--output-schemas"></a>
+
 ### Input & Output Schemas
 
 | Check | What to Verify | Red Flags |
@@ -220,6 +234,8 @@ Review **each tool individually** before enabling it. Tools are the primary atta
 | Output structure | Outputs are concise and well-typed | Large unstructured text dumps; excessive data return |
 | Sensitive field handling | PII/secrets marked; guardrails declared | No sensitivity annotations; potential data leakage paths |
 | Additional properties | `additionalProperties: false` prevents unexpected input | Schema allows arbitrary extra fields |
+
+<a id="side-effects--risk-assessment"></a>
 
 ### Side Effects & Risk Assessment
 
@@ -237,6 +253,8 @@ Tools don't carry a formal risk-class field — **you assess risk from the tool'
 - Is the scope of impact bounded (single user vs. org-wide)?
 - Does the tool advertise rate limits preventing mass actions?
 
+<a id="consent--elicitation-requirements"></a>
+
 ### Consent & Elicitation Requirements
 
 Elicitation is the developer-facing mechanism for pausing a tool call to ask the user for input or confirmation. As an admin, you can't directly configure elicitation — but you can assess whether the developer has applied it appropriately.
@@ -250,7 +268,11 @@ Elicitation is the developer-facing mechanism for pausing a tool call to ask the
 
 ---
 
+<a id="enablement-scope-assignment"></a>
+
 ## Enablement Scope & Assignment
+
+<a id="enablement-scope--assignment"></a>
 
 When you approve an MCP server, you also decide **who in your org may use it** and **at what granularity**. The **General** tab in Control Hub uses the following labels:
 
@@ -261,6 +283,8 @@ When you approve an MCP server, you also decide **who in your org may use it** a
 
 Use **Blocked for all users** when the server should not be available to your organization. Follow [Provisioning on Control Hub](https://developer.webex.com/docs/provisioning-on-control-hub#group-level-access) for configuration steps. Group-level access does not apply to MCP actions in Webex AI Agent Studio; those actions use organization-level access.
 
+<a id="org-vs-group-enablement"></a>
+
 ### Org vs. Group Enablement
 
 | Choice | When to Use | Trade-off |
@@ -269,6 +293,8 @@ Use **Blocked for all users** when the server should not be available to your or
 | **Limited access** | Functions intended for selected groups, such as role-specific workflows | Limits enabled-function discovery by group membership; requires current group lists |
 
 With **Limited access**, you choose the groups that should discover the server's enabled functions. Discovery compares the user's groups from your organization's identity with the configured groups. A function appears only when at least one group matches. These settings govern enabled-function discovery; the MCP server's own authentication and authorization controls still apply when a function is invoked.
+
+<a id="shared-vs-per-function-assignment"></a>
 
 ### Shared vs. Per-Function Assignment
 
@@ -289,6 +315,8 @@ With **Limited access**, you choose the groups that should discover the server's
 
 ## Security Review
 
+<a id="input-validation-posture"></a>
+
 ### Input Validation Posture
 
 Verify the developer has implemented proper input handling:
@@ -302,6 +330,8 @@ Verify the developer has implemented proper input handling:
 | Enum constraints | Fixed value sets where applicable |
 | No dynamic execution | No indication of `eval()`, template interpolation, or shell execution from input |
 
+<a id="authorization--least-privilege"></a>
+
 ### Authorization & Least Privilege
 
 | Check | What to Verify | Concern |
@@ -311,6 +341,8 @@ Verify the developer has implemented proper input handling:
 | Your risk assessment matches behavior | Description and inputs are consistent with the impact you assessed | A tool that looks "low risk" but takes an unbounded `query` field that could exfiltrate data |
 | Confused deputy prevention | User and server privileges are separated | Server might act with elevated access on behalf of regular users |
 | Token handling | Short-lived, scoped tokens preferred | Long-lived tokens, broad audience claims |
+
+<a id="data-handling--privacy"></a>
 
 ### Data Handling & Privacy
 
@@ -324,6 +356,8 @@ Verify the developer has implemented proper input handling:
 | Cross-session isolation | No data leakage between users or sessions |
 | Context limitations | Context size and lifetime are bounded |
 
+<a id="network--supply-chain"></a>
+
 ### Network & Supply Chain
 
 | Check | What to Verify |
@@ -335,6 +369,8 @@ Verify the developer has implemented proper input handling:
 | Dependency posture | Dependencies are pinned and scanned |
 | SBOM available | Software bill of materials provided on request |
 | Build integrity | Signed builds or container images where applicable |
+
+<a id="injection--manipulation-defenses"></a>
 
 ### Injection & Manipulation Defenses
 
@@ -350,6 +386,8 @@ Verify the developer has implemented proper input handling:
 
 ## Quality Review
 
+<a id="functional-accuracy"></a>
+
 ### Functional Accuracy
 
 | Check | What to Verify |
@@ -360,6 +398,8 @@ Verify the developer has implemented proper input handling:
 | Error states documented | Known failure modes are described |
 | Edge cases handled | Tool behaves gracefully with boundary inputs |
 
+<a id="error-handling"></a>
+
 ### Error Handling
 
 | Check | What to Verify |
@@ -368,6 +408,8 @@ Verify the developer has implemented proper input handling:
 | No information leakage | Error messages don't expose internal details, stack traces, or secrets |
 | Graceful degradation | Tool doesn't crash or hang on invalid input |
 | Retry guidance | Errors indicate whether retry is safe (`retryable` flag) |
+
+<a id="reliability--performance"></a>
 
 ### Reliability & Performance
 
@@ -378,6 +420,8 @@ Verify the developer has implemented proper input handling:
 | Reconnection support | SSE/streaming supports `Last-Event-ID` resume |
 | Rate limiting | Server enforces fair-use limits |
 | Idempotency | State-changing operations handle retries safely |
+
+<a id="documentation--support"></a>
 
 ### Documentation & Support
 
@@ -390,7 +434,11 @@ Verify the developer has implemented proper input handling:
 
 ---
 
+<a id="signature-change-policy"></a>
+
 ## Signature & Change Policy
+
+<a id="signature--change-policy"></a>
 
 ### Understanding Tool Signatures
 

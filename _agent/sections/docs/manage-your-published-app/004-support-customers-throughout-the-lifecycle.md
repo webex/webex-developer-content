@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/manage-your-published-app
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Support customers throughout the lifecycle
@@ -25,6 +25,6 @@ Provide customers with a support path for your application and distinguish appli
 
 Test recovery for expired credentials, declined authorization, interrupted setup, and unavailable dependencies. Use the [Authentication](https://developer.webex.com/docs/authentication) and [Service Apps](https://developer.webex.com/docs/service-apps) guides for the relevant credential flow, and [Webhooks](https://developer.webex.com/docs/webhooks) for event-driven workflows.
 
-For BYOVA, follow [Maintain the DataSource Connection](https://developer.webex.com/docs/become-a-byova-provider#maintain-the-datasource-connection) and [Handle Deauthorization and Offboarding](https://developer.webex.com/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Keep each customer's authorization and provisioning state separate.
+For BYOVA, follow [Maintain the DataSource Connection](https://developer.webex.com/app-hub/docs/become-a-byova-provider#maintain-the-datasource-connection) and [Handle Deauthorization and Offboarding](https://developer.webex.com/app-hub/docs/become-a-byova-provider#handle-deauthorization-and-offboarding). Keep each customer's authorization and provisioning state separate.
 
 Monitor the [API Changelog](https://developer.webex.com/docs/api/changelog) and [API and SDK Support Policy](https://developer.webex.com/docs/webex-api-and-sdk-support-policy) for changes that affect your dependencies. Test relevant updates before customers reach a migration deadline.

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/admin-approval-guide-for-agentic-apps
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Tool-Level Review
@@ -27,6 +27,8 @@ This is a review guide for organization administrators evaluating and approving 
 
 Review **each tool individually** before enabling it. Tools are the primary attack surface for agentic apps.
 
+<a id="tool-naming--descriptions"></a>
+
 ### Tool Naming & Descriptions
 
 | Check | What to Look For | Red Flags |
@@ -45,6 +47,8 @@ Review **each tool individually** before enabling it. Tools are the primary atta
 
 
 
+<a id="input--output-schemas"></a>
+
 ### Input & Output Schemas
 
 | Check | What to Verify | Red Flags |
@@ -55,6 +59,8 @@ Review **each tool individually** before enabling it. Tools are the primary atta
 | Output structure | Outputs are concise and well-typed | Large unstructured text dumps; excessive data return |
 | Sensitive field handling | PII/secrets marked; guardrails declared | No sensitivity annotations; potential data leakage paths |
 | Additional properties | `additionalProperties: false` prevents unexpected input | Schema allows arbitrary extra fields |
+
+<a id="side-effects--risk-assessment"></a>
 
 ### Side Effects & Risk Assessment
 
@@ -72,6 +78,8 @@ Tools don't carry a formal risk-class field — **you assess risk from the tool'
 - Is the scope of impact bounded (single user vs. org-wide)?
 - Does the tool advertise rate limits preventing mass actions?
 
+<a id="consent--elicitation-requirements"></a>
+
 ### Consent & Elicitation Requirements
 
 Elicitation is the developer-facing mechanism for pausing a tool call to ask the user for input or confirmation. As an admin, you can't directly configure elicitation — but you can assess whether the developer has applied it appropriately.
@@ -84,3 +92,5 @@ Elicitation is the developer-facing mechanism for pausing a tool call to ask the
 | Elicitation prompts are clear | If the tool elicits input, the prompts shown to the user are factual and non-misleading |
 
 ---
+
+<a id="enablement-scope-assignment"></a>

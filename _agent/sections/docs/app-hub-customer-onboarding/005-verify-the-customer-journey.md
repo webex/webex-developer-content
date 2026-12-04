@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/app-hub-customer-onboarding
 lane: production
-source_revision: cms-sha256:5ca280b6d2952dac0bf7ddd25d82d16ea97ed94260a44ef9c3b39f8c2448cf76
+source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Verify the customer journey
@@ -25,4 +25,4 @@ Test with the intended customer roles and organization arrangement. Success insi
 
 Confirm that the customer can authorize the intended app, complete product configuration, and perform the main workflow. Where the app serves multiple organizations, verify that each connection uses the correct customer's authorization and data.
 
-Also test denied authorization, insufficient permissions, expired credentials, and interrupted setup. Show a useful next step and preserve enough non-sensitive context for support. For BYOVA, follow the provider guide's end-to-end call verification, rather than treating authorization as proof that calls will reach the virtual agent.
+Also test denied authorization, insufficient permissions, expired credentials, and interrupted setup. Show a useful next step and preserve enough non-sensitive context for support. For BYOVA, follow the [provider guide’s end-to-end call verification](https://developer.webex.com/app-hub/docs/become-a-byova-provider#verify-the-integration), rather than treating authorization as proof that calls will reach the virtual agent.
