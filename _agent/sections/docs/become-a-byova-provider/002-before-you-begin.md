@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/become-a-byova-provider
 lane: production
-source_revision: cms-sha256:eb880c53dddf872b6679ce08642aa5a563fd86666e4cc37bb608df888e187866
+source_revision: cms-sha256:dd6cd4820a05a2a89b991b29500ca5881bfa2138616e10838d20216ae6c2069f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Before you begin
@@ -31,15 +31,15 @@ Before onboarding a customer, make sure that you have:
   human-readable customer organization name, also declare
   `spark-admin:organizations_read` on the Service App. It permits the
   Service App to read basic organization details after authorization.
-- A provider-owned token-management path. For automated onboarding, use a
-  separate OAuth Integration with `spark:applications_token` and
-  `spark:applications_webhook_write`; it retrieves organization-specific token pairs and
-  creates the Service App webhook subscriptions. Complete the [Integration
-  authorization-code flow](https://developer.webex.com/docs/integrations#using-the-refresh-token), then
-  securely store and refresh its token pair.
+- A provider-owned token-management path. To retrieve organization-specific
+  Service App tokens through the API, use a separate OAuth Integration with
+  `spark:applications_token`. If you use Service App webhooks, include
+  `spark:applications_webhook_write` on that Integration. Complete the
+  [Integration authorization-code flow](https://developer.webex.com/docs/integrations#using-the-refresh-token),
+  then securely store and refresh its token pair.
   Manual retrieval in the Developer Portal is suitable for sandbox or
-  troubleshooting; a production App Hub provider must automatically register
-  the datasource after authorization.
+  troubleshooting. For production App Hub apps, use the Data Sources API
+  to register the data source during customer onboarding.
 - A [Contact Center sandbox](https://developer.webex.com/docs/sandbox_cc) for end-to-end testing. Confirm
   that BYOVA is enabled and the customer has the required 3P-Virtual-Agent SKU
   for the target Contact Center organization before configuring a customer

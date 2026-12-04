@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/become-a-byova-provider
 lane: production
-source_revision: cms-sha256:eb880c53dddf872b6679ce08642aa5a563fd86666e4cc37bb608df888e187866
+source_revision: cms-sha256:dd6cd4820a05a2a89b991b29500ca5881bfa2138616e10838d20216ae6c2069f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Publish your Service App
@@ -39,9 +39,10 @@ Hub:
 1. Submit the Service App through the [Webex App Hub submission
    process](https://developer.webex.com/docs/app-hub-submission-process). After approval, it appears in
    customer Control Hub organizations for Full Admin authorization.
-1. If you automate authorization onboarding, use a separate provider-owned
-   OAuth Integration, registered by the same Developer Portal developer who
-   created the Service App, to create [`serviceApp` webhook
+1. To receive authorization and deauthorization events, use a separate
+   provider-owned OAuth Integration. The same Developer Portal developer who
+   created the Service App must register the Integration. Use it to create
+   [`serviceApp` webhook
    subscriptions](https://developer.webex.com/blog/webhooks-for-service-app-authorizations). Subscribe to
    both `authorized` and `deauthorized`, filter each subscription by the exact
    Service App ID, and set a webhook secret. The Service App itself, customer

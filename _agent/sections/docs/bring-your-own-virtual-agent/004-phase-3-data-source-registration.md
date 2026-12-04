@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/bring-your-own-virtual-agent
 lane: production
-source_revision: cms-sha256:eb880c53dddf872b6679ce08642aa5a563fd86666e4cc37bb608df888e187866
+source_revision: cms-sha256:dd6cd4820a05a2a89b991b29500ca5881bfa2138616e10838d20216ae6c2069f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Phase 3 - Data Source Registration
@@ -21,7 +21,7 @@ As part of the "Bring Your Own" (BYO) initiative, Webex Contact Center aims to e
 
 ## Phase 3 - Data Source Registration
 
-To use the service app created, follow these onboarding steps:
+Use these steps to test data source registration in a sandbox. For production App Hub apps, see the [provider onboarding guide](https://developer.webex.com/docs/become-a-byova-provider).
 
 1. **Org admin authorization**:
    A user with organization or contact center admin role (you can login to (`www.admin.webex.com`) with the admin credentials of your sandbox) needs to authorize the app by going to **Control Hub -> Apps**.

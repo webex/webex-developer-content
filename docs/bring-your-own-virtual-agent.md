@@ -81,7 +81,7 @@ Authentication is set up using “Bring Your Own Data Source,” which gives dev
 
 ## Phase 3 - Data Source Registration
 
-To use the service app created, follow these onboarding steps:
+Use these steps to test data source registration in a sandbox. For production App Hub apps, see the [provider onboarding guide](https://developer.webex.com/docs/become-a-byova-provider).
 
 1. **Org admin authorization**:
    A user with organization or contact center admin role (you can login to (`www.admin.webex.com`) with the admin credentials of your sandbox) needs to authorize the app by going to **Control Hub -> Apps**.
@@ -154,7 +154,7 @@ All marketplace vendors need to go through the [App Hub Submission Process](http
 |  | Update the nonce for the JWT token at least once every 1440 minutes (24 hours) | Mandatory |
 | Customer Setup  | The customer would have to buy 3P-Virtual-Agent SKU to enable your service app | Mandatory |
 |  | Customer must be able to discover and authorize your Service App | Mandatory |
-|  | Once the app is authorized, the data source must be registered automatically | Mandatory |
+|  | During onboarding, register a data source for the customer's Webex organization after Service App authorization and before the customer configures the Virtual Agent feature in Control Hub. If account linking is required, wait for the customer or your onboarding team to confirm the match before registering the data source. | Mandatory |
 |  | Create a "Feature" by navigating to "Contact Center -> Integrations -> Features" and creating a CCAI Config pointing to the Service App created by you. | Mandatory |
 |  | The CCAI Config should contain all the required fields necessary for the customer to connect to the project on the AI Vendor's portal | Optional |
 | Routing Logic | The customer must be able to configure the "Virtual Agent V2" activity in the flow designer or "VVA Element" in call studio, which points to the CCAI Config created. | Mandatory |

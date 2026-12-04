@@ -42,15 +42,15 @@ Before onboarding a customer, make sure that you have:
   human-readable customer organization name, also declare
   `spark-admin:organizations_read` on the Service App. It permits the
   Service App to read basic organization details after authorization.
-- A provider-owned token-management path. For automated onboarding, use a
-  separate OAuth Integration with `spark:applications_token` and
-  `spark:applications_webhook_write`; it retrieves organization-specific token pairs and
-  creates the Service App webhook subscriptions. Complete the [Integration
-  authorization-code flow](https://developer.webex.com/docs/integrations#using-the-refresh-token), then
-  securely store and refresh its token pair.
+- A provider-owned token-management path. To retrieve organization-specific
+  Service App tokens through the API, use a separate OAuth Integration with
+  `spark:applications_token`. If you use Service App webhooks, include
+  `spark:applications_webhook_write` on that Integration. Complete the
+  [Integration authorization-code flow](https://developer.webex.com/docs/integrations#using-the-refresh-token),
+  then securely store and refresh its token pair.
   Manual retrieval in the Developer Portal is suitable for sandbox or
-  troubleshooting; a production App Hub provider must automatically register
-  the datasource after authorization.
+  troubleshooting. For production App Hub apps, use the Data Sources API
+  to register the data source during customer onboarding.
 - A [Contact Center sandbox](https://developer.webex.com/docs/sandbox_cc) for end-to-end testing. Confirm
   that BYOVA is enabled and the customer has the required 3P-Virtual-Agent SKU
   for the target Contact Center organization before configuring a customer
@@ -80,9 +80,10 @@ Hub:
 1. Submit the Service App through the [Webex App Hub submission
    process](https://developer.webex.com/docs/app-hub-submission-process). After approval, it appears in
    customer Control Hub organizations for Full Admin authorization.
-1. If you automate authorization onboarding, use a separate provider-owned
-   OAuth Integration, registered by the same Developer Portal developer who
-   created the Service App, to create [`serviceApp` webhook
+1. To receive authorization and deauthorization events, use a separate
+   provider-owned OAuth Integration. The same Developer Portal developer who
+   created the Service App must register the Integration. Use it to create
+   [`serviceApp` webhook
    subscriptions](https://developer.webex.com/blog/webhooks-for-service-app-authorizations). Subscribe to
    both `authorized` and `deauthorized`, filter each subscription by the exact
    Service App ID, and set a webhook secret. The Service App itself, customer
@@ -119,39 +120,54 @@ Your onboarding service turns an authorization into a customer-specific BYODS
 connection. It must keep each organization isolated, even if multiple
 customers use the same multi-tenant gateway hostname.
 
-When a customer Full Admin authorizes your Service App, Webex sends the
-`serviceApp` `authorized` webhook to the provider Integration. Before acting on
-it, verify the signature over the unmodified raw request body, require the
-expected resource and event, and confirm that `data.id` equals the expected
-Service App ID. Use
-`data.authorizerOrgId` as the customer organization ID; the envelope `orgId`
-identifies the organization that owns the webhook, not the authorizing
-customer. The event does not provide the organization token pair.
+If you subscribe to Service App authorization events, Webex sends a
+`serviceApp` `authorized` webhook when a customer Full Admin authorizes your
+Service App. Before acting on it, verify the signature over the unmodified raw
+request body, require the expected resource and event, and confirm that
+`data.id` equals the expected Service App ID. Use `data.authorizerOrgId` as the
+customer organization ID. The top-level `orgId` identifies the organization
+that owns the webhook. The event does not provide the organization token pair.
+
+If you onboard without webhooks, ask the customer's Full Admin to authorize
+your Service App and share the
+[organization ID from Control Hub](https://help.webex.com/en-us/article/k5pal8).
+If they share a raw UUID, base64url-encode
+`ciscospark://us/ORGANIZATION/<organizationId>` and remove trailing `=` padding.
+Use an already encoded Webex organization ID as provided.
+
+In the Developer Portal, open your Service App's details page and search
+**Org Authorizations** by the encoded Webex organization ID. Confirm that
+the organization appears in the results before requesting its tokens.
 
 Retrieve the Service App access and refresh tokens for that customer through
 the supported [application-token
-flow](https://developer.webex.com/docs/contact-center-service-apps). An automated provider calls the token
-endpoint with the OAuth Integration's `spark:applications_token` bearer token,
-the Service App client credentials, and `data.authorizerOrgId` as the target
-organization. Store the resulting token pair encrypted and scoped to that
-organization only. Do not ask the customer to provide Webex credentials, and
-never expose your Service App client secret in a customer setup guide or browser
-application.
+flow](https://developer.webex.com/docs/contact-center-service-apps). Call the token endpoint with the OAuth
+Integration's `spark:applications_token` bearer token, the Service App client
+credentials, and the customer's encoded Webex organization ID as `targetOrgId`.
+Store the resulting token pair encrypted and scoped to that organization only.
+Do not ask the customer to provide Webex credentials, and never expose your
+Service App client secret in a customer setup guide or browser application.
 
 If your onboarding needs a human-readable organization identity, use that
 customer's Service App access token to call [Get Organization
-Details](https://developer.webex.com/docs/api/v1/organizations/get-organization-details) for
-`data.authorizerOrgId`. This requires the Service App to have been authorized
+Details](https://developer.webex.com/docs/api/v1/organizations/get-organization-details) with the same
+Webex organization ID. This requires the Service App to have been authorized
 with `spark-admin:organizations_read`. Store only the returned basic identity,
 such as `displayName`, that your onboarding needs. The authorization webhook
 does not include an organization name, support contact, or other customer
 profile details.
 
-Then create, or safely reconcile, one [data
-source](https://developer.webex.com/create/docs/bring-your-own-datasource) for that organization. Record the
-datasource ID, organization ID, gateway route, credential expiry, and
-provisioning status. The datasource ID is the value the customer uses when
-configuring the Virtual Agent feature.
+If your service requires account linking, have the customer or your onboarding
+team confirm which account in your service matches the customer's Webex
+organization. After the customer authorizes your Service App and any required
+match is confirmed, use the Data Sources API to create or reconcile one [data
+source](https://developer.webex.com/create/docs/bring-your-own-datasource) for that organization. Complete
+registration before the customer configures the Virtual Agent feature in
+Control Hub.
+
+Record the datasource ID, organization ID, gateway route, credential expiry,
+and provisioning status. The customer uses the datasource ID when configuring
+the Virtual Agent feature.
 
 ## Maintain the datasource connection
 
