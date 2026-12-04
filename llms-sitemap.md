@@ -642,6 +642,7 @@ type: Index
 - [Troubleshoot Webex Connect APIs](docs/webex-connect-troubleshooting-apis.md) · [Sections](_agent/sections/docs/webex-connect-troubleshooting-apis/index.md)
 - [Webex Contact Center | Overview](docs/webex-contact-center.md) · [Sections](_agent/sections/docs/webex-contact-center/index.md)
 - [Webex Developer Beta Program](docs/webex-developer-beta-program.md) · [Sections](_agent/sections/docs/webex-developer-beta-program/index.md)
+- [Webex Developer Skills and Plugin](docs/webex-developer-skills-and-plugin.md) · [Sections](_agent/sections/docs/webex-developer-skills-and-plugin/index.md)
 - [Webex MCP Server | Overview](docs/webex-mcp-server-overview.md) · [Sections](_agent/sections/docs/webex-mcp-server-overview/index.md)
 - [Webex Real-time File DLP Basics | Consolidated Guide](docs/webex-real-time-file-dlp-basics.md) · [Sections](_agent/sections/docs/webex-real-time-file-dlp-basics/index.md)
 - [Webex Status API](docs/webex-status-api.md)
