@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/create-your-own-jira-server-bot-integrated-with-webex
 lane: production
-source_revision: cms-sha256:cc510153a682c8b393c243328774caabedea663871093228a2fb3c1f48fcfeb4
+source_revision: cms-sha256:becbe164513321e2ed5f43df7adb3eba83c68e5d73902ebdddb9282ca36f9b52
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Prerequisites

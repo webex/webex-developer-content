@@ -53,6 +53,7 @@
 - [Webex MCP Server Usage Guide | VS Code](../docs/webex-agentic-mcp-servers-vscode.md) · [Sections](../_agent/sections/docs/webex-agentic-mcp-servers-vscode/index.md)
 - [Webex Connect AI Skills and Plugin](../docs/webex-connect-ai-skills-and-plugin.md) · [Sections](../_agent/sections/docs/webex-connect-ai-skills-and-plugin/index.md)
 - [Webex Developer Beta Program](../docs/webex-developer-beta-program.md) · [Sections](../_agent/sections/docs/webex-developer-beta-program/index.md)
+- [Webex Developer Skills and Plugin](../docs/webex-developer-skills-and-plugin.md) · [Sections](../_agent/sections/docs/webex-developer-skills-and-plugin/index.md)
 - [Webex MCP Server | Overview](../docs/webex-mcp-server-overview.md) · [Sections](../_agent/sections/docs/webex-mcp-server-overview/index.md)
 - [Webex MCP Server | Webex Suite MCP Server](../docs/webex-suite-mcp-server.md) · [Sections](../_agent/sections/docs/webex-suite-mcp-server/index.md)
 - [Webex MCP Server | Workspaces MCP Server](../docs/workspaces-mcp-server.md) · [Sections](../_agent/sections/docs/workspaces-mcp-server/index.md)
