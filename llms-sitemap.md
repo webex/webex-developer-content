@@ -328,6 +328,7 @@ type: Index
 - [Build for App Hub | Overview](docs/build-for-app-hub.md) · [Sections](_agent/sections/docs/build-for-app-hub/index.md)
 - [Build Your First Webex Agent Workflow](docs/build-your-first-webex-agent-workflow.md) · [Sections](_agent/sections/docs/build-your-first-webex-agent-workflow/index.md)
 - [Buttons and Cards](docs/buttons-and-cards.md) · [Sections](_agent/sections/docs/buttons-and-cards/index.md)
+- [Bring Your Own Virtual Agent | Agent Handoff Summaries](docs/byova-agent-handoff-summaries.md) · [Sections](_agent/sections/docs/byova-agent-handoff-summaries/index.md)
 - [Bring Your Own AWS Lex Virtual Agent](docs/byova-and-aws-lex.md) · [Sections](_agent/sections/docs/byova-and-aws-lex/index.md)
 - [BYoVA WebSocket: Audio, DTMF, and Barge-in Flows](docs/byova-websocket-audio-dtmf-barge-in.md) · [Sections](_agent/sections/docs/byova-websocket-audio-dtmf-barge-in/index.md)
 - [BYoVA WebSocket Connector: Expanded Implementation Guide](docs/byova-websocket-expanded-implementation-guide.md) · [Sections](_agent/sections/docs/byova-websocket-expanded-implementation-guide/index.md)

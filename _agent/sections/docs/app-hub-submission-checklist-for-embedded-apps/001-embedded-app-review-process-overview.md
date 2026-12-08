@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/app-hub-submission-checklist-for-embedded-apps
 lane: production
-source_revision: cms-sha256:960e44367e034a8042cf5d16719c12478405f26c1e8d6b7401b20ec338ab7d96
+source_revision: cms-sha256:e34c0a26b21226951833180197543a564e7b74a670ef115cdef3b50fb6ed5e67
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Embedded App Review Process Overview

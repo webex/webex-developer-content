@@ -2,7 +2,7 @@
 
 > Webex documentation for building applications and integrations.
 
-425 guides; 228 blog posts. Source snapshot: verified_published_snapshot. [Corpus metadata](corpus.json); [Portal](https://developer.webex.com).
+426 guides; 228 blog posts. Source snapshot: verified_published_snapshot. [Corpus metadata](corpus.json); [Portal](https://developer.webex.com).
 
 Fetch only relevant Markdown. Scoped indexes link article sections; excerpts require linked setup/context and full-article review when dependencies are unclear. Retrieve one copy per `canonical_url` and cite it. Dynamic controls, scope catalogs, MCP endpoints, and conditional features may require the live portal.
 
