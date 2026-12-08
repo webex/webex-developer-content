@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/service-apps-as-g2g-meeting-facilitator-guide
 lane: production
-source_revision: cms-sha256:becbe164513321e2ed5f43df7adb3eba83c68e5d73902ebdddb9282ca36f9b52
+source_revision: cms-sha256:960e44367e034a8042cf5d16719c12478405f26c1e8d6b7401b20ec338ab7d96
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Service Apps as Guest-to-Guest Meeting Facilitators

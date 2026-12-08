@@ -20,7 +20,7 @@ The production Developer Portal remains authoritative for this lane. This snapsh
 
 Excerpts retain the introduction, enclosing heading context, and reference definitions. Linked setup/context sections are heading-based discovery hints, not verified dependencies. Read them before using an excerpt; fetch the full article for cross-section procedures or uncertain prerequisites. Articles without at least two second-level headings use full-page retrieval.
 
-This build exported 653 documents and excluded 14. It was generated from source revision `cms-sha256:becbe164513321e2ed5f43df7adb3eba83c68e5d73902ebdddb9282ca36f9b52`.
+This build exported 653 documents and excluded 14. It was generated from source revision `cms-sha256:960e44367e034a8042cf5d16719c12478405f26c1e8d6b7401b20ec338ab7d96`.
 
 ## Citation contract
 
