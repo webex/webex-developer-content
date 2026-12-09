@@ -159,7 +159,6 @@
 - [Webex Detailed Call History API](webex-detailed-call-history-api.md)
 - [Webex Developers: A Look Back at Cisco Live Las Vegas 2024](webex-developers-a-look-back-at-cisco-live-las-vegas-2024.md)
 - [Webex Embedded Apps: New Layout Preference Option](webex-embedded-apps-new-layout-preference-option.md)
-- [Webex for Developer Newsletter Feb 2022](webex-for-developer-newsletter-feb-2022.md)
 - [Webex for Developers at Cisco Live 2022](webex-for-developers-at-cisco-live-2022.md)
 - [Webex for Developers at Cisco Live Amsterdam](webex-for-developers-at-cisco-live-amsterdam.md)
 - [Webex for Developers at Cisco Live San Diego 2025](webex-for-developers-at-cisco-live-san-diego-2025.md)
