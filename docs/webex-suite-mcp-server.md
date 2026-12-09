@@ -14,7 +14,7 @@ categories:
 
 ## What is Webex Suite MCP Server?
 
-Webex Suite MCP Server is a single MCP server that brings together core Webex capabilities across Meetings, Messaging, Calling, and Vidcast. Instead of connecting to a separate MCP server for each product area, users can connect once and use their AI client to perform common Webex workflows such as finding meetings, getting summaries and transcripts, searching messages, sending updates, sharing files, reviewing call insights, and accessing Vidcast transcripts or highlights.
+Webex Suite MCP Server is a single MCP server that brings together core Webex capabilities across Meetings, Messaging, and Vidcast. Instead of connecting to a separate MCP server for each product area, users can connect once and use their AI client to perform common Webex workflows such as finding meetings, getting summaries and transcripts, searching messages, sending updates, sharing files, and accessing Vidcast transcripts or highlights.
 
 It is designed to give knowledge workers a simple, secure, and unified way to use basic Webex Suite functionality from their preferred AI client.
 
@@ -24,7 +24,7 @@ It is designed to give knowledge workers a simple, secure, and unified way to us
 
 ## Tools
 
-25 tools covering Meetings, Messaging, Vidcast, and Calling:
+22 tools covering Meetings, Messaging, and Vidcast:
 
 ### Meetings (6)
 
@@ -62,14 +62,6 @@ It is designed to give knowledge workers a simple, secure, and unified way to us
 | `vidcast-list-shared-with-me` | Lists Vidcast videos shared with the user. |
 | `vidcast-get-video-transcript` | Retrieves the transcript for a Vidcast video. |
 | `vidcast-get-video-highlights` | Retrieves the highlights for a Vidcast video. |
-
-### Calling (3)
-
-| Tool | Description |
-|------|-------------|
-| `webex-call-control` | Performs call control actions. |
-| `webex-get-call-insights` | Retrieves insights for a call by call ID. |
-| `webex-search-calls` | Searches calls by keyword(s) and date range. |
 
 ## Connect to your MCP Client
 
