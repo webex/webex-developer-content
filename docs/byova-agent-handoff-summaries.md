@@ -6,6 +6,9 @@ canonical_url: https://developer.webex.com/docs/byova-agent-handoff-summaries
 content_type: documentation
 product_group:
 - webex-contact-center
+categories:
+- mcp
+- webex-contact-center
 ---
 
 > Official Webex documentation: [View this page on Webex for Developers](https://developer.webex.com/docs/byova-agent-handoff-summaries)

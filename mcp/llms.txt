@@ -20,6 +20,7 @@
 - [Bring Your Own Virtual Agent | BYOVA over gRPC](../docs/bring-your-own-virtual-agent-over-grpc.md) · [Sections](../_agent/sections/docs/bring-your-own-virtual-agent-over-grpc/index.md)
 - [Bring Your Own Virtual Agent | BYOVA over WebSocket](../docs/bring-your-own-virtual-agent-over-websocket.md) · [Sections](../_agent/sections/docs/bring-your-own-virtual-agent-over-websocket/index.md)
 - [Build Your First Webex Agent Workflow](../docs/build-your-first-webex-agent-workflow.md) · [Sections](../_agent/sections/docs/build-your-first-webex-agent-workflow/index.md)
+- [Bring Your Own Virtual Agent | Agent Handoff Summaries](../docs/byova-agent-handoff-summaries.md) · [Sections](../_agent/sections/docs/byova-agent-handoff-summaries/index.md)
 - [Bring Your Own AWS Lex Virtual Agent](../docs/byova-and-aws-lex.md) · [Sections](../_agent/sections/docs/byova-and-aws-lex/index.md)
 - [BYoVA WebSocket: Audio, DTMF, and Barge-in Flows](../docs/byova-websocket-audio-dtmf-barge-in.md) · [Sections](../_agent/sections/docs/byova-websocket-audio-dtmf-barge-in/index.md)
 - [BYoVA WebSocket Connector: Expanded Implementation Guide](../docs/byova-websocket-expanded-implementation-guide.md) · [Sections](../_agent/sections/docs/byova-websocket-expanded-implementation-guide/index.md)
