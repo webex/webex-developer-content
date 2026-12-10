@@ -117,7 +117,7 @@ Select your AI client to get connection instructions:
 
 ## Scopes
 
-5 OAuth scopes required:
+6 OAuth scopes required:
 
 | Scope | Used By |
 |-------|---------|
@@ -125,12 +125,13 @@ Select your AI client to get connection instructions:
 | `cjp:config_read` | `wxcc-list-flows`, `wxcc-get-flow`, `wxcc-validate-flow`, `wxcc-get-flow-template`, `wxcc-get-activity-definitions`, `wxcc-describe-activity`, `wxcc-list-event-specifications`, `wxcc-get-choices`, `wxcc-view-config`, `wxcc-realtime` (list event types; list/get subscriptions), `wxcc-journey-get-customer-context`. |
 | `cjp:config_write` | `wxcc-create-flow`, `wxcc-save-flow-draft`, `wxcc-patch-flow-draft`, `wxcc-admin-config`, `wxcc-realtime` (create/update/delete subscriptions), `wxcc-journey-get-customer-context`. |
 | `cjp:user` | `wxcc-realtime` (WebSocket session provisioning: subscribe-realtime-data, subscribe-notification), `wxcc-journey-get-customer-context`. |
+| `identity:scim` | `wxcc-get-choices`, `wxcc-validate-flow`, `wxcc-save-flow-draft`. |
 | `spark:people_read` | `wxcc-copilot-run-search-query` (resolves caller's orgId via Webex People API). |
 
 **Full scope string:**
 
 ```sh
-spark:mcp cjp:config_read cjp:config_write cjp:user spark:people_read
+spark:mcp cjp:config_read cjp:config_write cjp:user identity:scim spark:people_read
 ```
 
 ## Access and Guardrails
