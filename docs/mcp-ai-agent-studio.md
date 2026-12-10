@@ -44,7 +44,7 @@ Before you configure an MCP action in the Webex AI Agent Studio, you must have:
 
 This displays all the available MCP tools with the provider name and MCP label.
 
-> **Note:** AI Agent Studio displays MCP tools that use a supported authentication method. MCP tools configured with OAuth 2.0 Authorization Code are not currently displayed in the available actions list.
+![AI Agent Studio Actions tab showing MCP tools, action types, and providers](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt71fcdd0590b82187/6b17a3deef3bcb9b47230d37/ai-agent-studio-mcp-actions.png)
 
 **5.** Choose the MCP tool you want to add. You can add multiple MCP tools at any time. Click **Add**.
 
@@ -76,5 +76,4 @@ After adding an MCP action, verify its status in the action list:
 
 - **Group-level access control is not supported.** MCP tool access is managed at the organization level only.
 - **MCP actions are read-only once created** in AI Agent Studio. To update an action, create a new one.
-- **OAuth 2.0 Authorization Code authentication is not currently supported for MCP actions in AI Agent Studio.** Tools that use this flow can be registered as Agentic Apps, but they are not available for selection as AI Agent actions.
 - **Maximum number of actions per agent** is defined by your organization's configuration. Contact your administrator for details.
