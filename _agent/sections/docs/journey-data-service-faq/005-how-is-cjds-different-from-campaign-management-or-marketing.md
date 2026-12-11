@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/journey-data-service-faq
 lane: production
-source_revision: cms-sha256:0a29b01347d016374d6f6b1d7603e98b80bf885f5f23a46d85b3bbe48d82eeef
+source_revision: cms-sha256:365e1aa0111a088e1d386e41e8858df9bed5cabd59812cc540414a5541e0fdee
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - How is CJDS different from campaign management or marketing automation tools? What is Cisco’s key differentiator?

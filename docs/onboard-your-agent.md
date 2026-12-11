@@ -20,14 +20,13 @@ This guide helps developers register an A2A (Agent2Agent) Agentic App on the [We
 
 A2A is an open communication standard that enables multiple agents — potentially using different LLMs, runtimes, or toolsets — to exchange messages, delegate tasks, and collaborate. Unlike MCP, which connects one agent to external capabilities, A2A connects multiple agents to each other.
 
-> **Beta**: A2A registration is currently available only in beta. You must sign up for the [beta program](https://developer.webex.com/mcp/docs/webex-developer-beta-program) to access this feature.
+> **Beta**: A2A registration is currently available only for internal beta. This feature isn’t available to external users yet.
 
 ## Prerequisites
 
 Before starting, ensure you have:
 
 - Access to the Webex Developer Portal.
-- Enrollment in the **[A2A beta program](https://developer.webex.com/mcp/docs/webex-developer-beta-program)**.
 - A deployed A2A server reachable via HTTPS.
 - An Agent Card served at `{serverUrl}/.well-known/agent-card.json` conforming to [A2A Protocol v1.x](https://a2a-protocol.org/latest/specification/).
 
