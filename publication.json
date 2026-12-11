@@ -1,13 +1,13 @@
 {
   "archive": "webex-docs-production.tar.gz",
-  "archive_sha256": "7e6d27efd283e42d946c5766e2dc0e2799d7886ca645fb09c912958e7ff71a7d",
+  "archive_sha256": "f27125b4ddd04b7d91e719348e871460ba273a8fb5625691ebce7c8c81cad71e",
   "documents": 643,
   "format_version": 1,
   "lane": "production",
   "portal_origin": "https://developer.webex.com",
-  "publication_snapshot_sha256": "365e1aa0111a088e1d386e41e8858df9bed5cabd59812cc540414a5541e0fdee",
+  "publication_snapshot_sha256": "df35897148bedd20402e7c4acfe6e2794a44a74e11c5a7b306149c1c81ee8cd5",
   "publication_state": "verified_published_snapshot",
   "source_kind": "contentstack_published",
-  "tooling_revision": "69d773069f9282eeab534efa49a59a3043c65961",
-  "verified_at": "2026-12-11T15:51:47.164272+00:00"
+  "tooling_revision": "baee87363bf923c7593e210e2a1c1f8d6ffa5589",
+  "verified_at": "2026-12-11T18:13:38.542275+00:00"
 }
