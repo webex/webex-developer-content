@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:ce82b3d2241df6a42a477f3fe239d6d448066d39c1be10bc04e7de024c3a5ca8
+source_revision: cms-sha256:6db27483733acb9fffb22107e99063617a78ce72818b829b131b85458447947b
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Interest Registration
@@ -103,9 +103,11 @@ Deletes the webhook interest registration.
 
 #### Actor-based Interests
 
+**Current limitation:** `Workspaces` and `Virtual Lines` are accepted as registration values, but they are not currently effective. Registering either interest does not enable webhook event delivery for that actor type. `telephony_agentMonitoring` webhook events are emitted for workspaces and virtual lines without an actor interest registration.
+
 | **Value** | **Description** |
 |-----------|-----------------|
-| `Workspaces` | Enables telephony webhook events associated with workspace actors. |
-| `Virtual Lines` | Enables telephony webhook events associated with virtual line actors. |
+| `Workspaces` | Actor interest for workspace webhook events; future functionality, not currently effective. |
+| `Virtual Lines` | Actor interest for virtual line webhook events; future functionality, not currently effective. |
 
 ---

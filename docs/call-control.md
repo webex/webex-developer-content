@@ -44,6 +44,18 @@ The admin-level call control APIs are derived from user-level call control APIs,
 
 For more information, see the [Call Controls Members API](https://developer.webex.com/docs/api/v1/call-controls-members) documentation.
 
+### Choose a call history API
+
+| If you need | API request | Required scope |
+|-------------|-------------|----------------|
+| Recent calls for the signed-in user | [`GET /v1/telephony/calls/history`](https://developer.webex.com/docs/api/v1/call-controls) or [`GET /v1/telephony/calls/members/me/history`](https://developer.webex.com/docs/api/v1/call-controls-members-me) | `spark:calls_read` |
+| Recent calls for a specific member using a Service App | [`GET /v1/telephony/calls/members/{memberId}/history`](https://developer.webex.com/docs/api/v1/call-controls-members) | `spark-admin:calls_read` |
+| Organization-wide call detail records (CDRs) for reporting | [`GET /v1/cdr_feed`](https://developer.webex.com/docs/api/v1/reports-detailed-call-history) for a time range or [`GET /v1/cdr_stream`](https://developer.webex.com/docs/api/v1/reports-live-stream-detailed-call-history) for continuous retrieval | `spark-admin:calling_cdr_read` |
+
+For CDR requests, use the Calling Analytics host listed for your organization's region in the CDR API reference. For user-based access, assign a Control Hub custom role that includes the **Webex Calling Detailed Call History API access** permission.
+
+If your app calls [List Locations](https://developer.webex.com/docs/api/v1/locations/list-locations) to look up location names for the CDR filter, request `spark-admin:locations_read` for that call.
+
 ## Discovery APIs
 
 These APIs are used to discover the content of an organization.
@@ -200,10 +212,12 @@ Deletes the webhook interest registration.
 
 #### Actor-based Interests
 
+**Current limitation:** `Workspaces` and `Virtual Lines` are accepted as registration values, but they are not currently effective. Registering either interest does not enable webhook event delivery for that actor type. `telephony_agentMonitoring` webhook events are emitted for workspaces and virtual lines without an actor interest registration.
+
 | **Value** | **Description** |
 |-----------|-----------------|
-| `Workspaces` | Enables telephony webhook events associated with workspace actors. |
-| `Virtual Lines` | Enables telephony webhook events associated with virtual line actors. |
+| `Workspaces` | Actor interest for workspace webhook events; future functionality, not currently effective. |
+| `Virtual Lines` | Actor interest for virtual line webhook events; future functionality, not currently effective. |
 
 ---
 
@@ -339,7 +353,7 @@ Notification of calls progression through each state.
 | `recall` | object | No | Recall details for incoming calls (e.g., park recall). |
 | `recordingState` | string | No | Recording state: `pending`, `started`, `paused`, `stopped`, or `failed`. |
 | `completedElsewhere` | boolean | No | Indicates if the call was completed elsewhere. |
-| `parkedAgainstParty` | object | No | Details of the party against which this call is parked (see <a href="#party-information">Party Information</a>). |
+| `parkedAgainstParty` | object | No | Details of the party against which this call is parked (see [Party Information](#party-information)). |
 | `executiveId` | string | No | The ID of the Executive for Executive Assistant service. |
 | `allowedRecordingControls` | array | No | Recording controls allowed: `record`, `pause`, `stop`, `resume`. |
 | `endpointId` | string | No | The ID of the endpoint linked to the call. |
@@ -422,8 +436,8 @@ Notification with the information on the call queue the agent is joining or leav
 |-----------|----------|-----------------|
 | `queueId` | string | The queue ID. |
 | `hasCxEssentials` | boolean | Denotes if the call queue has Customer Experience Essentials license. |
-| `queueAutoAnswer` | boolean | Denotes if calls routed from a Customer Assist call queue to an available agent are answered automatically. |
-| `allowLogoff` | boolean | Denotes if the agent is allowed to log on/off from the queue. |
+| `queueAutoAnswer` | boolean | Whether calls routed from a Customer Assist call queue to an available agent are answered automatically. |
+| `allowLogoff` | boolean | Whether the agent can sign in to or sign out of the queue. |
 | `status` | string | Join status: `joined`, `unjoined`, or `unassigned`. |
 | `skillLevel` | integer | Skill level of the agent (for Skill-Based Routing queues). |
 
@@ -470,7 +484,7 @@ Notification when a call queue agent state changes.
 | **Field** | **Type** | **Description** |
 |-----------|----------|-----------------|
 | `eventType` | string | Always `state` for this event. |
-| `acdStateInfo` | object | Agent state information object (see <a href="#acd-state-info-object">ACD State Info Object</a>). |
+| `acdStateInfo` | object | Agent state information object (see [ACD State Info Object](#acd-state-info-object)). |
 
 <a id="acd-state-info-object"></a>
 
@@ -595,7 +609,7 @@ Notification of call queue agent performance metrics.
 | **Field** | **Type** | **Description** |
 |-----------|----------|-----------------|
 | `eventType` | string | Always `updated` for this payload. |
-| `monitoringStatus` | object | Agent monitoring status object (see <a href="#agent-monitoring-status-object">Agent Monitoring Status Object</a>). |
+| `monitoringStatus` | object | Agent monitoring status object (see [Agent Monitoring Status Object](#agent-monitoring-status-object)). |
 
 <a id="agent-monitoring-status-object"></a>
 
@@ -693,9 +707,9 @@ Most queue events include a `queueEntry` object with the following fields:
 | `bounced` | boolean | Present and true when the call has been bounced one or more times. |
 | `reordered` | boolean | Present and true when the call has been reordered within the queue. |
 | `mandatoryEntrance` | boolean | Present and true when the call is being played the mandatory entrance message. |
-| `preservedWaitTime` | integer | The total time in milliseconds spent waiting in previous queue(s) when transferred. Only present when applicable. |
-| `addTimeInPriorityBucket` | string | The time this entry was added to the priority bucket in the queue. |
-| `preservedWaitTimeInPriorityBucket` | integer | The preserved wait time in milliseconds this entry has accumulated when being inserted in the priority bucket. Only present when applicable. |
+| `preservedWaitTime` | integer | Total wait time in milliseconds from previous queues when the call was transferred. Present when applicable. |
+| `addTimeInPriorityBucket` | string | Timestamp when the call entered the priority bucket. Present when available. |
+| `preservedWaitTimeInPriorityBucket` | integer | Wait time in milliseconds carried over when the call entered the priority bucket. Present when available. |
 | `answeringAgentId` | string | The ID of the agent that answered the call. Only present when the call is answered. |
 | `answeringAgentType` | string | Type of agent: `PEOPLE`, `PLACE`, or `VIRTUAL_LINE`. Only present when the call is answered. |
 | `answeringCallId` | string | The call ID of the agent call when answered. Only present for non-distributed calls. |

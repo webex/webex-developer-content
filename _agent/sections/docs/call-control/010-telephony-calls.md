@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:ce82b3d2241df6a42a477f3fe239d6d448066d39c1be10bc04e7de024c3a5ca8
+source_revision: cms-sha256:6db27483733acb9fffb22107e99063617a78ce72818b829b131b85458447947b
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Webhook Payload Schemas
@@ -72,7 +72,7 @@ Notification of calls progression through each state.
 | `recall` | object | No | Recall details for incoming calls (e.g., park recall). |
 | `recordingState` | string | No | Recording state: `pending`, `started`, `paused`, `stopped`, or `failed`. |
 | `completedElsewhere` | boolean | No | Indicates if the call was completed elsewhere. |
-| `parkedAgainstParty` | object | No | Details of the party against which this call is parked (see <a href="https://developer.webex.com/docs/call-control#party-information">Party Information</a>). |
+| `parkedAgainstParty` | object | No | Details of the party against which this call is parked (see [Party Information](https://developer.webex.com/docs/call-control#party-information)). |
 | `executiveId` | string | No | The ID of the Executive for Executive Assistant service. |
 | `allowedRecordingControls` | array | No | Recording controls allowed: `record`, `pause`, `stop`, `resume`. |
 | `endpointId` | string | No | The ID of the endpoint linked to the call. |

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/service-apps
 lane: production
-source_revision: cms-sha256:ce82b3d2241df6a42a477f3fe239d6d448066d39c1be10bc04e7de024c3a5ca8
+source_revision: cms-sha256:6db27483733acb9fffb22107e99063617a78ce72818b829b131b85458447947b
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - 'Service App Creation: Developer Flow'
@@ -180,8 +180,12 @@ Content-Type: application/json
 
 Replace the placeholders on your server with the matching credentials and organization ID. Store the returned token pair securely, separately for each customer organization. Never expose client secrets or tokens in browser code or logs.
 
-The Service App must already be authorized for that organization. A `401` response indicates an authentication failure; check the credentials and whether the customer's authorization is still current. Check the returned error message, Integration token's scope, Service App credentials, and customer's current authorization before retrying. A `403` can indicate insufficient permissions or that the customer has not authorized the Service App. If the error says the app changed after authorization, have the customer's admin review and authorize the current app configuration. Calling the token endpoint does not authorize the app.
+The Service App must already be authorized for that organization. A `401` response indicates an authentication failure; check the credentials and whether the customer's authorization is still current. Check the returned error message, Integration token's scope, Service App credentials, and customer's current authorization before retrying. A `403` can indicate insufficient permissions or that the customer has not authorized the Service App.
+
+An app edit can block fresh token issuance even if you only change the description. If **Generate tokens** in the Developer Portal or `POST /v1/applications/{applicationId}/token` reports that the app changed after authorization, have the customer's admin review and reauthorize the current app configuration in Control Hub before you retrieve a fresh token pair.
 
 ### Use the Access and Refresh Tokens to Make API Calls on Behalf of the Machine Account
 
 Use the customer's Service App access token when calling APIs for that organization. Refresh it using that organization's refresh token and the Service App's [client secret](https://developer.webex.com/docs/authentication#using-the-refresh-token). Store the new access token and any replacement refresh token returned by the service.
+
+A valid refresh token continues to work after an app edit while the customer's authorization remains active. The refreshed access token keeps the scopes the customer originally authorized. To use newly added scopes, have the customer's admin reauthorize the app, then retrieve a fresh token pair.

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:ce82b3d2241df6a42a477f3fe239d6d448066d39c1be10bc04e7de024c3a5ca8
+source_revision: cms-sha256:6db27483733acb9fffb22107e99063617a78ce72818b829b131b85458447947b
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Webhook Payload Schemas
@@ -49,9 +49,9 @@ Most queue events include a `queueEntry` object with the following fields:
 | `bounced` | boolean | Present and true when the call has been bounced one or more times. |
 | `reordered` | boolean | Present and true when the call has been reordered within the queue. |
 | `mandatoryEntrance` | boolean | Present and true when the call is being played the mandatory entrance message. |
-| `preservedWaitTime` | integer | The total time in milliseconds spent waiting in previous queue(s) when transferred. Only present when applicable. |
-| `addTimeInPriorityBucket` | string | The time this entry was added to the priority bucket in the queue. |
-| `preservedWaitTimeInPriorityBucket` | integer | The preserved wait time in milliseconds this entry has accumulated when being inserted in the priority bucket. Only present when applicable. |
+| `preservedWaitTime` | integer | Total wait time in milliseconds from previous queues when the call was transferred. Present when applicable. |
+| `addTimeInPriorityBucket` | string | Timestamp when the call entered the priority bucket. Present when available. |
+| `preservedWaitTimeInPriorityBucket` | integer | Wait time in milliseconds carried over when the call entered the priority bucket. Present when available. |
 | `answeringAgentId` | string | The ID of the agent that answered the call. Only present when the call is answered. |
 | `answeringAgentType` | string | Type of agent: `PEOPLE`, `PLACE`, or `VIRTUAL_LINE`. Only present when the call is answered. |
 | `answeringCallId` | string | The call ID of the agent call when answered. Only present for non-distributed calls. |

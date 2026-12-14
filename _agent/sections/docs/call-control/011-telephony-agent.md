@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:ce82b3d2241df6a42a477f3fe239d6d448066d39c1be10bc04e7de024c3a5ca8
+source_revision: cms-sha256:6db27483733acb9fffb22107e99063617a78ce72818b829b131b85458447947b
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Webhook Payload Schemas
@@ -55,8 +55,8 @@ Notification with the information on the call queue the agent is joining or leav
 |-----------|----------|-----------------|
 | `queueId` | string | The queue ID. |
 | `hasCxEssentials` | boolean | Denotes if the call queue has Customer Experience Essentials license. |
-| `queueAutoAnswer` | boolean | Denotes if calls routed from a Customer Assist call queue to an available agent are answered automatically. |
-| `allowLogoff` | boolean | Denotes if the agent is allowed to log on/off from the queue. |
+| `queueAutoAnswer` | boolean | Whether calls routed from a Customer Assist call queue to an available agent are answered automatically. |
+| `allowLogoff` | boolean | Whether the agent can sign in to or sign out of the queue. |
 | `status` | string | Join status: `joined`, `unjoined`, or `unassigned`. |
 | `skillLevel` | integer | Skill level of the agent (for Skill-Based Routing queues). |
 
@@ -103,7 +103,7 @@ Notification when a call queue agent state changes.
 | **Field** | **Type** | **Description** |
 |-----------|----------|-----------------|
 | `eventType` | string | Always `state` for this event. |
-| `acdStateInfo` | object | Agent state information object (see <a href="https://developer.webex.com/docs/call-control#acd-state-info-object">ACD State Info Object</a>). |
+| `acdStateInfo` | object | Agent state information object (see [ACD State Info Object](https://developer.webex.com/docs/call-control#acd-state-info-object)). |
 
 <a id="acd-state-info-object"></a>
 
