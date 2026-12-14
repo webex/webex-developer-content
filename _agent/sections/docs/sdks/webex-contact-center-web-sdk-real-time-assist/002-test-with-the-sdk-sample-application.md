@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/webex-contact-center-web-sdk-real-time-assist
 lane: production
-source_revision: cms-sha256:201598207f7cc70d79a825e0a59df3438484663513f18073427daf95edf063ed
+source_revision: cms-sha256:ce82b3d2241df6a42a477f3fe239d6d448066d39c1be10bc04e7de024c3a5ca8
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Test with the SDK sample application
