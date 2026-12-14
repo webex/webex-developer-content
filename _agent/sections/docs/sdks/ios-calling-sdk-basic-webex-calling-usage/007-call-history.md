@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-calling-sdk-basic-webex-calling-usage
 lane: production
-source_revision: cms-sha256:6db27483733acb9fffb22107e99063617a78ce72818b829b131b85458447947b
+source_revision: cms-sha256:f3fe11d4646b880b7394d6d3dac13fa612c1b01a3b35f630381db8773918a8a8
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Call history
