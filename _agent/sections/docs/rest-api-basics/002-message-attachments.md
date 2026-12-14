@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/rest-api-basics
 lane: production
-source_revision: cms-sha256:df35897148bedd20402e7c4acfe6e2794a44a74e11c5a7b306149c1c81ee8cd5
+source_revision: cms-sha256:201598207f7cc70d79a825e0a59df3438484663513f18073427daf95edf063ed
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Message Attachments
