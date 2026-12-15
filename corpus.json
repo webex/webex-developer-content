@@ -1,8 +1,8 @@
 {
   "distribution_scope": "published",
-  "format_version": 6,
+  "format_version": 8,
   "lane": "production",
-  "okf_version": "0.2",
+  "okf_version": "0.3",
   "portal_origin": "https://developer.webex.com",
   "publication_snapshot_sha256": "8bbe7a5820d49ea2bb03c18eac601a1aef6832afa4c9b1a155923ec606c16400",
   "publication_state": "verified_published_snapshot",
