@@ -342,7 +342,7 @@ To update the iframe-based widget title, the iframe must share Desktop’s origi
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Desktop SDK Reference](https://developer.webex.com/docs/desktop-sdk-reference)
 
 ## Verify Data Bindings

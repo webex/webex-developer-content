@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/register-and-manage-webhooks
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - User Level Scopes for Meeting Related Webhooks

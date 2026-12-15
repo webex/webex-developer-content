@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/desktop-iframe-shell-migration
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Related Pages
@@ -19,7 +19,7 @@ Developer guidance for validating custom Desktop widgets, mitigating overlay cli
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Build Custom Widgets](https://developer.webex.com/docs/desktop-custom-widgets)
 - [Popovers](https://developer.webex.com/docs/desktop-popovers)
 - [Widget Data and Desktop Layout](https://developer.webex.com/docs/desktop-widget-data-layout)

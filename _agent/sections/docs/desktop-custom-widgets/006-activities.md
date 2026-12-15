@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/desktop-custom-widgets
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Activities
@@ -34,11 +34,11 @@ To handle inactivity timer inside an iFrame:
 3. Use the `postMessage()` method to communicate the eventTypes to the Desktop (parent window) on
    `wxcc-desktop-iframe-widget-event`.
 
-Add the following code to the main JavaScript file of an iframe widget. Replace `desktopOrigin` with the exact origin of the parent Desktop deployment:
+Add the following code to the main JavaScript file of an iframe widget. `postMessage` accepts one parent origin. Set `desktopOrigin` to `https://wxcc.cisco.com` when Desktop was opened at the common URL. Use the regional origin, such as `https://desktop.wxcc-us1.cisco.com`, when the parent Desktop is still on that regional URL.
 
 ```javascript
-// Use the exact HTTPS origin of your Desktop deployment.
-const desktopOrigin = "https://desktop.wxcc-us1.cisco.com";
+// Use the exact HTTPS origin of the Desktop that loaded this widget.
+const desktopOrigin = "https://wxcc.cisco.com";
 const eventTypes = ["click", "wheel", "keydown"];
 
 function reportActivity(userEvent) {

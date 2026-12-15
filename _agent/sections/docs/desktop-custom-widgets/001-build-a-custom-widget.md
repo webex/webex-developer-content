@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/desktop-custom-widgets
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Build a Custom Widget
@@ -43,12 +43,12 @@ For more information on sample custom widgets, see https://github.com/CiscoDevNe
 
 ### iFrame Widgets
 
-The iFrame widget is a special widget that can be used to embed a different application. The iFrame widget creates an HTML iFrame and renders your application. The Content Security Policy (CSP) headers are required in the iFrame widget URL's response headers. To enable CSP headers for your application that you are embedding, see [Content Security Policy (CSP)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) and [CSP: frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-ancestors). Allow only the exact HTTPS origin of each approved Desktop deployment in `frame-ancestors`. Replace the example origin below with the origin for your deployment; list additional approved origins explicitly.
+The iFrame widget is a special widget that can be used to embed a different application. The iFrame widget creates an HTML iFrame and renders your application. The Content Security Policy (CSP) headers are required in the iFrame widget URL's response headers. To enable CSP headers for your application that you are embedding, see [Content Security Policy (CSP)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) and [CSP: frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-ancestors). Allow only the exact HTTPS origin of each approved Desktop deployment in `frame-ancestors`. Include `https://wxcc.cisco.com` for the common Desktop URL, and keep each regional origin that still embeds the widget. See [Migrate to the Common Desktop URL](https://developer.webex.com/docs/common-desktop-url).
 
 **Example**
 
 ```http
-Content-Security-Policy: frame-ancestors https://desktop.wxcc-us1.cisco.com;
+Content-Security-Policy: frame-ancestors https://desktop.wxcc-us1.cisco.com https://wxcc.cisco.com;
 ```
 
 **Note:** If the `setTimeout` and `setInterval` methods are used in developing a widget, consider the recent Google Chrome throttling impact. For more information, see https://developer.chrome.com/blog/timer-throttling-in-chrome-88/.

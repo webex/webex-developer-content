@@ -945,7 +945,7 @@ The following table lists the payload details:
 | interactionId   | String  | Unique identifier for the user interaction.                                                                                                | Yes      |
 | data            | Object  | Options of the wrap up.                                                                                                                    | Yes      |
 | -->wrapUpReason | String  | Every wrap up reason will have an unique auxillary code. Use this field to specify the reason for wrapping up the call, maximum length 128 characters.                                                                        | Yes      |
-| -->auxCodeId    | String  | Auxiliary codes are status codes which an agent can select in Webex Contact Center Agent Desktop. They are of two types: Idle and Wrap-Up codes, and every agent profile must have one of each for the agent to use.  Wrap-up codes indicate the result of customer contacts, such as successful resolution or escalation of the contact. Creating and managing auxiliary codes requires an administrator role and the appropriate cjp:config_write or cjp:config_read scopes, maximum length 36 characters.                                                                                                      | Yes      |
+| -->auxCodeId    | String  | Auxiliary codes are status codes which an agent can select in Webex Contact Center Desktop. They are of two types: Idle and Wrap-Up codes, and every agent profile must have one of each for the agent to use.  Wrap-up codes indicate the result of customer contacts, such as successful resolution or escalation of the contact. Creating and managing auxiliary codes requires an administrator role and the appropriate cjp:config_write or cjp:config_read scopes, maximum length 36 characters.                                                                                                      | Yes      |
 | -->isAutoWrapup | Boolean | Determines whether the auto wrap up is enabled or not.<br><br>- True—The auto warp up is enabled.<br>- False—The auto warp up is disabled. | Yes      |
 
 **Returns**
@@ -2747,7 +2747,7 @@ The following table lists the payload details:
 | interactionId   | String  | Unique identifier for the user interaction.                                                                                                | Yes      |
 | data            | Object  | Options of the wrap up.                                                                                                                    | Yes      |
 | -->wrapUpReason | String  | Every wrap up reason will have an unique auxillary code. Use this field to specify the reason for wrapping up the call, maximum length 128 characters.                                                                        | Yes      |
-| -->auxCodeId    | String  | Auxiliary codes are status codes which an agent can select in Webex Contact Center Agent Desktop. They are of two types: Idle and Wrap-Up codes, and every agent profile must have one of each for the agent to use.  Wrap-up codes indicate the result of customer contacts, such as successful resolution or escalation of the contact. Creating and managing auxiliary codes requires an administrator role and the appropriate cjp:config_write or cjp:config_read scopes, maximum length 36 characters.                                                                                                      | Yes      |
+| -->auxCodeId    | String  | Auxiliary codes are status codes which an agent can select in Webex Contact Center Desktop. They are of two types: Idle and Wrap-Up codes, and every agent profile must have one of each for the agent to use.  Wrap-up codes indicate the result of customer contacts, such as successful resolution or escalation of the contact. Creating and managing auxiliary codes requires an administrator role and the appropriate cjp:config_write or cjp:config_read scopes, maximum length 36 characters.                                                                                                      | Yes      |
 | -->isAutoWrapup | Boolean | Determines whether the auto wrap up is enabled or not.<br><br>- True—The auto warp up is enabled.<br>- False—The auto warp up is disabled. | Yes      |
 
 **Returns**
@@ -2915,5 +2915,5 @@ Subscribe to the relevant [contact events](https://developer.webex.com/docs/desk
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Desktop SDK Reference](https://developer.webex.com/docs/desktop-sdk-reference)

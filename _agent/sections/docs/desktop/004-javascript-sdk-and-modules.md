@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/desktop
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - JavaScript SDK and Modules
@@ -13,7 +13,7 @@ context_status: requires_parent_review
 
 ## Article introduction
 
-Extend **Agent Desktop** with custom widgets and the Desktop SDK. Build widgets, manage interactions, and migrate Finesse gadgets for Webex Contact Center.
+Extend **Desktop** with custom widgets and the Desktop SDK. Build widgets, manage interactions, and migrate Finesse gadgets for Webex Contact Center.
 
 ## Selected section
 

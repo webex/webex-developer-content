@@ -40,12 +40,12 @@ For more information on sample custom widgets, see https://github.com/CiscoDevNe
 
 ### iFrame Widgets
 
-The iFrame widget is a special widget that can be used to embed a different application. The iFrame widget creates an HTML iFrame and renders your application. The Content Security Policy (CSP) headers are required in the iFrame widget URL's response headers. To enable CSP headers for your application that you are embedding, see [Content Security Policy (CSP)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) and [CSP: frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-ancestors). Allow only the exact HTTPS origin of each approved Desktop deployment in `frame-ancestors`. Replace the example origin below with the origin for your deployment; list additional approved origins explicitly.
+The iFrame widget is a special widget that can be used to embed a different application. The iFrame widget creates an HTML iFrame and renders your application. The Content Security Policy (CSP) headers are required in the iFrame widget URL's response headers. To enable CSP headers for your application that you are embedding, see [Content Security Policy (CSP)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) and [CSP: frame-ancestors](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/frame-ancestors). Allow only the exact HTTPS origin of each approved Desktop deployment in `frame-ancestors`. Include `https://wxcc.cisco.com` for the common Desktop URL, and keep each regional origin that still embeds the widget. See [Migrate to the Common Desktop URL](https://developer.webex.com/docs/common-desktop-url).
 
 **Example**
 
 ```http
-Content-Security-Policy: frame-ancestors https://desktop.wxcc-us1.cisco.com;
+Content-Security-Policy: frame-ancestors https://desktop.wxcc-us1.cisco.com https://wxcc.cisco.com;
 ```
 
 **Note:** If the `setTimeout` and `setInterval` methods are used in developing a widget, consider the recent Google Chrome throttling impact. For more information, see https://developer.chrome.com/blog/timer-throttling-in-chrome-88/.
@@ -234,7 +234,7 @@ Momentum UI Web Component library will continue to grow and improve over time. W
 
 **Figure 2. Sample Components on Desktop**
 
-![sample components on agent desktop](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt638ead59dbbfba5a/69b1e95f2871456212940541/agentx_sample_components_279555997a.jpeg)
+![sample components on desktop](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt638ead59dbbfba5a/69b1e95f2871456212940541/agentx_sample_components_279555997a.jpeg)
 
 ### Light or Dark Mode Support
 
@@ -362,11 +362,11 @@ To handle inactivity timer inside an iFrame:
 3. Use the `postMessage()` method to communicate the eventTypes to the Desktop (parent window) on
    `wxcc-desktop-iframe-widget-event`.
 
-Add the following code to the main JavaScript file of an iframe widget. Replace `desktopOrigin` with the exact origin of the parent Desktop deployment:
+Add the following code to the main JavaScript file of an iframe widget. `postMessage` accepts one parent origin. Set `desktopOrigin` to `https://wxcc.cisco.com` when Desktop was opened at the common URL. Use the regional origin, such as `https://desktop.wxcc-us1.cisco.com`, when the parent Desktop is still on that regional URL.
 
 ```javascript
-// Use the exact HTTPS origin of your Desktop deployment.
-const desktopOrigin = "https://desktop.wxcc-us1.cisco.com";
+// Use the exact HTTPS origin of the Desktop that loaded this widget.
+const desktopOrigin = "https://wxcc.cisco.com";
 const eventTypes = ["click", "wheel", "keydown"];
 
 function reportActivity(userEvent) {
@@ -392,5 +392,5 @@ function cleanupActivityTracker() {
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Desktop SDK Reference](https://developer.webex.com/docs/desktop-sdk-reference)

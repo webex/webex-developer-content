@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/desktop-call-control
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Agent Contact Methods
@@ -60,7 +60,7 @@ The following table lists the payload details:
 | interactionId   | String  | Unique identifier for the user interaction.                                                                                                | Yes      |
 | data            | Object  | Options of the wrap up.                                                                                                                    | Yes      |
 | -->wrapUpReason | String  | Every wrap up reason will have an unique auxillary code. Use this field to specify the reason for wrapping up the call, maximum length 128 characters.                                                                        | Yes      |
-| -->auxCodeId    | String  | Auxiliary codes are status codes which an agent can select in Webex Contact Center Agent Desktop. They are of two types: Idle and Wrap-Up codes, and every agent profile must have one of each for the agent to use.  Wrap-up codes indicate the result of customer contacts, such as successful resolution or escalation of the contact. Creating and managing auxiliary codes requires an administrator role and the appropriate cjp:config_write or cjp:config_read scopes, maximum length 36 characters.                                                                                                      | Yes      |
+| -->auxCodeId    | String  | Auxiliary codes are status codes which an agent can select in Webex Contact Center Desktop. They are of two types: Idle and Wrap-Up codes, and every agent profile must have one of each for the agent to use.  Wrap-up codes indicate the result of customer contacts, such as successful resolution or escalation of the contact. Creating and managing auxiliary codes requires an administrator role and the appropriate cjp:config_write or cjp:config_read scopes, maximum length 36 characters.                                                                                                      | Yes      |
 | -->isAutoWrapup | Boolean | Determines whether the auto wrap up is enabled or not.<br><br>- True—The auto warp up is enabled.<br>- False—The auto warp up is disabled. | Yes      |
 
 **Returns**

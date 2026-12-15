@@ -1,6 +1,6 @@
 ---
 type: Guide
-title: Agent Desktop | Overview
+title: Desktop | Overview
 display_title: Overview
 canonical_url: https://developer.webex.com/docs/desktop
 content_type: documentation
@@ -12,9 +12,9 @@ categories:
 
 > Official Webex documentation: [View this page on Webex for Developers](https://developer.webex.com/docs/desktop)
 
-Extend **Agent Desktop** with custom widgets and the Desktop SDK. Build widgets, manage interactions, and migrate Finesse gadgets for Webex Contact Center.
+Extend **Desktop** with custom widgets and the Desktop SDK. Build widgets, manage interactions, and migrate Finesse gadgets for Webex Contact Center.
 
-## Agent Desktop Overview
+## Desktop Overview
 
 Desktop combines the flexibility of a cloud service with Cisco security and global scalability. Automating routine tasks helps agents focus on serving customers.
 

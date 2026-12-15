@@ -38,7 +38,7 @@
 - [Contact Center HTTP Connector](../docs/contact-center-http-connector.md) · [Sections](../_agent/sections/docs/contact-center-http-connector/index.md)
 - [Contact Center Service Apps](../docs/contact-center-service-apps.md) · [Sections](../_agent/sections/docs/contact-center-service-apps/index.md)
 - [Contact Control APIs](../docs/contact-control-apis.md) · [Sections](../_agent/sections/docs/contact-control-apis/index.md)
-- [Agent Desktop | Overview](../docs/desktop.md) · [Sections](../_agent/sections/docs/desktop/index.md)
+- [Desktop | Overview](../docs/desktop.md) · [Sections](../_agent/sections/docs/desktop/index.md)
 - [Agent State and Availability](../docs/desktop-agent-state.md) · [Sections](../_agent/sections/docs/desktop-agent-state/index.md)
 - [Tasks and Call Control](../docs/desktop-call-control.md) · [Sections](../_agent/sections/docs/desktop-call-control/index.md)
 - [Consultation and Conferences](../docs/desktop-consultation-conferences.md) · [Sections](../_agent/sections/docs/desktop-consultation-conferences/index.md)

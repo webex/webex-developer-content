@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/desktop-custom-widgets
 lane: production
-source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
+source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Momentum UI Web Component Library
@@ -59,7 +59,7 @@ Momentum UI Web Component library will continue to grow and improve over time. W
 
 **Figure 2. Sample Components on Desktop**
 
-![sample components on agent desktop](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt638ead59dbbfba5a/69b1e95f2871456212940541/agentx_sample_components_279555997a.jpeg)
+![sample components on desktop](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt638ead59dbbfba5a/69b1e95f2871456212940541/agentx_sample_components_279555997a.jpeg)
 
 ### Light or Dark Mode Support
 

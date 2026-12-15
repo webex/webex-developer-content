@@ -1400,5 +1400,5 @@ A consultation is transitioning to a transfer. Subscribe with `Desktop.agentCont
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Desktop SDK Reference](https://developer.webex.com/docs/desktop-sdk-reference)

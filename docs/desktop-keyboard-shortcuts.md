@@ -896,5 +896,5 @@ Desktop.shortcutKey.listenConflictResolved(() => {});
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Desktop SDK Reference](https://developer.webex.com/docs/desktop-sdk-reference)

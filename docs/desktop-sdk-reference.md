@@ -275,5 +275,5 @@ For `STORE` fields and layout bindings, see [Widget Data and Desktop Layout](htt
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Build Custom Widgets](https://developer.webex.com/docs/desktop-custom-widgets)

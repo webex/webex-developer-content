@@ -677,7 +677,7 @@ No. Functions cannot cross the iframe boundary, so a callback passed to the widg
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Build Custom Widgets](https://developer.webex.com/docs/desktop-custom-widgets)
 - [Popovers](https://developer.webex.com/docs/desktop-popovers)
 - [Widget Data and Desktop Layout](https://developer.webex.com/docs/desktop-widget-data-layout)

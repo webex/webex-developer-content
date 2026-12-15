@@ -925,5 +925,5 @@ When using `stateChangeV2`, listen for `eAgentChannelStateChanged` and read the 
 
 ## Related Pages
 
-- [Agent Desktop overview](https://developer.webex.com/docs/desktop)
+- [Desktop overview](https://developer.webex.com/docs/desktop)
 - [Desktop SDK Reference](https://developer.webex.com/docs/desktop-sdk-reference)
