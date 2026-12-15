@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:2f7e92b6d4043ba20112b3faa1a71680ae9d09940b32757840071ee91297cabd
+source_revision: cms-sha256:8bbe7a5820d49ea2bb03c18eac601a1aef6832afa4c9b1a155923ec606c16400
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Call Control APIs
@@ -38,3 +38,12 @@ For more information, see the [Call Controls Members API](https://developer.webe
 For CDR requests, use the Calling Analytics host listed for your organization's region in the CDR API reference. For user-based access, assign a Control Hub custom role that includes the **Webex Calling Detailed Call History API access** permission.
 
 If your app calls [List Locations](https://developer.webex.com/docs/api/v1/locations/list-locations) to look up location names for the CDR filter, request `spark-admin:locations_read` for that call.
+
+### Set up a Service App for CDRs
+
+1. [Register a Service App](https://developer.webex.com/docs/service-apps#register-your-service-app) and select `spark-admin:calling_cdr_read` for a CDR-only app.
+2. Have a Full Admin [authorize the app in Control Hub](https://developer.webex.com/docs/service-apps#full-admin-authorization-of-a-service-app). The authorizing organization must support the CDR reader role so Webex can assign it to the app's machine account. Self-subscription for the CDR service can be disabled.
+3. [Retrieve the organization's access and refresh tokens](https://developer.webex.com/docs/service-apps#retrieve-the-access-and-refresh-token-pair). Use the access token as a bearer token when calling the CDR APIs on your organization's regional Calling Analytics host.
+4. To verify access, place a test call. Wait at least five minutes after the call ends, then query a time range that includes the call using the [CDR feed](https://developer.webex.com/docs/api/v1/reports-detailed-call-history). Match the returned record using the call identifiers or the calling and called numbers and start time.
+
+If Control Hub reports **Failed to create machine account** when you authorize the app, contact [Webex Developer Support](https://developer.webex.com/support) with the tracking ID and ask them to verify that the organization is provisioned for the CDR reader role.

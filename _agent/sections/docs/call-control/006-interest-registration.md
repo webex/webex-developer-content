@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:2f7e92b6d4043ba20112b3faa1a71680ae9d09940b32757840071ee91297cabd
+source_revision: cms-sha256:8bbe7a5820d49ea2bb03c18eac601a1aef6832afa4c9b1a155923ec606c16400
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Interest Registration
@@ -87,6 +87,44 @@ Returns the current webhook interest registration.
 **DELETE** `/telephony/webhookInterestRegistrations`
 
 Deletes the webhook interest registration.
+
+### Create, renew, and delete a registration
+
+Set `ACCESS_TOKEN` to an administrator access token with the `spark-admin:calls_read` scope. Use the same authenticated identity and client for each request so the API finds the same registration.
+
+1. Register interest in Agent events for 30 days. A successful `POST` returns `204 No Content`.
+
+   ```bash
+   interest_url='https://webexapis.com/v1/telephony/webhookInterestRegistrations'
+   curl --include --request POST "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN" \
+     --header 'Content-Type: application/json' \
+     --data '{"interests":[{"resource":"Agent"}],"duration":30}'
+   ```
+
+2. Get the registration. A `200 OK` response contains `interests` and `expiresAt`. Use `expiresAt` to schedule renewal before the registration expires.
+
+   ```bash
+   curl --include "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN"
+   ```
+
+3. Renew the registration by sending another `POST` with every interest you want to keep. Omitting `duration` uses the default of 60 days from renewal. Run the `GET` again to verify the new `expiresAt`.
+
+   ```bash
+   curl --include --request POST "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN" \
+     --header 'Content-Type: application/json' \
+     --data '{"interests":[{"resource":"Agent"}]}'
+   ```
+
+4. Delete the registration when you no longer need it. Send `Content-Type: application/json` with an empty request body. After `204 No Content`, repeat the `GET`. A `400 Bad Request` with the message `Webhook Interest registration not found.` confirms that this registration is gone.
+
+   ```bash
+   curl --include --request DELETE "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN" \
+     --header 'Content-Type: application/json'
+   ```
 
 ### Interest Types
 

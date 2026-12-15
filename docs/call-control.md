@@ -56,6 +56,15 @@ For CDR requests, use the Calling Analytics host listed for your organization's 
 
 If your app calls [List Locations](https://developer.webex.com/docs/api/v1/locations/list-locations) to look up location names for the CDR filter, request `spark-admin:locations_read` for that call.
 
+### Set up a Service App for CDRs
+
+1. [Register a Service App](https://developer.webex.com/docs/service-apps#register-your-service-app) and select `spark-admin:calling_cdr_read` for a CDR-only app.
+2. Have a Full Admin [authorize the app in Control Hub](https://developer.webex.com/docs/service-apps#full-admin-authorization-of-a-service-app). The authorizing organization must support the CDR reader role so Webex can assign it to the app's machine account. Self-subscription for the CDR service can be disabled.
+3. [Retrieve the organization's access and refresh tokens](https://developer.webex.com/docs/service-apps#retrieve-the-access-and-refresh-token-pair). Use the access token as a bearer token when calling the CDR APIs on your organization's regional Calling Analytics host.
+4. To verify access, place a test call. Wait at least five minutes after the call ends, then query a time range that includes the call using the [CDR feed](https://developer.webex.com/docs/api/v1/reports-detailed-call-history). Match the returned record using the call identifiers or the calling and called numbers and start time.
+
+If Control Hub reports **Failed to create machine account** when you authorize the app, contact [Webex Developer Support](https://developer.webex.com/support) with the tracking ID and ask them to verify that the organization is provisioned for the CDR reader role.
+
 ## Discovery APIs
 
 These APIs are used to discover the content of an organization.
@@ -196,6 +205,44 @@ Returns the current webhook interest registration.
 **DELETE** `/telephony/webhookInterestRegistrations`
 
 Deletes the webhook interest registration.
+
+### Create, renew, and delete a registration
+
+Set `ACCESS_TOKEN` to an administrator access token with the `spark-admin:calls_read` scope. Use the same authenticated identity and client for each request so the API finds the same registration.
+
+1. Register interest in Agent events for 30 days. A successful `POST` returns `204 No Content`.
+
+   ```bash
+   interest_url='https://webexapis.com/v1/telephony/webhookInterestRegistrations'
+   curl --include --request POST "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN" \
+     --header 'Content-Type: application/json' \
+     --data '{"interests":[{"resource":"Agent"}],"duration":30}'
+   ```
+
+2. Get the registration. A `200 OK` response contains `interests` and `expiresAt`. Use `expiresAt` to schedule renewal before the registration expires.
+
+   ```bash
+   curl --include "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN"
+   ```
+
+3. Renew the registration by sending another `POST` with every interest you want to keep. Omitting `duration` uses the default of 60 days from renewal. Run the `GET` again to verify the new `expiresAt`.
+
+   ```bash
+   curl --include --request POST "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN" \
+     --header 'Content-Type: application/json' \
+     --data '{"interests":[{"resource":"Agent"}]}'
+   ```
+
+4. Delete the registration when you no longer need it. Send `Content-Type: application/json` with an empty request body. After `204 No Content`, repeat the `GET`. A `400 Bad Request` with the message `Webhook Interest registration not found.` confirms that this registration is gone.
+
+   ```bash
+   curl --include --request DELETE "$interest_url" \
+     --header "Authorization: Bearer $ACCESS_TOKEN" \
+     --header 'Content-Type: application/json'
+   ```
 
 ### Interest Types
 

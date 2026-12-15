@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/blog/export-your-webex-meetings-for-ai-archives-and-automation
 lane: production
-source_revision: cms-sha256:2f7e92b6d4043ba20112b3faa1a71680ae9d09940b32757840071ee91297cabd
+source_revision: cms-sha256:8bbe7a5820d49ea2bb03c18eac601a1aef6832afa4c9b1a155923ec606c16400
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Who It's For
