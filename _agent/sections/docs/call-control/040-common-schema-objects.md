@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:8bbe7a5820d49ea2bb03c18eac601a1aef6832afa4c9b1a155923ec606c16400
+source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Common Schema Objects

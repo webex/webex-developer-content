@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/call-control
 lane: production
-source_revision: cms-sha256:8bbe7a5820d49ea2bb03c18eac601a1aef6832afa4c9b1a155923ec606c16400
+source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Webhook Payload Schemas
@@ -123,5 +123,13 @@ Notification of calls progression through each state.
   }
 }
 ```
+
+#### Handle out-of-order events
+
+`telephony_calls` events can arrive out of order. Track state for each call leg using `data.callId`. Before changing the state, compare the incoming `data.eventTimestamp` with the timestamp of the last applied update. If the incoming event is older, keep the current state.
+
+If a `deleted` event arrives before a `created` event for the same call leg, record the leg as ended. Keep it ended when the earlier `created` event arrives.
+
+Events can share a timestamp. Use the event type and current state to decide whether an update applies, and make repeated deliveries safe to process.
 
 ---

@@ -452,6 +452,14 @@ Notification of calls progression through each state.
 }
 ```
 
+#### Handle out-of-order events
+
+`telephony_calls` events can arrive out of order. Track state for each call leg using `data.callId`. Before changing the state, compare the incoming `data.eventTimestamp` with the timestamp of the last applied update. If the incoming event is older, keep the current state.
+
+If a `deleted` event arrives before a `created` event for the same call leg, record the leg as ended. Keep it ended when the earlier `created` event arrives.
+
+Events can share a timestamp. Use the event type and current state to decide whether an update applies, and make repeated deliveries safe to process.
+
 ---
 
 ### telephony_agent
