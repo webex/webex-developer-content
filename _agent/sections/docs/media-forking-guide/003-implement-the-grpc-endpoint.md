@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/media-forking-guide
 lane: production
-source_revision: cms-sha256:a2d1598758485c3e100ea8dd7f5612a2bf7ace5b5046ae8d1b64e3bbeb3ed993
+source_revision: cms-sha256:bc4bd095382b62441986f430faa107d5e2b03469d51cfefe7321ca054e4e4fbb
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Implement the gRPC endpoint
@@ -29,6 +29,8 @@ service ConversationAudio {
       returns (stream ConversationAudioForkingResponse);
 }
 ```
+
+Webex Contact Center sends `x-conversation-id` as an HTTP/2 request header in the initial gRPC metadata for each `StreamConversationAudio` RPC. The header matches the `conversation_id` in the opening protobuf message. Caller and agent RPCs for the same conversation carry the same value. If your load balancer can inspect gRPC request headers, use `x-conversation-id` as the consistent-hash key to route those RPCs to the same receiver instance. Continue to validate the `authorization` metadata on each RPC.
 
 Handle opening metadata and audio packets separately:
 

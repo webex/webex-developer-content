@@ -53,6 +53,8 @@ service ConversationAudio {
 }
 ```
 
+Webex Contact Center sends `x-conversation-id` as an HTTP/2 request header in the initial gRPC metadata for each `StreamConversationAudio` RPC. The header matches the `conversation_id` in the opening protobuf message. Caller and agent RPCs for the same conversation carry the same value. If your load balancer can inspect gRPC request headers, use `x-conversation-id` as the consistent-hash key to route those RPCs to the same receiver instance. Continue to validate the `authorization` metadata on each RPC.
+
 Handle opening metadata and audio packets separately:
 
 1. Validate the opening message's `conversation_id`, `customer_org_id`, `audio.role`, and `audio.role_id`, and retain the declared encoding and sample rate for that leg. Webex can send this metadata before any audio bytes arrive.
