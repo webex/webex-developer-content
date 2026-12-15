@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/ios-messaging-sdk-quickstart
 lane: production
-source_revision: cms-sha256:2dbd91001f5dbfb0ecb87b6e1312f7b3380ab8b2398dcb475e3944043d16721f
+source_revision: cms-sha256:2f7e92b6d4043ba20112b3faa1a71680ae9d09940b32757840071ee91297cabd
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Post a Message with an Attachment

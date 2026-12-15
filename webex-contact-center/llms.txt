@@ -35,6 +35,7 @@
 - [Webex Contact Center Web Widgets | List of Widgets](../docs/cc-web-widgets-list-components.md) · [Sections](../_agent/sections/docs/cc-web-widgets-list-components/index.md)
 - [Webex Contact Center Web Widgets | Quickstart](../docs/cc-web-widgets-quickstart.md) · [Sections](../_agent/sections/docs/cc-web-widgets-quickstart/index.md)
 - [Common API Errors](../docs/common-api-errors.md) · [Sections](../_agent/sections/docs/common-api-errors/index.md)
+- [Migrate to the Common Desktop URL | Move 6909141a5110](../docs/common-desktop-url.md) · [Sections](../_agent/sections/docs/common-desktop-url/index.md)
 - [Contact Center HTTP Connector](../docs/contact-center-http-connector.md) · [Sections](../_agent/sections/docs/contact-center-http-connector/index.md)
 - [Contact Center Service Apps](../docs/contact-center-service-apps.md) · [Sections](../_agent/sections/docs/contact-center-service-apps/index.md)
 - [Contact Control APIs](../docs/contact-control-apis.md) · [Sections](../_agent/sections/docs/contact-control-apis/index.md)
