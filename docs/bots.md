@@ -50,7 +50,7 @@ Virtual assistants are the holy grail of chatbots. At minimum, an assistant shou
 
 Recent advancements in NLP (Natural Language Processing) have made understanding natural language requests not only possible, but quite accessible to the average developer. Most notably, Google launched [Google Cloud Natural Language API](https://cloud.google.com/natural-language/) in the summer of 2016, providing syntax parsing, sentiment analysis and deep noun classification.
 
-Responding to natural language is a good first step but a truly exceptional assistant bot will be conversational, using past interactions to contextualize the most recent query. This is a very complex problem domain; luckily there are companies like [Dialogflow](https://dialogflow.com/) providing a conversational platform built specifically for bots.
+Responding to natural language is a good first step but a truly exceptional assistant bot will be conversational, using past interactions to contextualize the most recent query. This is a very complex problem domain; luckily there are companies like [Dialogflow](https://docs.cloud.google.com/dialogflow/docs) providing a conversational platform built specifically for bots.
 
 ## Creating a Webex Bot
 

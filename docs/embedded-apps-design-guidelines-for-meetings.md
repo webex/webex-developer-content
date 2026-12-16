@@ -1,7 +1,7 @@
 ---
 type: Guide
 title: Embedded Apps Design and Experience Guidelines for Meetings
-display_title: Meetings
+display_title: Embedded Apps Design Guidelines for Meetings
 canonical_url: https://developer.webex.com/docs/embedded-apps-design-guidelines-for-meetings
 content_type: documentation
 product_group:
@@ -150,7 +150,7 @@ In general, apps should limit their use of pop-up windows created via JavaScript
 
 * Apps must not require a user to provide a phone number to enable use of the app. If the app solicits personal information from the user, it must not spam users with that information.
 * Apps must not be dependent on access to a user's personally identifiable information (PII) to function properly. By default, access to PII in embedded apps is not enabled and apps must be able to function without access to PII. For more information, see [Access to Personally Identifying Information](https://developer.webex.com/docs/embedded-apps-guide#personally-identifiable-information-pii-and-embedded-apps).
-* Embedded apps may obtain user information via an [Integration](https://developer.webex.com/docs/integrations) with [Webex APIs](https://developer.webex.com/docs/getting-started), but integrations should limit the [requested scopes](https://developer.webex.com/docs/integrations#scopes) to the minimum their application needs to function. For more information, see [Combined Webex Developer Solutions]() in the Embedded Apps Developer Guide. 
+* Embedded apps may obtain user information via an [Integration](https://developer.webex.com/docs/integrations) with [Webex APIs](https://developer.webex.com/docs/getting-started), but integrations should limit the [requested scopes](https://developer.webex.com/docs/integrations#scopes) to the minimum their application needs to function. For more information, see [Combined Webex Developer Solutions](https://developer.webex.com/docs/embedded-apps-guide#integrations) in the Embedded Apps Developer Guide.
 
 <a id="first-time-user-experience"></a>
 

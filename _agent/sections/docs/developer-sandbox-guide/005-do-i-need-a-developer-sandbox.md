@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/developer-sandbox-guide
 lane: production
-source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
+source_revision: cms-sha256:9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Do I need a Developer Sandbox?
@@ -34,7 +34,7 @@ To request or manage this sandbox, open the [official portal page](<https://deve
 
 ## Do I need a Developer Sandbox?
 
-A Developer Sandbox provides you with admin access to a licensed Webex organization. A licensed org is required if you need to test features of the Webex platform not available to [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Webex-free-plans-%7C-Supported-countries-and-regions#id_133759). Specifically, access to a licensed organization is required to perform the following development and testing tasks:
+A Developer Sandbox provides you with admin access to a licensed Webex organization. A licensed org is required if you need to test features of the Webex platform not available to [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Get-a-free-Webex-plan-in-these-countries-and-regions). Specifically, access to a licensed organization is required to perform the following development and testing tasks:
 
 * Create and test [Webex Embedded Apps](https://developer.webex.com/docs/embedded-apps).
 * Create integrations that require [admin](https://developer.webex.com/docs/admin) and [compliance](https://developer.webex.com/docs/compliance) API testing.

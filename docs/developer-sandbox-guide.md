@@ -38,7 +38,7 @@ To request or manage this sandbox, open the [official portal page](<https://deve
 
 ## Introduction
 
-A Developer Sandbox provides you with administrator access to a licensed Webex organization you manage using [Webex Control Hub](https://admin.webex.com) . A licensed org lets you create and test capabilities of the Webex platform not available with [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Webex-free-plans-%7C-Supported-countries-and-regions#id_133759) (see [Do I need a Developer Sandbox?](https://developer.webex.com/docs/developer-sandbox-guide#do-i-need-a-developer-sandbox) for details).
+A Developer Sandbox provides you with administrator access to a licensed Webex organization you manage using [Webex Control Hub](https://admin.webex.com) . A licensed org lets you create and test capabilities of the Webex platform not available with [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Get-a-free-Webex-plan-in-these-countries-and-regions) (see [Do I need a Developer Sandbox?](https://developer.webex.com/docs/developer-sandbox-guide#do-i-need-a-developer-sandbox) for details).
 
 ## Sandbox Quick Start
 
@@ -126,7 +126,7 @@ Other resources:
 
 ## Do I need a Developer Sandbox?
 
-A Developer Sandbox provides you with admin access to a licensed Webex organization. A licensed org is required if you need to test features of the Webex platform not available to [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Webex-free-plans-%7C-Supported-countries-and-regions#id_133759). Specifically, access to a licensed organization is required to perform the following development and testing tasks:
+A Developer Sandbox provides you with admin access to a licensed Webex organization. A licensed org is required if you need to test features of the Webex platform not available to [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Get-a-free-Webex-plan-in-these-countries-and-regions). Specifically, access to a licensed organization is required to perform the following development and testing tasks:
 
 * Create and test [Webex Embedded Apps](https://developer.webex.com/docs/embedded-apps).
 * Create integrations that require [admin](https://developer.webex.com/docs/admin) and [compliance](https://developer.webex.com/docs/compliance) API testing.

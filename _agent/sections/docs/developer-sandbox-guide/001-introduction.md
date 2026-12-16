@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/developer-sandbox-guide
 lane: production
-source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
+source_revision: cms-sha256:9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Introduction
@@ -34,4 +34,4 @@ To request or manage this sandbox, open the [official portal page](<https://deve
 
 ## Introduction
 
-A Developer Sandbox provides you with administrator access to a licensed Webex organization you manage using [Webex Control Hub](https://admin.webex.com) . A licensed org lets you create and test capabilities of the Webex platform not available with [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Webex-free-plans-%7C-Supported-countries-and-regions#id_133759) (see [Do I need a Developer Sandbox?](https://developer.webex.com/docs/developer-sandbox-guide#do-i-need-a-developer-sandbox) for details).
+A Developer Sandbox provides you with administrator access to a licensed Webex organization you manage using [Webex Control Hub](https://admin.webex.com) . A licensed org lets you create and test capabilities of the Webex platform not available with [Webex free plans](https://help.webex.com/en-us/article/vyuo1j/Get-a-free-Webex-plan-in-these-countries-and-regions) (see [Do I need a Developer Sandbox?](https://developer.webex.com/docs/developer-sandbox-guide#do-i-need-a-developer-sandbox) for details).

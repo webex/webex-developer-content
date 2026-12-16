@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/app-hub-submission-process
 lane: production
-source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
+source_revision: cms-sha256:9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Submission Guidelines
@@ -86,7 +86,7 @@ You can choose up to three categories that describe your submission. Users will 
 
 > **Info**
 >
-> Note: If your Organization is not a member of the [Cisco Solutions Plus](https://developer.cisco.com/ecosystem/dnsp/) program, please do not select the “Partner Solutions” category.
+> Note: If your Organization is not a member of the [Cisco SolutionsPlus](https://www.cisco.com/site/us/en/partners/solutionsplus/index.html) program, please do not select the “Partner Solutions” category.
 
 <br>
 

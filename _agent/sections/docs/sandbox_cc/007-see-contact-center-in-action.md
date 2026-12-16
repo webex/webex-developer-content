@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sandbox_cc
 lane: production
-source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
+source_revision: cms-sha256:9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - See Contact Center in Action
@@ -57,4 +57,4 @@ Switch to the machine running the Agent Desktop and answer the incoming call not
 
 Terminate the call from either end whenever you like. The agent will be prompted with a **Wrap Up Reasons** dialog (containing only a single option, **Sale**). Select the option and select **Submit Wrap Up**.
 
-**Note:** For details on using the Agent Desktop, see the [Agent Desktop Help System](https://desktop.wxcc-us1.cisco.com/help/#!webexcc_g_30-introduction.html).
+**Note:** For details on using the Agent Desktop, see [Get started with Agent Desktop](https://help.webex.com/en-us/article/itebdl/Get-started-with-Agent-Desktop).

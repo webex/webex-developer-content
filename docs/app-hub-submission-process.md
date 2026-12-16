@@ -125,7 +125,7 @@ You can choose up to three categories that describe your submission. Users will 
 
 > **Info**
 >
-> Note: If your Organization is not a member of the [Cisco Solutions Plus](https://developer.cisco.com/ecosystem/dnsp/) program, please do not select the “Partner Solutions” category.
+> Note: If your Organization is not a member of the [Cisco SolutionsPlus](https://www.cisco.com/site/us/en/partners/solutionsplus/index.html) program, please do not select the “Partner Solutions” category.
 
 <br>
 

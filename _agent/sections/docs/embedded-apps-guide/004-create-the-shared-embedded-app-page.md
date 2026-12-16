@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/embedded-apps-guide
 lane: production
-source_revision: cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f
+source_revision: cms-sha256:9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Developer Quick Start
@@ -52,7 +52,7 @@ The main difference is that your app runs within the context of a Webex Meeting 
 
 The basic workflow for developing embedded apps is as follows:
 
-1. Create an embedded app in the [Webex Developer Portal](), providing the HTTPS URL of your app's starting page. At this point your app is in development mode is only visible to your Webex account.
+1. Open the [Developer Portal app picker](https://developer.webex.com/my-apps/new), select **Embedded App**, and enter the HTTPS URL of your app's starting page. In development mode, the app is visible only to your Webex account.
 2. [Enable Developer Tools](https://developer.webex.com/docs/embedded-apps-guide#enabling-developer-tools) in Meeting Center or Spaces so you can debug your app within the embedded context.
 3. Open the app in a Meeting or Space to test it. Publish changes or fixes to your web host, and use the **Reload** menu item available the right-click/control-click context menu to reload your app's resources. In this way you can quickly iterate on changes directly in the Meeting or Space.
 

@@ -4,8 +4,8 @@
   "lane": "production",
   "okf_version": "0.3",
   "portal_origin": "https://developer.webex.com",
-  "publication_snapshot_sha256": "14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f",
+  "publication_snapshot_sha256": "9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e",
   "publication_state": "verified_published_snapshot",
   "source_kind": "contentstack_published",
-  "source_revision": "cms-sha256:14935f7bc009d8fe7161dfff32ee05d1b3b2d64ff54a04b5e39658b1e557371f"
+  "source_revision": "cms-sha256:9d08ccbdef70deb2910c5a198ee7ae3cf6a9ef1e182d68abe86c33af1456111e"
 }

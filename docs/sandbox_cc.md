@@ -186,7 +186,7 @@ Switch to the machine running the Agent Desktop and answer the incoming call not
 
 Terminate the call from either end whenever you like. The agent will be prompted with a **Wrap Up Reasons** dialog (containing only a single option, **Sale**). Select the option and select **Submit Wrap Up**.
 
-**Note:** For details on using the Agent Desktop, see the [Agent Desktop Help System](https://desktop.wxcc-us1.cisco.com/help/#!webexcc_g_30-introduction.html).
+**Note:** For details on using the Agent Desktop, see [Get started with Agent Desktop](https://help.webex.com/en-us/article/itebdl/Get-started-with-Agent-Desktop).
 
 ## Sandbox Support
 
