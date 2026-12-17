@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/cc-web-widgets-components-incomingtask
 lane: production
-source_revision: cms-sha256:249f464a4996e6ee44984b126b9015b9c78634a3f1b4b0cf1fdfc6fee2eb30af
+source_revision: cms-sha256:56fbc4284a7ccfbe43fdc9d1296bdb41e3873643ac4cb783d29f98b67bdf31b3
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Props

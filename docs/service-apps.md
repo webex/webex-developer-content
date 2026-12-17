@@ -142,7 +142,7 @@ After your Service App is authorized, you can retrieve the access and refresh to
 
 #### Client secret
 
-Once you have identified and selected the new org’s authorization, you can copy your client secret into the provided field and retrieve and copy the access and refresh tokens for the org. If you didn’t store the client's secret previously, you can regenerate it.
+Once you have identified and selected the new org’s authorization, you can copy your client secret into the provided field and retrieve and copy the access and refresh tokens for the org. If you didn't save the client secret, see [Rotate your Service App client secret](#rotate-your-service-app-client-secret).
 
 ![Image described in surrounding text.](https://images.contentstack.io/v3/assets/bltd74e2c7e18c68b20/blt891d59b3f00f3d41/642701bdba298210fbb60741/service-apps-guide-4.png)
 
@@ -190,6 +190,25 @@ An app edit can block fresh token issuance even if you only change the descripti
 Use the customer's Service App access token when calling APIs for that organization. Refresh it using that organization's refresh token and the Service App's [client secret](https://developer.webex.com/docs/authentication#using-the-refresh-token). Store the new access token and any replacement refresh token returned by the service.
 
 A valid refresh token continues to work after an app edit while the customer's authorization remains active. The refreshed access token keeps the scopes the customer originally authorized. To use newly added scopes, have the customer's admin reauthorize the app, then retrieve a fresh token pair.
+
+### Rotate your Service App client secret
+
+In [My Webex Apps](https://developer.webex.com/my-apps), open your Service App, select **Regenerate the client secret**, and confirm. Store the new secret securely. The secret you just replaced stays usable during rollout.
+
+For a planned rotation, regenerate once, deploy the replacement to all instances, and verify token refresh on each instance. If the app [requests new token pairs](#token-retrieval-via-api), verify token-pair retrieval as well. The secret that was current before regeneration remains usable during this rollout.
+
+If you also need to invalidate the original secret without interrupting service, regenerate again after every instance is using the verified replacement. Deploy the final secret while the first replacement still works, and repeat the same token checks.
+
+If you suspect exposure, identify which secret was exposed before you regenerate, then act promptly:
+
+- **The most recently generated secret.** Regenerate twice. The first regeneration keeps the exposed secret usable during rollout. The second invalidates it once the change takes effect.
+- **The secret generated immediately before the newest one.** Regenerate once. The secret that was newest when you started remains usable during rollout.
+
+Deploy only the final secret after completing the required regenerations. Instances still using the exposed secret will be unable to request or refresh tokens once invalidation takes effect.
+
+After regenerating to invalidate a secret, use the same client ID and the latest valid refresh token to test refresh with the secret you intended to invalidate and with the newest secret. Use any replacement refresh token from a successful response for the next request. Confirm that the endpoint returns `invalid_client` for the old secret and that refresh succeeds with the newest secret. If the app requests new token pairs, also verify that token retrieval reports an invalid client for the old secret and succeeds with the newest secret for the same authorized organization.
+
+Rotating the secret preserves existing organization authorizations. If issued tokens may have been exposed, ask a Full Admin to [deauthorize the Service App](#deauthorizing-a-service-app) in the affected organization. Deauthorization removes the grant and invalidates that organization's tokens. To restore service, the admin must [authorize the app again](#full-admin-authorization-of-a-service-app), and the app must obtain a fresh token pair.
 
 ## Service App Creation: Admin Flow
 

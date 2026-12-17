@@ -114,7 +114,7 @@ If an org is not found by the provided Org Id used to search the list for all th
 
 #### Client secret
 
-Once you have identified and selected the new org’s authorization, you can copy your client secret into the provided field and retrieve and copy the access and refresh tokens for the org. If you didn’t store the client's secret previously, you can regenerate it.
+Once you have identified and selected the new org’s authorization, you can copy your client secret into the provided field and retrieve and copy the access and refresh tokens for the org. To replace or invalidate the secret, follow the rollout and verification steps in [Rotate your Service App client secret](https://developer.webex.com/docs/service-apps#rotate-your-service-app-client-secret).
 
 ![service-app-generated-tokens.png](https://s3.amazonaws.com/devportal.cms.intgus1/service_app_generated_tokens_aa6fb306b3.png)
 

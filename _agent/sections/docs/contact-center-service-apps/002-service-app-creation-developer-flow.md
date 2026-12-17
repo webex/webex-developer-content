@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/contact-center-service-apps
 lane: production
-source_revision: cms-sha256:249f464a4996e6ee44984b126b9015b9c78634a3f1b4b0cf1fdfc6fee2eb30af
+source_revision: cms-sha256:56fbc4284a7ccfbe43fdc9d1296bdb41e3873643ac4cb783d29f98b67bdf31b3
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - 'Service App Creation: Developer Flow'
@@ -97,7 +97,7 @@ If an org is not found by the provided Org Id used to search the list for all th
 
 #### Client secret
 
-Once you have identified and selected the new org’s authorization, you can copy your client secret into the provided field and retrieve and copy the access and refresh tokens for the org. If you didn’t store the client's secret previously, you can regenerate it.
+Once you have identified and selected the new org’s authorization, you can copy your client secret into the provided field and retrieve and copy the access and refresh tokens for the org. To replace or invalidate the secret, follow the rollout and verification steps in [Rotate your Service App client secret](https://developer.webex.com/docs/service-apps#rotate-your-service-app-client-secret).
 
 ![service-app-generated-tokens.png](https://s3.amazonaws.com/devportal.cms.intgus1/service_app_generated_tokens_aa6fb306b3.png)
 

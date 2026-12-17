@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/integrations
 lane: production
-source_revision: cms-sha256:249f464a4996e6ee44984b126b9015b9c78634a3f1b4b0cf1fdfc6fee2eb30af
+source_revision: cms-sha256:56fbc4284a7ccfbe43fdc9d1296bdb41e3873643ac4cb783d29f98b67bdf31b3
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Create an integration
@@ -11,7 +11,7 @@ context_status: requires_parent_review
 
 > Documentation excerpt. Cite [the canonical article](https://developer.webex.com/docs/integrations). [Full Markdown](../../../../docs/integrations.md). Dependencies are not exhaustively verified; read the full article for cross-section procedures or missing context.
 
-Setup and context to read: [Webex Contact Center requirements](003-webex-contact-center-requirements.md) [Scopes](004-scopes.md)
+Setup and context to read: [Webex Contact Center requirements](004-webex-contact-center-requirements.md) [Scopes](005-scopes.md)
 
 ## Article introduction
 
@@ -30,7 +30,7 @@ Create a Webex integration when your application needs a user to authorize acces
 5. Select only the [integration scopes](https://developer.webex.com/docs/integration-scopes) required by your application.
 6. Save the integration and copy its client ID and client secret.
 
-The client secret is shown only when the integration is created. Store it securely and never expose it in browser or mobile application code.
+Webex shows the client secret when you create the integration and when you regenerate it. Store it securely and never expose it in browser or mobile application code.
 
 
 
