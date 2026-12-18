@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/webex-calling-sdk-authorization-device-registration
 lane: production
-source_revision: cms-sha256:56fbc4284a7ccfbe43fdc9d1296bdb41e3873643ac4cb783d29f98b67bdf31b3
+source_revision: cms-sha256:5bf097680e7e8709964aea851d7e2874d486b6d0ecd1e83f482b7db9def82fc2
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Register a Device
