@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/app-hub-submission-process
 lane: production
-source_revision: cms-sha256:c876a70df187fef2a4aeef9d9d97f532e017da84fc01af1e43e5b2ffc312d5d8
+source_revision: cms-sha256:9de0543225da65b329ac955bd4ec38248a763ddb329074d3f3522e2563e6d144
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - What Is Webex App Hub

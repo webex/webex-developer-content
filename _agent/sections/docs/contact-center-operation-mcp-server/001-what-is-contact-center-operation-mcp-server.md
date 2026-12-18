@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/contact-center-operation-mcp-server
 lane: production
-source_revision: cms-sha256:c876a70df187fef2a4aeef9d9d97f532e017da84fc01af1e43e5b2ffc312d5d8
+source_revision: cms-sha256:9de0543225da65b329ac955bd4ec38248a763ddb329074d3f3522e2563e6d144
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - What is Contact Center Operation MCP Server?
@@ -17,20 +17,9 @@ Setup and context to read: [Authentication](004-authentication.md) [Scopes](005-
 
 ## What is Contact Center Operation MCP Server?
 
-The Webex Contact Center Operation MCP Server brings Webex Contact Center operational data and configuration into AI assistants, so teams can investigate live operations using natural language instead of manually stitching together reports, configuration screens, flow exports, recordings, and AI Agent data.
+The Webex Contact Center Operation MCP Server gives AI assistants read-only access to Webex Contact Center data. Use it to report on contacts and agent activity, inspect routing and flow configuration, trace individual contact journeys, and retrieve available contact summaries and captured transcripts.
 
-It is designed for contact center teams that need faster, evidence-based answers to operational questions:
-
-- Why did a customer reach a specific queue?
-- Which queues are driving transfers, consults, or conferences?
-- What happened before a call reached an agent?
-- Which flows, queues, skills, or agents are involved in a routing issue?
-- How are AI Agents and Virtual Agents performing?
-- Which contacts have summaries, transcripts, recordings, or AI insights?
-
-The value is not just access to data. The value is context. The MCP server gives the assistant structured access to Webex Contact Center for reporting, agent activity, configuration, routing, flow definitions, contact journeys, recordings, and AI data so it can reason from tenant-grounded evidence rather than guess.
-
-This helps supervisors, administrators, analysts, support teams, and solution engineers reduce investigation time, validate routing behavior, understand customer journeys, and explain contact center outcomes more clearly.
+Use contact reports for volume, service level, and routing outcomes. Use human agent reports for staffing and activity, and AI Agent reports for session outcomes and escalation trends. To investigate a specific interaction, start with its contact timeline. Use the transcript tool for captured conversation text or the recordings tool to check which recording artifacts are available.
 
 > **Prerequisites:** This MCP server must be enabled by your organization's admin in Webex Control Hub before it can be used.
 

@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/contact-center-operation-mcp-server
 lane: production
-source_revision: cms-sha256:c876a70df187fef2a4aeef9d9d97f532e017da84fc01af1e43e5b2ffc312d5d8
+source_revision: cms-sha256:9de0543225da65b329ac955bd4ec38248a763ddb329074d3f3522e2563e6d144
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Scopes
@@ -17,17 +17,16 @@ Setup and context to read: [Authentication](004-authentication.md)
 
 ## Scopes
 
-4 OAuth scopes required:
+Use these OAuth scopes to connect to the server and access the tools listed above.
 
 | Scope | Description |
 |-------|-------------|
 | `spark:mcp` | Required to connect through the Webex MCP server platform. |
 | `cjp:config_read` | Read access to Webex Contact Center configuration and reporting-related APIs. |
 | `spark:people_read` | Read access to Webex identity information used for organization and agent resolution. |
-| `cjp:user` | Required for selected Virtual Agent insight APIs, including VA transcript and VA summary access. |
 
 **Full scope string:**
 
 ```sh
-spark:mcp cjp:config_read spark:people_read cjp:user
+spark:mcp cjp:config_read spark:people_read
 ```
