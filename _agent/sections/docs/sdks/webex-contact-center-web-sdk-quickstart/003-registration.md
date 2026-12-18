@@ -2,7 +2,7 @@
 type: Excerpt
 canonical_url: https://developer.webex.com/docs/sdks/webex-contact-center-web-sdk-quickstart
 lane: production
-source_revision: cms-sha256:5bf097680e7e8709964aea851d7e2874d486b6d0ecd1e83f482b7db9def82fc2
+source_revision: cms-sha256:c876a70df187fef2a4aeef9d9d97f532e017da84fc01af1e43e5b2ffc312d5d8
 publication_state: verified_published_snapshot
 heading_hierarchy:
 - Registration
